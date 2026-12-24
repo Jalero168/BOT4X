@@ -3,40 +3,22 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BOT4X</title>
 <style>
-*{margin:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#000;color:#fff;text-align:center;height:100dvh;overflow:hidden;
-background:radial-gradient(ellipse at center 26%,#004488 0,#000 60%);padding:8px 14px}
-.logo{position:absolute;top:10px;right:10px;width:96px;height:96px;border-radius:50%;box-shadow:0 0 24px #008cff;z-index:2}
-.bot{height:34dvh;max-width:88vw;object-fit:contain;mix-blend-mode:lighten;filter:drop-shadow(0 0 34px #008cff)}
-h1{font-size:19vw;line-height:.95;font-style:italic;font-weight:900;
-background:linear-gradient(180deg,#fff,#8fb8d8 55%,#fff);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 14px #008cff)}
-h1 .four{background:none;color:#ff0000;text-shadow:0 0 20px #ff0000,0 0 38px #ff0000}
-h1 .x{background:none;color:#39ff14;text-shadow:0 0 20px #39ff14,0 0 38px #39ff14}
-.tag{letter-spacing:1px;color:#dbeaff;margin:6px 0 12px;font-size:15px}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.card{background:rgba(0,25,55,.8);border:1px solid #00aaff;border-radius:15px;padding:10px 6px;box-shadow:inset 0 0 20px #003366,0 0 12px #004488}
-.card .icon{font-size:30px;line-height:1}.card small{display:block;color:#bcd7ff;margin:5px 0 3px;font-size:13px}
-.card b{font-size:16px}.green{color:#39ff14}
-.btn{display:block;width:72vw;margin:11px auto 0;padding:13px;border-radius:999px;border:1px solid #00cfff;
-background:#001a33;color:#fff;font-size:19px;font-weight:800;box-shadow:0 0 20px #0077ff}
-.buy{background:linear-gradient(90deg,#0077ff,#00e5ff)}
-#info{color:#39ff14;font-weight:700;font-size:12px;word-break:break-all}
-.slogan{letter-spacing:3px;color:#9fc6ee;margin-top:12px;font-size:10px}
+*{margin:0;box-sizing:border-box}
+html,body{width:100%;height:100%;background:#000;overflow:hidden}
+.layer{position:relative;width:100vw;height:100dvh}
+.layer img{width:100%;height:100%;display:block;object-fit:cover;object-position:center top}
+button{position:absolute;background:transparent;border:0;cursor:pointer;border-radius:999px}
+button:active{background:rgba(0,180,255,.25)}
+.connect{left:29%;top:78.8%;width:42%;height:4.8%}
+.buy{left:30%;top:84.8%;width:40%;height:4.8%}
+#info{position:absolute;left:5%;right:5%;top:76%;text-align:center;color:#39ff14;font:700 12px Arial;text-shadow:0 0 8px #000;word-break:break-all}
 </style></head><body>
-<img class="logo" src="logo.png">
-<img class="bot" src="Bot.png">
-<h1>BOT<span class="four">4</span><span class="x">X</span></h1>
-<p class="tag">Automation • Innovation • Intelligence</p>
-<div class="cards">
-<div class="card"><div class="icon">🪙</div><small>Total Supply</small><b>807,410,000 <span class="green">BOT4X</span></b></div>
-<div class="card"><div class="icon">⬡</div><small>Chain</small><b>Polygon</b></div>
-<div class="card"><div class="icon">🛡️ 🔥 %</div><small>Protection</small><b>No Mint • No Burn • No Tax</b></div>
-<div class="card"><div class="icon">&lt;/&gt;</div><small>Developer</small><b>Dev-JLR</b></div>
-</div>
-<button class="btn" onclick="connectWallet()">👛 Connect Wallet</button>
-<button class="btn buy" onclick="addToken()">🛒 Buy BOT4X</button>
+<div class="layer">
+<img src="poster.png" alt="BOT4X">
+<button class="connect" onclick="connectWallet()"></button>
+<button class="buy" onclick="addToken()"></button>
 <div id="info"></div>
-<p class="slogan">SMARTER BOTS. STRONGER FUTURE.</p>
+</div>
 <script>
 const CONTRACT="0xaF9E708379327fEaA065F62453913e14413b185F";
 async function connectWallet(){
