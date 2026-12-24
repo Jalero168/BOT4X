@@ -1,58 +1,75 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BOT4X</title>
+<html lang="id"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BOT4X - Automation Innovation Intelligence</title>
 <style>
 *{margin:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#000;color:#fff;text-align:center}
-nav{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid #222}
-nav img{width:54px;height:54px;border-radius:50%}
-.btn{background:#e8edf2;color:#000;border:0;padding:12px 22px;border-radius:999px;font-weight:800;cursor:pointer}
-.green{background:#39ff14}
-.hero{padding:36px 20px;background:radial-gradient(circle,#162636,#000 68%)}
-.hero img.bot{width:min(320px,80vw)}
-.hero img.logo{width:min(280px,72vw);border-radius:50%;margin-top:10px}
-h1{font-size:64px;letter-spacing:3px}h1 span{color:#39ff14;font-size:80px}
-.tag{color:#bcd7ff;letter-spacing:3px;margin:8px 0 22px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;max-width:1000px;margin:26px auto;padding:0 18px}
-.card{background:#0d1117;border:1px solid #2a3441;border-radius:16px;padding:20px}
-.card small{color:#8ea3b8}.card b{display:block;margin-top:8px;word-break:break-all}
-.donut{width:250px;height:250px;margin:22px auto;border-radius:50%;background:conic-gradient(#39ff14 0 60%,#00cfff 60% 80%,#c0c8d0 80% 92%,#ffd700 92%);display:flex;align-items:center;justify-content:center}
-.donut div{width:145px;height:145px;background:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900}
-#info{margin-top:16px;color:#39ff14;font-weight:700;word-break:break-all}
-footer{padding:26px;color:#777}
-</style>
-</head>
-<body>
-<nav><img src="logo.png" alt="BOT4X"><b>bot4<span style="color:#39ff14">X</span></b>
-<button class="btn" onclick="connectWallet()">Connect Wallet</button></nav>
+body{background:#000;color:#fff;text-align:center;overflow-x:hidden}
+nav{position:sticky;top:0;background:rgba(0,0,0,.9);display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid #123;z-index:9;flex-wrap:wrap;gap:10px}
+.brand{display:flex;align-items:center;gap:9px;font-size:25px;font-weight:900;font-style:italic}
+.brand img{width:48px;height:48px;border-radius:50%}
+.brand span{color:#39ff14}
+.menu a{color:#dbeaff;text-decoration:none;margin:0 10px;font-size:15px}
+.btn{background:#001a33;color:#fff;border:1px solid #00cfff;padding:12px 24px;border-radius:999px;font-weight:800;cursor:pointer;box-shadow:0 0 18px #0077ff}
+.buy{background:linear-gradient(90deg,#0077ff,#00e5ff);font-size:19px;padding:16px 38px}
+.hero{padding:18px 16px 34px;background:radial-gradient(ellipse at center 42%,#003366 0,#000 62%)}
+.bot{width:min(430px,88vw);mix-blend-mode:lighten;filter:drop-shadow(0 0 35px #008cff)}
+h1{font-size:clamp(54px,13vw,104px);font-style:italic;letter-spacing:2px;line-height:1;
+background:linear-gradient(180deg,#fff,#8fb8d8 55%,#fff);-webkit-background-clip:text;color:transparent;
+filter:drop-shadow(0 0 14px #008cff)}
+.tag{letter-spacing:3px;color:#dbeaff;margin:14px 0 26px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;max-width:1050px;margin:0 auto 26px;padding:0 6px}
+.card{background:rgba(0,25,55,.75);border:1px solid #00aaff;border-radius:16px;padding:20px 12px;box-shadow:inset 0 0 22px #003366,0 0 14px #004488}
+.card .icon{font-size:38px}.card small{display:block;color:#bcd7ff;margin:9px 0 5px}
+.card b{font-size:19px}.green{color:#39ff14}
+.actions{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+#info{margin-top:18px;color:#39ff14;font-weight:700;word-break:break-all}
+.slogan{letter-spacing:4px;color:#9fc6ee;margin:34px 0 14px;font-size:13px}
+section{max-width:1000px;margin:auto;padding:36px 18px}
+.donut{width:250px;height:250px;margin:22px auto;border-radius:50%;background:conic-gradient(#39ff14 0 60%,#00cfff 60% 80%,#c0c8d0 80% 92%,#ffd700 92%);display:flex;align-items:center;justify-content:center;box-shadow:0 0 30px #0077ff}
+.donut div{width:145px;height:145px;background:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:23px}
+footer{padding:28px;color:#7d9bb8;border-top:1px solid #123}
+</style></head><body>
 
-<section class="hero">
+<nav>
+<div class="brand"><img src="logo.png">bot4<span>X</span></div>
+<div class="menu"><a href="#home">Home</a><a href="#tokenomics">Tokenomics</a><a href="#data">Data</a><a href="#roadmap">Roadmap</a><a href="#about">About</a></div>
+<button class="btn" onclick="connectWallet()">👛 Connect Wallet</button>
+</nav>
+
+<header class="hero" id="home">
 <img class="bot" src="Bot.png" alt="BOT4X Robot">
-<h1>BOT4<span>X</span></h1>
-<p class="tag">AUTOMATION • INNOVATION • INTELLIGENCE</p>
-<button class="btn" onclick="connectWallet()">Connect Wallet</button>
-<button class="btn green" onclick="addToken()">Add BOT4X</button>
+<h1>BOT4X</h1>
+<p class="tag">Automation &nbsp;•&nbsp; Innovation &nbsp;•&nbsp; Intelligence</p>
+
+<div class="cards" id="data">
+<div class="card"><div class="icon">🪙</div><small>Total Supply</small><b>807,410,000 <span class="green">BOT4X</span></b></div>
+<div class="card"><div class="icon">⬡</div><small>Chain</small><b>Polygon</b></div>
+<div class="card"><div class="icon">🛡️ 🔥 %</div><small>Protection</small><b>No Mint • No Burn • No Tax</b></div>
+<div class="card"><div class="icon">&lt;/&gt;</div><small>Developer</small><b>Dev-JLR</b></div>
+</div>
+
+<div class="actions">
+<button class="btn" style="font-size:18px;padding:16px 34px" onclick="connectWallet()">👛 Connect Wallet</button>
+<button class="btn buy" onclick="addToken()">🛒 Buy BOT4X</button>
+</div>
 <div id="info"></div>
-<img class="logo" src="logo.png" alt="BOT4X Logo">
-</section>
+<p class="slogan">SMARTER BOTS. STRONGER FUTURE.</p>
+<p>⚙️ AUTOMATION &nbsp;|&nbsp; 💡 INNOVATION &nbsp;|&nbsp; 🧠 INTELLIGENCE</p>
+</header>
 
-<section class="cards">
-<div class="card"><small>Total Supply</small><b>807,410,000 BOT4X</b></div>
-<div class="card"><small>Chain</small><b>Polygon</b></div>
-<div class="card"><small>Tax</small><b>No Mint • No Burn • No Tax</b></div>
-<div class="card"><small>Developer</small><b>Dev-JLR</b></div>
-<div class="card"><small>Contract</small><b>0xaF9E708379327fEaA065F62453913e14413b185F</b></div>
-<div class="card"><small>Pause</small><b>Deployer Wallet Only</b></div>
-</section>
-
-<section>
-<h2>Tokenomics</h2>
+<section id="tokenomics"><h2>Tokenomics</h2>
 <div class="donut"><div>BOT4X</div></div>
-<p>🟢 Community & Liquidity 60%<br>🔵 Safety Wallet 20%<br>
-⚪ Development 12%<br>🟡 Team 8%</p>
+<p style="line-height:2">🟢 Community & Liquidity 60%<br>🔵 Safety Wallet 20%<br>⚪ Development 12%<br>🟡 Team 8%</p>
+</section>
+
+<section id="roadmap"><h2>Roadmap</h2>
+<p style="line-height:2;color:#cfe6ff;margin-top:14px">Phase 1: Launch BOT4X & Website<br>Phase 2: Liquidity & Community<br>Phase 3: Automation Tools<br>Phase 4: Intelligence Ecosystem</p>
+</section>
+
+<section id="about"><h2>About BOT4X</h2>
+<p style="color:#bcd7ff;line-height:1.9;margin-top:12px">BOT4X adalah token di jaringan Polygon untuk ekosistem Automation, Innovation, dan Intelligence.<br>
+Contract: <b style="word-break:break-all">0xaF9E708379327fEaA065F62453913e14413b185F</b><br>Can Pause: Deployer Wallet Only</p>
 </section>
 
 <footer>© 2026 BOT4X • Dev-JLR • Polygon</footer>
@@ -69,8 +86,6 @@ async function connectWallet(){
 }
 async function addToken(){
  if(!window.ethereum)return alert("Buka di MetaMask / Trust Wallet Browser");
- await window.ethereum.request({method:"wallet_watchAsset",params:{type:"ERC20",options:{address:CONTRACT,symbol:"BOT4X",decimals:18,image:location.origin+location.pathname.replace("index.html","")+"logo.png"}}});
+ await window.ethereum.request({method:"wallet_watchAsset",params:{type:"ERC20",options:{address:CONTRACT,symbol:"BOT4X",decimals:18,image:new URL("logo.png",location.href).href}}});
 }
-</script>
-</body>
-</html>
+</script></body></html>
