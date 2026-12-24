@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BOT4X</title>
+<style>
+*{margin:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#000;color:#fff;text-align:center}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid #222}
+nav img{width:54px;height:54px;border-radius:50%}
+.btn{background:#e8edf2;color:#000;border:0;padding:12px 22px;border-radius:999px;font-weight:800;cursor:pointer}
+.green{background:#39ff14}
+.hero{padding:36px 20px;background:radial-gradient(circle,#162636,#000 68%)}
+.hero img.bot{width:min(320px,80vw)}
+.hero img.logo{width:min(280px,72vw);border-radius:50%;margin-top:10px}
+h1{font-size:64px;letter-spacing:3px}h1 span{color:#39ff14;font-size:80px}
+.tag{color:#bcd7ff;letter-spacing:3px;margin:8px 0 22px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;max-width:1000px;margin:26px auto;padding:0 18px}
+.card{background:#0d1117;border:1px solid #2a3441;border-radius:16px;padding:20px}
+.card small{color:#8ea3b8}.card b{display:block;margin-top:8px;word-break:break-all}
+.donut{width:250px;height:250px;margin:22px auto;border-radius:50%;background:conic-gradient(#39ff14 0 60%,#00cfff 60% 80%,#c0c8d0 80% 92%,#ffd700 92%);display:flex;align-items:center;justify-content:center}
+.donut div{width:145px;height:145px;background:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900}
+#info{margin-top:16px;color:#39ff14;font-weight:700;word-break:break-all}
+footer{padding:26px;color:#777}
+</style>
+</head>
+<body>
+<nav><img src="logo.png" alt="BOT4X"><b>bot4<span style="color:#39ff14">X</span></b>
+<button class="btn" onclick="connectWallet()">Connect Wallet</button></nav>
+
+<section class="hero">
+<img class="bot" src="Bot.png" alt="BOT4X Robot">
+<h1>BOT4<span>X</span></h1>
+<p class="tag">AUTOMATION • INNOVATION • INTELLIGENCE</p>
+<button class="btn" onclick="connectWallet()">Connect Wallet</button>
+<button class="btn green" onclick="addToken()">Add BOT4X</button>
+<div id="info"></div>
+<img class="logo" src="logo.png" alt="BOT4X Logo">
+</section>
+
+<section class="cards">
+<div class="card"><small>Total Supply</small><b>807,410,000 BOT4X</b></div>
+<div class="card"><small>Chain</small><b>Polygon</b></div>
+<div class="card"><small>Tax</small><b>No Mint • No Burn • No Tax</b></div>
+<div class="card"><small>Developer</small><b>Dev-JLR</b></div>
+<div class="card"><small>Contract</small><b>0xaF9E708379327fEaA065F62453913e14413b185F</b></div>
+<div class="card"><small>Pause</small><b>Deployer Wallet Only</b></div>
+</section>
+
+<section>
+<h2>Tokenomics</h2>
+<div class="donut"><div>BOT4X</div></div>
+<p>🟢 Community & Liquidity 60%<br>🔵 Safety Wallet 20%<br>
+⚪ Development 12%<br>🟡 Team 8%</p>
+</section>
+
+<footer>© 2026 BOT4X • Dev-JLR • Polygon</footer>
+
+<script>
+const CONTRACT="0xaF9E708379327fEaA065F62453913e14413b185F";
+async function connectWallet(){
+ if(!window.ethereum)return alert("Buka di MetaMask / Trust Wallet Browser");
+ try{await window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x89"}]})}catch(e){}
+ const a=(await window.ethereum.request({method:"eth_requestAccounts"}))[0];
+ const data="0x70a08231"+a.slice(2).padStart(64,"0");
+ const r=await window.ethereum.request({method:"eth_call",params:[{to:CONTRACT,data},"latest"]});
+ document.getElementById("info").innerHTML="Connected: "+a+"<br>Saldo: "+(Number(BigInt(r))/1e18).toLocaleString()+" BOT4X";
+}
+async function addToken(){
+ if(!window.ethereum)return alert("Buka di MetaMask / Trust Wallet Browser");
+ await window.ethereum.request({method:"wallet_watchAsset",params:{type:"ERC20",options:{address:CONTRACT,symbol:"BOT4X",decimals:18,image:location.origin+location.pathname.replace("index.html","")+"logo.png"}}});
+}
+</script>
+</body>
+</html>
