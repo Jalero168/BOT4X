@@ -1,47 +1,79 @@
 <!DOCTYPE html>
 <html lang="id"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BOT4X</title>
+<title>BOT4X Dashboard</title>
 <style>
 *{margin:0;box-sizing:border-box;font-family:Arial}
-body{background:radial-gradient(circle at 50% 25%,#0a1f3d,#02060f 70%);color:#e8f1f8;height:100dvh;padding:14px;display:flex;flex-direction:column;overflow:hidden}
-.robotwrap{height:40dvh;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.robot{width:min(85vw,360px);transform:scale(2.4)}
-h1{text-align:center;font-size:clamp(62px,18vw,100px);font-style:italic;font-weight:900;line-height:1;color:#dbe9f5}
-h1 .red{color:#ff1a1a}
-h1 .green{color:#39ff14}
-.tag{text-align:center;letter-spacing:3px;font-size:14px;margin-top:8px;color:#9fb8cc}
-.cards{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;margin-top:20px;flex:1}
-.card{background:#071426;border:1px solid #1c4d7a;border-radius:16px;padding:14px 8px;text-align:center;font-size:16px;color:#cfe2f2;
-display:flex;flex-direction:column;align-items:center;justify-content:center}
-.card .icon{font-size:44px;margin-bottom:10px}
-.card b{display:block;font-size:20px;margin-top:6px;color:#fff}
-.green{color:#39ff14}.purple{color:#a855f7}
-.buttons{display:flex;gap:12px;margin-top:16px}
-.buttons button{flex:1;padding:18px 6px;border-radius:999px;font-size:19px;font-weight:700;cursor:pointer}
-.connect{background:#071426;color:#fff;border:1px solid #2a6aa8}
-.buy{background:#0b5fa5;color:#fff;border:0}
-#info{margin-top:10px;text-align:center;color:#39ff14;font:700 12px Arial;word-break:break-all}
-footer{text-align:center;margin-top:14px;font-size:11px;letter-spacing:3px;color:#8aa6bd;line-height:1.9}
+body{background:#050d1f;color:#fff;padding:18px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
+.iconbtn{width:58px;height:58px;border-radius:16px;border:1px solid #24406b;background:#0a1730;color:#fff;font-size:26px}
+.logo{width:62px;height:62px;border-radius:50%;border:2px solid #d9a441;margin-right:auto;margin-left:16px}
+.walletbtn{width:62px;height:62px;border-radius:16px;border:0;background:linear-gradient(#ffd76a,#e8a91c);font-size:28px;cursor:pointer}
+.kicker{color:#e8b64c;letter-spacing:5px;font-size:14px;font-weight:700}
+h1{font-size:46px;line-height:1.15;margin:16px 0}
+h1 span{color:#e8b64c}h1 .red{color:#ff1a1a}h1 .green{color:#39ff14}
+.sub{color:#a9bce0;font-size:19px;line-height:1.5}
+.card{background:linear-gradient(145deg,#10244d,#08142e);border:1px solid #8a6a2f;border-radius:28px;padding:30px 22px;margin-top:26px}
+.robotwrap{height:210px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.robot{width:300px;transform:scale(2.2)}
+.center{text-align:center}
+h2{font-size:32px;margin:14px 0}
+.goldbtn{display:block;margin:26px auto 0;background:linear-gradient(#ffd76a,#e8a91c);color:#111;border:0;border-radius:16px;padding:18px 34px;font-size:20px;font-weight:700;cursor:pointer}
+.buybtn{background:#0b5fa5;color:#fff}
+#info{margin-top:16px;color:#39ff14;font:700 13px Arial;word-break:break-all;line-height:1.7}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.pct{font-size:40px;font-weight:900;text-align:right}
+.share{color:#a9bce0;letter-spacing:3px;font-size:12px;text-align:right}
+.muted{color:#a9bce0;font-size:17px;line-height:1.5;margin-top:6px}
+.big{font-size:42px;font-weight:900;margin:18px 0}
+.bar{height:8px;background:#16294f;border-radius:99px;margin-top:18px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px}
+.donut{width:270px;height:270px;border-radius:50%;margin:28px auto;display:flex;align-items:center;justify-content:center;
+background:conic-gradient(#39ff14 0 60%,#1e90ff 60% 80%,#e8b64c 80% 92%,#a855f7 92% 100%)}
+.donut div{width:180px;height:180px;border-radius:50%;background:#0a1730;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.donut b{font-size:28px;color:#e8b64c}
+.alloc{background:#08142e;border-radius:22px;padding:22px;margin-top:16px}
+footer{margin:36px 0 10px;color:#a9bce0;font-size:17px;line-height:1.7}
 </style></head><body>
 
-<div class="robotwrap"><img class="robot" src="Bot.png" alt="BOT4X Robot"></div>
-<h1>BOT<span class="red">4</span><span class="green">X</span></h1>
-<div class="tag">Automation • Innovation • Intelligence</div>
+<header>
+<button class="iconbtn">☰</button><img class="logo" src="logo.png">
+<button class="iconbtn" onclick="alert('BOT4X • Polygon')">☀️</button>
+<button class="walletbtn" onclick="connectWallet()">👛</button>
+</header>
 
-<div class="cards">
-<div class="card"><div class="icon">🪙</div>Total Supply<b>807,410,000 <span class="green">BOT4X</span></b></div>
-<div class="card"><div class="icon purple">⬡</div>Chain<b>Polygon</b></div>
-<div class="card"><div class="icon">🛡️ 🔥 🚫</div><b>No Mint • No Burn • No Tax</b></div>
-<div class="card"><div class="icon">&lt;/&gt;</div>Developer<b>Dev-JLR</b></div>
-</div>
+<div class="kicker">BACKOFFICE OVERVIEW ━━━</div>
+<h1>Welcome back to<br><span>BOT</span><span class="red">4</span><span class="green">X</span><span>.</span></h1>
+<p class="sub">Connect your wallet to see your BOT4X balance and tokenomics.</p>
 
-<div class="buttons">
-<button class="connect" onclick="connectWallet()">👛 Connect Wallet</button>
-<button class="buy" onclick="addToken()">🛒 Buy BOT4X</button>
-</div>
+<div class="card center">
+<div class="robotwrap"><img class="robot" src="Bot.png"></div>
+<h2>Connect your wallet</h2>
+<p class="sub">Connect to see your balance on Polygon.</p>
+<button class="goldbtn" onclick="connectWallet()">👛 Connect Wallet</button>
+<button class="goldbtn buybtn" onclick="addToken()">🛒 Buy BOT4X</button>
 <div id="info"></div>
-<footer>SMARTER BOTS. STRONGER FUTURE.<br>⚙️ AUTOMATION &nbsp;|&nbsp; 💡 INNOVATION &nbsp;|&nbsp; 🧠 INTELLIGENCE</footer>
+</div>
+
+<div class="card">
+<div class="row"><div><h2>🪙 BOT4X price</h2><p class="muted">BOT4X / POL • Polygon</p></div></div>
+<div class="big">—</div>
+<p class="muted">Total Supply<br><b style="color:#fff">807,410,000 BOT4X</b></p>
+<div class="alloc"><b>🛡️ No Mint • No Burn • No Tax</b><p class="muted">Developer: Dev-JLR</p></div>
+</div>
+
+<div class="card">
+<h2>🛡️ Tokenomics</h2>
+<p class="muted">100% on-chain distribution • see how BOT4X is split</p>
+<div class="donut"><div><span class="muted">SUPPLY</span><b>807.41M</b><span class="muted">BOT4X</span></div></div>
+
+<div class="alloc"><div class="row"><div><h2>Community</h2><p class="muted">Community rewards</p></div><div><div class="pct" style="color:#39ff14">60%</div><div class="share">SHARE</div></div></div><div class="bar"><i style="width:60%;background:#39ff14"></i></div></div>
+<div class="alloc"><div class="row"><div><h2>Liquidity</h2><p class="muted">Liquidity pool</p></div><div><div class="pct" style="color:#1e90ff">20%</div><div class="share">SHARE</div></div></div><div class="bar"><i style="width:20%;background:#1e90ff"></i></div></div>
+<div class="alloc"><div class="row"><div><h2>Marketing</h2><p class="muted">Marketing &amp; growth</p></div><div><div class="pct" style="color:#e8b64c">12%</div><div class="share">SHARE</div></div></div><div class="bar"><i style="width:12%;background:#e8b64c"></i></div></div>
+<div class="alloc"><div class="row"><div><h2>Team</h2><p class="muted">Team allocation</p></div><div><div class="pct" style="color:#a855f7">8%</div><div class="share">SHARE</div></div></div><div class="bar"><i style="width:8%;background:#a855f7"></i></div></div>
+</div>
+
+<footer>🟢 100% on-chain • Polygon • jalero168.github.io/BOT4X<br><br>Automation. Innovation. Intelligence.</footer>
 
 <script>
 const CONTRACT="0xaF9E708379327fEaA065F62453913e14413b185F";
