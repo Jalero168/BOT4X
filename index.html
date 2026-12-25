@@ -31,18 +31,18 @@ footer{text-align:center;color:#8aa6bd;font-size:12px;line-height:1.9;padding:10
 <div class="card">
 <img class="logo" src="logo.png">
 <h1>Welcome to BOT<span class="red">4</span><span class="green">X</span></h1>
-<div class="sub">Automation • Innovation • Intelligence<br>Polygon Network • Dev-JLR</div>
+<div class="sub">Automation • Innovation • Intelligence<br>Polygon Network • Dev-JLR<br><b style="color:#f5b921">Harga holder awal: 1 POL = 10.000 BOT4X</b></div>
 <div class="robotwrap"><img class="robot" src="Bot.png" alt="BOT4X Robot"></div>
 <button onclick="connectWallet()">Connect Wallet</button>
-<button class="buy" onclick="addToken()">Buy BOT4X</button>
+<button class="buy" onclick="buyToken()">Buy BOT4X</button>
 <div id="info"></div>
 </div>
 
 <div class="grid">
 <div class="small"><span>Saldo BOT4X</span><b id="balance">-</b></div>
-<div class="small"><span>Chain</span><b>Polygon</b></div>
+<div class="small"><span>Stok Dijual</span><b id="stock">-</b></div>
 <div class="small"><span>Total Supply</span><b>807,410,000</b></div>
-<div class="small"><span>Tax</span><b>0%</b></div>
+<div class="small"><span>Chain / Tax</span><b>Polygon / 0%</b></div>
 </div>
 <br>
 <div class="card">
@@ -60,25 +60,37 @@ footer{text-align:center;color:#8aa6bd;font-size:12px;line-height:1.9;padding:10
 <div class="row"><span>Network</span><b>Polygon</b></div>
 <div class="row"><span>Mint / Burn / Tax</span><b>No / No / No</b></div>
 <div class="row"><span>Developer</span><b>Dev-JLR</b></div>
-<div class="sub" style="word-break:break-all;margin-top:12px">Contract:<br>0xaF9E708379327fEaA065F62453913e14413b185F</div>
+<div class="sub" style="word-break:break-all;margin-top:12px">Contract:<br>0xaF9E708379327fEaA065F62453913e14413b185F<br><br>Sale Contract:<br>0x0ba37097804CE3dbB479b8f946211d9B3250cFE8</div>
 </div>
 
 <footer>SMARTER BOTS. STRONGER FUTURE.<br>⚙️ AUTOMATION | 💡 INNOVATION | 🧠 INTELLIGENCE</footer>
 
 <script>
 const CONTRACT="0xaF9E708379327fEaA065F62453913e14413b185F";
-async function connectWallet(){
- if(!window.ethereum)return alert("Buka di MetaMask / Trust Wallet Browser");
+const SALE="0x0ba37097804CE3dbB479b8f946211d9B3250cFE8";
+async function ensureWallet(){
+ if(!window.ethereum){alert("Buka di MetaMask / Trust Wallet Browser");return null}
  try{await window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x89"}]})}catch(e){}
- const a=(await window.ethereum.request({method:"eth_requestAccounts"}))[0];
- const data="0x70a08231"+a.slice(2).padStart(64,"0");
- const r=await window.ethereum.request({method:"eth_call",params:[{to:CONTRACT,data},"latest"]});
- const saldo=(Number(BigInt(r))/1e18).toLocaleString();
- document.getElementById("balance").textContent=saldo;
- document.getElementById("info").innerHTML="Connected: "+a+"<br>Saldo: "+saldo+" BOT4X";
+ return (await window.ethereum.request({method:"eth_requestAccounts"}))[0];
 }
-async function addToken(){
- if(!window.ethereum)return alert("Buka di MetaMask / Trust Wallet Browser");
- await window.ethereum.request({method:"wallet_watchAsset",params:{type:"ERC20",options:{address:CONTRACT,symbol:"BOT4X",decimals:18,image:new URL("logo.png",location.href).href}}});
+async function balanceOf(addr){
+ const data="0x70a08231"+addr.slice(2).padStart(64,"0");
+ const r=await window.ethereum.request({method:"eth_call",params:[{to:CONTRACT,data},"latest"]});
+ return Number(BigInt(r))/1e18;
+}
+async function connectWallet(){
+ const a=await ensureWallet(); if(!a)return;
+ const saldo=await balanceOf(a), stok=await balanceOf(SALE);
+ document.getElementById("balance").textContent=saldo.toLocaleString();
+ document.getElementById("stock").textContent=stok.toLocaleString();
+ document.getElementById("info").innerHTML="Connected: "+a+"<br>Saldo: "+saldo.toLocaleString()+" BOT4X";
+}
+async function buyToken(){
+ const a=await ensureWallet(); if(!a)return;
+ const pol=prompt("Beli pakai berapa POL?\n1 POL = 10.000 BOT4X","0.1");
+ if(!pol||Number(pol)<=0)return;
+ const wei="0x"+BigInt(Math.round(Number(pol)*1e18)).toString(16);
+ const tx=await window.ethereum.request({method:"eth_sendTransaction",params:[{from:a,to:SALE,value:wei}]});
+ document.getElementById("info").innerHTML="Transaksi terkirim, tunggu sebentar lalu klik Connect Wallet lagi buat cek saldo.<br>Tx: "+tx;
 }
 </script></body></html>
