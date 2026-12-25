@@ -5,21 +5,24 @@
 <style>
 *{margin:0;box-sizing:border-box}
 body{background:#000;padding:14px}
-.layer{position:relative}
-.layer img{width:100%;display:block;border-radius:22px}
-button{position:absolute;left:7%;width:86%;padding:15px;border-radius:999px;cursor:pointer;
-background:rgba(0,26,51,.9);color:#fff;font:700 18px Arial;border:2px solid #00ccff;
+.top{height:98vw;overflow:hidden;border-radius:22px 22px 0 0}
+.bottom{height:98vw;overflow:hidden;border-radius:0 0 22px 22px;margin-top:16px}
+.top img,.bottom img{width:100%;display:block}
+.bottom img{transform:translateY(-56%)}
+button{display:block;width:92%;margin:14px auto 0;padding:15px;border-radius:999px;cursor:pointer;
+background:#001a33;color:#fff;font:700 18px Arial;border:2px solid #00ccff;
 box-shadow:0 0 18px #0099ff,inset 0 0 18px rgba(0,170,255,.5)}
-.connect{top:46.5%}
-.buy{top:51.5%}
-#info{position:absolute;left:5%;right:5%;top:56%;text-align:center;color:#39ff14;font:700 12px Arial;word-break:break-all}
+#info{margin-top:12px;text-align:center;color:#39ff14;font:700 12px Arial;word-break:break-all}
 </style></head><body>
-<div class="layer">
-<img src="tokenomics.png" alt="BOT4X">
-<button class="connect" onclick="connectWallet()">👛 Connect Wallet</button>
-<button class="buy" onclick="addToken()">🛒 Buy BOT4X</button>
+
+<div class="top"><img src="tokenomics.png" alt="BOT4X"></div>
+
+<button onclick="connectWallet()">👛 Connect Wallet</button>
+<button onclick="addToken()">🛒 Buy BOT4X</button>
 <div id="info"></div>
-</div>
+
+<div class="bottom"><img src="tokenomics.png" alt="BOT4X Tokenomics"></div>
+
 <script>
 const CONTRACT="0xaF9E708379327fEaA065F62453913e14413b185F";
 async function connectWallet(){
