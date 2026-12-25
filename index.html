@@ -10,6 +10,8 @@
 <style>
 body{font-family:Arial,sans-serif;background:#020617;color:#fff;margin:0;padding:16px}
 .card{background:#0f1b33;border:1px solid #1d4ed8;border-radius:16px;padding:18px;margin:14px auto;max-width:520px}
+.sellcard{background:#00e676;color:#000;border:1px solid #00e676;border-radius:16px;padding:18px;margin:14px auto;max-width:520px}
+.sellcard button{background:#000;color:#00e676}
 .logo{width:120px;height:120px;object-fit:cover;border-radius:50%;display:block;margin:0 auto;border:2px solid #38bdf8}
 .hero{width:100%;max-width:520px;display:block;margin:12px auto;border-radius:16px}
 h1{text-align:center;color:#38bdf8;margin:8px}
@@ -20,9 +22,10 @@ button{background:linear-gradient(90deg,#0284c7,#38bdf8);color:#fff;border:0;bor
 input{width:100%;box-sizing:border-box;padding:13px;border-radius:10px;border:0;font-size:16px}
 a{color:#7cc4ff;word-break:break-all}
 .small{font-size:13px;color:#c9d2e8;line-height:1.6}
+.sellcard .small{color:#000}
 .addr{font-size:12px;word-break:break-all;background:#020617;padding:10px;border-radius:8px}
- @media (min-width:700px){
-.card{max-width:760px;padding:26px}
+@media (min-width:700px){
+.card,.sellcard{max-width:760px;padding:26px}
 .hero{max-width:760px}
 .logo{width:160px;height:160px}
 .big{font-size:36px}
@@ -31,7 +34,7 @@ button,.btnlink{font-size:17px;padding:16px 20px}
 .small{font-size:15px}
 }
 @media (min-width:1200px){
-.card{max-width:900px}
+.card,.sellcard{max-width:900px}
 .hero{max-width:900px}
 }
 </style>
@@ -72,6 +75,15 @@ button,.btnlink{font-size:17px;padding:16px 20px}
 <div class="small" id="status"></div>
 </div>
 
+<div class="sellcard">
+<div><b>Jual BOT4X → POL</b></div>
+<p class="small">Harga jual: 10.000 BOT4X = 0,77 POL (fee 23%)</p>
+<input id="sellAmount" type="number" placeholder="Jumlah BOT4X, contoh 10000" oninput="hitungJual()">
+<p class="small" id="sellHasil"><b>Kamu terima: 0 POL</b></p>
+<button onclick="jualBOT4X()">Jual Sekarang</button>
+<div class="small" id="sellStatus"></div>
+</div>
+
 <div class="card">
 <h3>Cara Menambahkan Token BOT4X ke Wallet</h3>
 <button onclick="addPolygon()">1. Tambah Jaringan Polygon</button>
@@ -94,14 +106,20 @@ button,.btnlink{font-size:17px;padding:16px 20px}
 <div class="addr">0x0ba37097804CE3dbB479b8f946211d9B3250cFE8</div>
 <p><a target="_blank" href="https://polygonscan.com/address/0x0ba37097804CE3dbB479b8f946211d9B3250cFE8">Cek di Polygonscan</a></p>
 <button onclick="salin('0x0ba37097804CE3dbB479b8f946211d9B3250cFE8')">Salin Alamat Sale</button>
+<p class="small"><b>3. Kontrak Swap / Jual Balik</b></p>
+<div class="addr">0x89FDBdaB11864C966fDEb80AF5B493Aa55EeE919</div>
+<p><a target="_blank" href="https://polygonscan.com/address/0x89FDBdaB11864C966fDEb80AF5B493Aa55EeE919">Cek di Polygonscan</a></p>
+<button onclick="salin('0x89FDBdaB11864C966fDEb80AF5B493Aa55EeE919')">Salin Alamat Swap</button>
 <p class="small">Jaringan: Polygon. Selalu cocokkan alamat kontrak di atas sebelum membeli.</p>
 </div>
 
 <script>
 const TOKEN="0xaF9E708379327fEaA065F62453913e14413b185F";
 const SALE="0x0ba37097804CE3dbB479b8f946211d9B3250cFE8";
-const tokenAbi=["function balanceOf(address) view returns(uint256)"];
+const SWAP="0x89FDBdaB11864C966fDEb80AF5B493Aa55EeE919";
+const tokenAbi=["function balanceOf(address) view returns(uint256)","function approve(address,uint256) returns(bool)","function allowance(address,address) view returns(uint256)"];
 const saleAbi=["function tokensPerPOL() view returns(uint256)","function buy() payable"];
+const swapAbi=["function sell(uint256)"];
 const RPCS=["https://polygon-bor-rpc.publicnode.com","https://1rpc.io/matic","https://rpc.ankr.com/polygon","https://polygon-rpc.com"];
 let rate=10000,signer,account;
 const fmt=n=>Number(n).toLocaleString("id-ID");
@@ -147,6 +165,34 @@ async function buy(){
  document.getElementById("status").innerHTML='Transaksi terkirim: <a target="_blank" href="https://polygonscan.com/tx/'+tx.hash+'">cek di Polygonscan</a>';
  await tx.wait();connect();
 }
+function hitungJual(){
+ const j=parseFloat(document.getElementById("sellAmount").value)||0;
+ document.getElementById("sellHasil").innerHTML="<b>Kamu terima: "+(j/rate*0.77).toFixed(4)+" POL</b>";
+}
+async function jualBOT4X(){
+ const status=document.getElementById("sellStatus");
+ try{
+  const jumlah=document.getElementById("sellAmount").value;
+  if(!jumlah||jumlah<=0)return alert("Isi jumlah BOT4X dulu");
+  if(!signer)await connect();
+  const amount=ethers.parseUnits(jumlah,18);
+  const token=new ethers.Contract(TOKEN,tokenAbi,signer);
+  const izin=await token.allowance(account,SWAP);
+  if(izin<amount){
+   status.textContent="Langkah 1/2: setujui token di wallet...";
+   await (await token.approve(SWAP,amount)).wait();
+  }
+  status.textContent="Langkah 2/2: konfirmasi penjualan di wallet...";
+  const swap=new ethers.Contract(SWAP,swapAbi,signer);
+  const tx=await swap.sell(amount);
+  status.innerHTML='Transaksi terkirim: <a target="_blank" href="https://polygonscan.com/tx/'+tx.hash+'">cek di Polygonscan</a>';
+  await tx.wait();
+  status.textContent="Berhasil! POL sudah masuk ke wallet kamu.";
+  connect();
+ }catch(e){
+  status.textContent="Gagal: "+(e.reason||e.shortMessage||e.message);
+ }
+}
 async function addPolygon(){
  if(!window.ethereum)return alert("Buka halaman ini di browser MetaMask / Trust Wallet / TokenPocket");
  try{await window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x89"}]});}
@@ -159,46 +205,6 @@ async function addToken(){
  if(ok)alert("BOT4X berhasil ditambahkan ke wallet");
 }
 load();
-</script>
- <div style="max-width:520px;margin:20px auto;padding:20px;border:1px solid #333;border-radius:16px;text-align:center">
-  <h3>Jual BOT4X → POL</h3>
-  <p>Harga jual: 10.000 BOT4X = 0,77 POL (fee 23%)</p>
-  <input id="sellAmount" type="number" placeholder="Jumlah BOT4X, contoh 10000" style="width:90%;padding:12px;border-radius:10px" oninput="hitungJual()">
-  <p id="sellHasil">Kamu terima: 0 POL</p>
-  <button onclick="jualBOT4X()" style="padding:12px 24px;border-radius:10px;cursor:pointer">Jual Sekarang</button>
-  <p id="sellStatus"></p>
-</div>
-<script>
-const SWAP_ADDR = "0x89FDBdaB11864C966fDEb80AF5B493Aa55EeE919";
-const TOKEN_ADDR = "0xaF9E708379327fEaA065F62453913e14413b185F";
-function hitungJual(){
-  const j = parseFloat(document.getElementById("sellAmount").value) || 0;
-  document.getElementById("sellHasil").innerText = "Kamu terima: " + (j/10000*0.77).toFixed(4) + " POL";
-}
-async function jualBOT4X(){
-  const status = document.getElementById("sellStatus");
-  try{
-    const jumlah = document.getElementById("sellAmount").value;
-    if(!jumlah || jumlah <= 0) return alert("Isi jumlah BOT4X dulu");
-    if(!window.ethereum) return alert("Buka di browser wallet / install MetaMask");
-    const provider = new ethers.providers.Web3Provider(window.ethereum);
-    await provider.send("eth_requestAccounts", []);
-    const signer = provider.getSigner();
-    const amount = ethers.utils.parseUnits(jumlah, 18);
-    const token = new ethers.Contract(TOKEN_ADDR, ["function approve(address,uint256) returns (bool)","function allowance(address,address) view returns (uint256)"], signer);
-    const izin = await token.allowance(await signer.getAddress(), SWAP_ADDR);
-    if(izin.lt(amount)){
-      status.innerText = "Langkah 1/2: setujui token di wallet...";
-      await (await token.approve(SWAP_ADDR, amount)).wait();
-    }
-    status.innerText = "Langkah 2/2: konfirmasi penjualan di wallet...";
-    const swap = new ethers.Contract(SWAP_ADDR, ["function sell(uint256)"], signer);
-    await (await swap.sell(amount)).wait();
-    status.innerText = "Berhasil! POL sudah masuk ke wallet kamu.";
-  }catch(e){
-    status.innerText = "Gagal: " + (e.reason || e.message);
-  }
-}
 </script>
 </body>
 </html>
