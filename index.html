@@ -15,6 +15,7 @@ h1{text-align:center;color:#38bdf8;margin:8px}
 .sub{text-align:center;color:#c9d2e8}
 .big{font-size:28px;font-weight:bold;color:#38bdf8}
 button{background:linear-gradient(90deg,#0284c7,#38bdf8);color:#fff;border:0;border-radius:10px;padding:13px 18px;font-weight:bold;width:100%;margin-top:10px;cursor:pointer}
+.btnlink{display:block;text-align:center;text-decoration:none;background:#020617;color:#7cc4ff;border:1px solid #38bdf8;border-radius:10px;padding:13px 18px;font-weight:bold;margin-top:10px}
 input{width:100%;box-sizing:border-box;padding:13px;border-radius:10px;border:0;font-size:16px}
 a{color:#7cc4ff;word-break:break-all}
 .small{font-size:13px;color:#c9d2e8;line-height:1.6}
@@ -41,6 +42,10 @@ a{color:#7cc4ff;word-break:break-all}
 <div class="big" id="stock">Memuat...</div>
 <div class="small">Saldo Anda: <span id="balance">-</span> BOT4X</div>
 <button onclick="connect()">Connect Wallet</button>
+<p class="small">Buka dari Chrome dan Connect tidak bisa? Pindah ke aplikasi wallet dulu:</p>
+<a class="btnlink" href="https://metamask.app.link/dapp/jalero168.github.io/BOT4X">🦊 Buka di MetaMask</a>
+<a class="btnlink" href="https://link.trustwallet.com/open_url?coin_id=966&url=https://jalero168.github.io/BOT4X">🛡️ Buka di Trust Wallet</a>
+<a class="btnlink" href="tp://dapp?params=%7B%22url%22%3A%22https%3A%2F%2Fjalero168.github.io%2FBOT4X%22%2C%22chain%22%3A%22POLYGON%22%7D">💎 Buka di TokenPocket</a>
 </div>
 
 <div class="card">
@@ -56,7 +61,7 @@ a{color:#7cc4ff;word-break:break-all}
 <button onclick="addPolygon()">1. Tambah Jaringan Polygon</button>
 <button onclick="addToken()">2. Tambah Token BOT4X Otomatis</button>
 <p class="small"><b>Kalau tombol otomatis tidak bisa, cara manual:</b></p>
-<p class="small">1. Buka MetaMask / Trust Wallet<br>2. Pilih jaringan <b>Polygon</b><br>3. Klik <b>Import Token / Tambah Token</b><br>4. Pilih <b>Custom Token / Token Khusus</b><br>5. Tempel alamat kontrak ini:</p>
+<p class="small">1. Buka MetaMask / Trust Wallet / TokenPocket<br>2. Pilih jaringan <b>Polygon</b><br>3. Klik <b>Import Token / Tambah Token</b><br>4. Pilih <b>Custom Token / Token Khusus</b><br>5. Tempel alamat kontrak ini:</p>
 <div class="addr">0xaF9E708379327fEaA065F62453913e14413b185F</div>
 <button onclick="salin('0xaF9E708379327fEaA065F62453913e14413b185F')">Salin Alamat Token</button>
 <p class="small">6. Simbol: <b>BOT4X</b><br>7. Desimal: <b>18</b><br>8. Klik <b>Import / Tambah</b>, selesai.</p>
@@ -111,7 +116,7 @@ function estimate(){
 }
 document.getElementById("amount").addEventListener("input",estimate);
 async function connect(){
- if(!window.ethereum)return alert("Buka di browser MetaMask / Trust Wallet");
+ if(!window.ethereum)return alert("Buka di browser MetaMask / Trust Wallet / TokenPocket, atau klik tombol Buka di MetaMask / Trust Wallet / TokenPocket di atas");
  const p=new ethers.BrowserProvider(window.ethereum);
  await p.send("eth_requestAccounts",[]);
  signer=await p.getSigner();account=await signer.getAddress();
@@ -127,12 +132,12 @@ async function buy(){
  await tx.wait();connect();
 }
 async function addPolygon(){
- if(!window.ethereum)return alert("Buka halaman ini di browser MetaMask / Trust Wallet");
+ if(!window.ethereum)return alert("Buka halaman ini di browser MetaMask / Trust Wallet / TokenPocket");
  try{await window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x89"}]});}
  catch(e){await window.ethereum.request({method:"wallet_addEthereumChain",params:[{chainId:"0x89",chainName:"Polygon Mainnet",nativeCurrency:{name:"POL",symbol:"POL",decimals:18},rpcUrls:["https://polygon-rpc.com"],blockExplorerUrls:["https://polygonscan.com"]}]});}
 }
 async function addToken(){
- if(!window.ethereum)return alert("Buka halaman ini di browser MetaMask / Trust Wallet");
+ if(!window.ethereum)return alert("Buka halaman ini di browser MetaMask / Trust Wallet / TokenPocket");
  await addPolygon();
  const ok=await window.ethereum.request({method:"wallet_watchAsset",params:{type:"ERC20",options:{address:TOKEN,symbol:"BOT4X",decimals:18,image:location.origin+location.pathname.replace("index.html","")+"logo.png"}}});
  if(ok)alert("BOT4X berhasil ditambahkan ke wallet");
