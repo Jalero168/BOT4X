@@ -3,25 +3,59 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BOT4X</title>
 <style>
-*{margin:0;box-sizing:border-box}
-body{background:#000;padding:14px}
-.top{height:98vw;overflow:hidden;border-radius:22px 22px 0 0}
-.bottom{height:98vw;overflow:hidden;border-radius:0 0 22px 22px;margin-top:16px}
-.top img,.bottom img{width:100%;display:block}
-.bottom img{transform:translateY(-56%)}
-button{display:block;width:92%;margin:14px auto 0;padding:15px;border-radius:999px;cursor:pointer;
-background:#001a33;color:#fff;font:700 18px Arial;border:2px solid #00ccff;
-box-shadow:0 0 18px #0099ff,inset 0 0 18px rgba(0,170,255,.5)}
+*{margin:0;box-sizing:border-box;font-family:Arial}
+body{background:radial-gradient(circle at 50% 35%,#002a66,#000 65%);color:#fff;padding:14px;min-height:100dvh;overflow-x:hidden}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{display:flex;align-items:center;gap:6px;font-size:22px;font-weight:900;font-style:italic}
+.brand img{width:38px;height:38px;border-radius:50%;border:2px solid #00aaff}
+.brand b{color:#39ff14}
+nav{display:flex;gap:10px;font-size:11px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{border-bottom:2px solid #00aaff;padding-bottom:3px}
+.topbtn{background:#001a33;color:#fff;border:1px solid #00aaff;border-radius:12px;padding:8px 10px;font-size:11px;box-shadow:0 0 12px #0077ff;cursor:pointer;white-space:nowrap}
+.robotwrap{text-align:center;margin-top:6px;position:relative}
+.robotwrap:before{content:"";position:absolute;left:5%;right:5%;bottom:8%;height:70px;border:3px solid #00aaff;border-radius:50%;transform:rotate(-6deg);box-shadow:0 0 35px #0099ff,inset 0 0 35px #0099ff;opacity:.8}
+.robot{width:min(72vw,330px);position:relative;filter:drop-shadow(0 0 28px #0099ff)}
+h1{text-align:center;font-size:clamp(52px,15vw,86px);font-style:italic;font-weight:900;letter-spacing:1px;line-height:1;
+background:linear-gradient(#fff,#8fd8ff 45%,#fff 55%,#4da6ff);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 14px #0099ff)}
+h1 span{color:#39ff14;-webkit-text-fill-color:#39ff14}
+.tag{text-align:center;letter-spacing:3px;font-size:12px;margin:8px 0 16px;color:#dff4ff}
+.cards{display:grid;grid-template-columns:1.2fr .8fr 1.5fr .9fr;gap:8px}
+.card{background:rgba(0,25,60,.75);border:1px solid #0088ff;border-radius:12px;padding:12px 4px;text-align:center;box-shadow:0 0 16px rgba(0,119,255,.65),inset 0 0 18px rgba(0,119,255,.35);font-size:10px}
+.card .icon{font-size:26px;margin-bottom:7px}
+.card b{display:block;font-size:12px;margin-top:4px}
+.green{color:#39ff14}.purple{color:#c04dff}
+.buttons{display:flex;gap:12px;justify-content:center;margin-top:18px}
+.buttons button{flex:1;max-width:230px;padding:15px 6px;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer}
+.connect{background:#001226;color:#fff;border:2px solid #00aaff;box-shadow:0 0 18px #0077ff}
+.buy{background:linear-gradient(90deg,#0077ff,#00e5ff);color:#fff;border:0;box-shadow:0 0 24px #00bbff}
 #info{margin-top:12px;text-align:center;color:#39ff14;font:700 12px Arial;word-break:break-all}
+footer{text-align:center;margin-top:18px;font-size:10px;letter-spacing:3px;color:#bfe9ff}
 </style></head><body>
 
-<div class="top"><img src="tokenomics.png" alt="BOT4X"></div>
+<header>
+<div class="brand"><img src="logo.png">bot4<b>X</b></div>
+<nav><a href="#">Home</a><a href="#tokenomics">Tokenomics</a><a href="#">Data</a><a href="#">Roadmap</a><a href="#">About</a></nav>
+<button class="topbtn" onclick="connectWallet()">👛 Connect Wallet</button>
+</header>
 
-<button onclick="connectWallet()">👛 Connect Wallet</button>
-<button onclick="addToken()">🛒 Buy BOT4X</button>
+<div class="robotwrap"><img class="robot" src="Bot.png" alt="BOT4X Robot"></div>
+<h1>BOT4<span>X</span></h1>
+<div class="tag">Automation • Innovation • Intelligence</div>
+
+<div class="cards" id="tokenomics">
+<div class="card"><div class="icon">🪙</div>Total Supply<b>807,410,000 <span class="green">BOT4X</span></b></div>
+<div class="card"><div class="icon purple">⬡</div>Chain<b>Polygon</b></div>
+<div class="card"><div class="icon">🛡️ 🔥 🚫</div><b>No Mint • No Burn • No Tax</b></div>
+<div class="card"><div class="icon">&lt;/&gt;</div>Developer<b>Dev-JLR</b></div>
+</div>
+
+<div class="buttons">
+<button class="connect" onclick="connectWallet()">👛 Connect Wallet</button>
+<button class="buy" onclick="addToken()">🛒 Buy BOT4X</button>
+</div>
 <div id="info"></div>
-
-<div class="bottom"><img src="tokenomics.png" alt="BOT4X Tokenomics"></div>
+<footer>SMARTER BOTS. STRONGER FUTURE.<br><br>⚙️ AUTOMATION &nbsp;|&nbsp; 💡 INNOVATION &nbsp;|&nbsp; 🧠 INTELLIGENCE</footer>
 
 <script>
 const CONTRACT="0xaF9E708379327fEaA065F62453913e14413b185F";
