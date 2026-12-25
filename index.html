@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BOT4X - Holder prelaunch</title>
+<title>BOT4X - Holder Prelaunch</title>
 <link rel="icon" type="image/png" href="logo.png?v=3">
 <link rel="apple-touch-icon" href="logo.png?v=3">
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
@@ -20,6 +20,7 @@ h1{text-align:center;color:#38bdf8;margin:2px;font-size:30px}
 .sub{text-align:center;color:#c9d2e8;font-size:13px}
 .big{font-size:23px;font-weight:bold;color:#38bdf8}
 button,.btn{display:block;text-align:center;text-decoration:none;background:linear-gradient(90deg,#0284c7,#38bdf8);color:#fff;border:0;border-radius:9px;padding:10px;font-weight:bold;width:100%;margin-top:8px;cursor:pointer;font-size:15px}
+button:disabled{opacity:.5;cursor:not-allowed}
 .btn{background:#020617;color:#7cc4ff;border:1px solid #38bdf8}
 .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
 .row .btn{font-size:13px;padding:9px 2px}
@@ -50,7 +51,7 @@ a{color:#7cc4ff}
 <div>Stok Dijual</div>
 <div class="big" id="stock">Memuat...</div>
 <div class="small">Saldo Anda: <span id="balance">-</span> BOT4X</div>
-<button onclick="connect()">Connect Wallet</button>
+<button id="connectBtn" onclick="connect()">Connect Wallet</button>
 <div class="row">
 <a class="btn" href="https://metamask.app.link/dapp/jalero168.github.io/BOT4X/">🦊 MetaMask</a>
 <a class="btn" href="intent://open_url?coin_id=966&url=https%3A%2F%2Fjalero168.github.io%2FBOT4X%2F#Intent;scheme=trust;package=com.wallet.crypto.trustapp;end">🛡️ Trust</a>
@@ -65,18 +66,18 @@ a{color:#7cc4ff}
 
 <div class="card">
 <b>Beli BOT4X</b>
-<input id="amount" type="number" step="0.01" placeholder="Jumlah POL, contoh 0.01">
+<input id="amount" type="number" step="0.01" min="0" placeholder="Jumlah POL, contoh 0.01">
 <div class="small" id="estimate"></div>
-<button onclick="buy()">Buy BOT4X</button>
+<button id="buyBtn" onclick="buy()">Buy BOT4X</button>
 <div class="small" id="status"></div>
 </div>
 
 <div class="card sell">
 <b>Jual BOT4X → POL</b>
 <p class="small">10.000 BOT4X = 0,77 POL (fee 23%)</p>
-<input id="sellAmount" type="number" placeholder="Jumlah BOT4X, contoh 10000" oninput="hitungJual()">
+<input id="sellAmount" type="number" min="0" placeholder="Jumlah BOT4X, contoh 10000" oninput="hitungJual()">
 <p class="small" id="sellHasil"><b>Kamu terima: 0 POL</b></p>
-<button onclick="jualBOT4X()">Jual Sekarang</button>
+<button id="sellBtn" onclick="jualBOT4X()">Jual Sekarang</button>
 <div class="small" id="sellStatus"></div>
 </div>
 
@@ -125,6 +126,7 @@ a{color:#7cc4ff}
 <p class="small foot">⚠️ Harga dapat berubah sewaktu-waktu. Harga berlaku adalah saat transaksi terkonfirmasi di blockchain.</p>
 
 </div>
+
 <script>
 const TOKEN="0xaF9E708379327fEaA065F62453913e14413b185F";
 const SALE="0x0ba37097804CE3dbB479b8f946211d9B3250cFE8";
@@ -133,15 +135,21 @@ const tokenAbi=["function balanceOf(address) view returns(uint256)","function ap
 const saleAbi=["function buy() payable"];
 const swapAbi=["function sell(uint256)"];
 const RPCS=["https://polygon.drpc.org","https://polygon.llamarpc.com","https://polygon-bor-rpc.publicnode.com","https://1rpc.io/matic","https://polygon-mainnet.public.blastapi.io","https://polygon-rpc.com"];
-let rate=10000,signer,account;
+let rate=10000,signer,account,rawProvider;
 const fmt=n=>Number(n).toLocaleString("id-ID");
 const $=id=>document.getElementById(id);
-function salin(t){navigator.clipboard.writeText(t);alert("Disalin")}
+
+async function salin(t){
+ try{await navigator.clipboard.writeText(t);alert("Disalin");}
+ catch(e){prompt("Salin manual:",t);}
+}
+
 async function ethCall(to,data){
  const req=url=>fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},signal:AbortSignal.timeout(5000),body:JSON.stringify({jsonrpc:"2.0",id:1,method:"eth_call",params:[{to,data},"latest"]})})
   .then(r=>r.json()).then(j=>{if(!j.result||j.result==="0x")throw 0;return BigInt(j.result)});
  return Promise.any(RPCS.map(req));
 }
+
 async function load(){
  try{
   const pad=SALE.slice(2).toLowerCase().padStart(64,"0");
@@ -150,51 +158,115 @@ async function load(){
    ethCall(SALE,ethers.id("tokensPerPOL()").slice(0,10))
   ]);
   if(r.status==="fulfilled"){let v=r.value;rate=v>1000000000000n?Number(ethers.formatEther(v)):Number(v);}
-  if(stock.status==="fulfilled")$("stock").textContent=fmt(ethers.formatEther(stock.value))+" BOT4X";
-  else $("stock").textContent="Gagal memuat, refresh";
+  $("stock").textContent=stock.status==="fulfilled"
+    ? fmt(ethers.formatEther(stock.value))+" BOT4X"
+    : "Gagal memuat, refresh";
  }catch(e){$("stock").textContent="Gagal memuat, refresh";}
  $("price").textContent="1 POL = "+fmt(rate)+" BOT4X";
  try{
   const d=await(await fetch("https://api.coingecko.com/api/v3/simple/price?ids=polygon-ecosystem-token&vs_currencies=idr")).json();
   const v=Object.values(d)[0];
-  $("priceIdr").textContent="(1 BOT4X ≈ Rp"+(v.idr/rate).toLocaleString("id-ID",{maximumFractionDigits:4})+")";
+  if(v&&v.idr)$("priceIdr").textContent="(1 BOT4X ≈ Rp"+(v.idr/rate).toLocaleString("id-ID",{maximumFractionDigits:4})+")";
  }catch(e){}
- estimate();
+ estimate(); hitungJual();
 }
+
 function estimate(){
  const a=parseFloat($("amount").value||0);
- $("estimate").textContent=a?("Perkiraan terima "+fmt(a*rate)+" BOT4X"):"";
+ $("estimate").textContent=a>0?("Perkiraan terima "+fmt(a*rate)+" BOT4X"):"";
 }
 $("amount").addEventListener("input",estimate);
+
+async function ensurePolygon(){
+ if(!rawProvider)return;
+ try{
+  await rawProvider.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x89"}]});
+ }catch(e){
+  if(e.code===4902){
+   await rawProvider.request({method:"wallet_addEthereumChain",params:[{chainId:"0x89",chainName:"Polygon Mainnet",nativeCurrency:{name:"POL",symbol:"POL",decimals:18},rpcUrls:["https://polygon-rpc.com"],blockExplorerUrls:["https://polygonscan.com"]}]});
+  }
+ }
+}
+
+async function refreshBalance(){
+ if(!signer||!account)return;
+ try{
+  const token=new ethers.Contract(TOKEN,tokenAbi,signer);
+  $("balance").textContent=fmt(ethers.formatEther(await token.balanceOf(account)));
+ }catch(e){}
+}
+
 async function connect(){
- if(!window.ethereum){alert("Buka di browser MetaMask / Trust Wallet / TokenPocket, atau klik tombol wallet di atas");return false;}
- const p=new ethers.BrowserProvider(window.ethereum);
- await p.send("eth_requestAccounts",[]);
- signer=await p.getSigner();account=await signer.getAddress();
- const token=new ethers.Contract(TOKEN,tokenAbi,signer);
- $("balance").textContent=fmt(ethers.formatEther(await token.balanceOf(account)));
- load();
- return true;
+ const btn=$("connectBtn");
+ try{
+  btn.disabled=true; btn.textContent="Menghubungkan...";
+  rawProvider=window.ethereum||null;
+  if(!rawProvider){
+   if(!window.connectThirdweb)throw new Error("Sistem connect belum siap, tunggu 3 detik lalu coba lagi");
+   rawProvider=await window.connectThirdweb();
+  }
+  const p=new ethers.BrowserProvider(rawProvider);
+  await p.send("eth_requestAccounts",[]);
+  await ensurePolygon();
+  const p2=new ethers.BrowserProvider(rawProvider);
+  signer=await p2.getSigner();
+  account=await signer.getAddress();
+  btn.textContent="✅ "+account.slice(0,6)+"..."+account.slice(-4);
+  await refreshBalance();
+  load();
+  return true;
+ }catch(e){
+  btn.textContent="Connect Wallet";
+  const m=e.shortMessage||e.message||"";
+  if(!m.includes("rejected")&&!m.includes("denied"))alert("Gagal connect: "+m);
+  return false;
+ }finally{btn.disabled=false;}
 }
+
+function pesanError(e){
+ const m=e.reason||e.shortMessage||e.message||"";
+ if(m.includes("rejected")||m.includes("denied"))return "Dibatalkan di wallet.";
+ if(m.includes("insufficient funds"))return "Saldo POL tidak cukup untuk transaksi + gas fee.";
+ if(m.includes("coalesce"))return "Transaksi terkirim, cek riwayat wallet kamu. Kalau saldo berubah, berarti berhasil.";
+ return "Gagal: "+m;
+}
+
 async function buy(){
- if(!signer&&!(await connect()))return;
- const sale=new ethers.Contract(SALE,saleAbi,signer);
- const tx=await sale.buy({value:ethers.parseEther($("amount").value)});
- $("status").innerHTML='Transaksi terkirim: <a target="_blank" href="https://polygonscan.com/tx/'+tx.hash+'">cek di Polygonscan</a>';
- await tx.wait();connect();
+ const status=$("status"),btn=$("buyBtn");
+ try{
+  const jumlah=$("amount").value;
+  if(!jumlah||parseFloat(jumlah)<=0)return alert("Isi jumlah POL dulu, contoh 0.01");
+  if(!signer&&!(await connect()))return;
+  await ensurePolygon();
+  btn.disabled=true; btn.textContent="Memproses...";
+  status.textContent="Konfirmasi pembelian di wallet...";
+  const sale=new ethers.Contract(SALE,saleAbi,signer);
+  const tx=await sale.buy({value:ethers.parseEther(jumlah)});
+  status.innerHTML='Transaksi terkirim: <a target="_blank" href="https://polygonscan.com/tx/'+tx.hash+'">cek di Polygonscan</a>';
+  await tx.wait();
+  status.textContent="Berhasil! BOT4X sudah masuk ke wallet kamu.";
+  await refreshBalance(); load();
+ }catch(e){status.textContent=pesanError(e);}
+ finally{btn.disabled=false;btn.textContent="Buy BOT4X";}
 }
+
 function hitungJual(){
  const j=parseFloat($("sellAmount").value)||0;
  $("sellHasil").innerHTML="<b>Kamu terima: "+(j/rate*0.77).toFixed(4)+" POL</b>";
 }
+
 async function jualBOT4X(){
- const status=$("sellStatus");
+ const status=$("sellStatus"),btn=$("sellBtn");
  try{
   const jumlah=$("sellAmount").value;
-  if(!jumlah||jumlah<=0)return alert("Isi jumlah BOT4X dulu");
+  if(!jumlah||parseFloat(jumlah)<=0)return alert("Isi jumlah BOT4X dulu");
   if(!signer&&!(await connect()))return;
+  await ensurePolygon();
+  btn.disabled=true; btn.textContent="Memproses...";
   const amount=ethers.parseUnits(jumlah,18);
   const token=new ethers.Contract(TOKEN,tokenAbi,signer);
+  const bal=await token.balanceOf(account);
+  if(bal<amount){status.textContent="Saldo BOT4X kamu tidak cukup.";return;}
   if(await token.allowance(account,SWAP)<amount){
    status.textContent="Langkah 1/2: setujui token di wallet...";
    await (await token.approve(SWAP,amount)).wait();
@@ -204,29 +276,52 @@ async function jualBOT4X(){
   status.innerHTML='Transaksi terkirim: <a target="_blank" href="https://polygonscan.com/tx/'+tx.hash+'">cek di Polygonscan</a>';
   await tx.wait();
   status.textContent="Berhasil! POL sudah masuk ke wallet kamu.";
-  connect();
+  await refreshBalance(); load();
  }catch(e){
-  const m=e.reason||e.shortMessage||e.message||"";
-  if(m.includes("coalesce")){
-   status.textContent="Transaksi terkirim, cek riwayat wallet kamu. Kalau BOT4X berkurang dan POL bertambah, berarti berhasil.";
-   setTimeout(connect,5000);
-  }else if(m.includes("rejected")||m.includes("denied")){
-   status.textContent="Dibatalkan di wallet.";
-  }else status.textContent="Gagal: "+m;
- }
+  status.textContent=pesanError(e);
+  if((e.message||"").includes("coalesce"))setTimeout(refreshBalance,5000);
+ }finally{btn.disabled=false;btn.textContent="Jual Sekarang";}
 }
+
 async function addPolygon(){
  if(!window.ethereum)return alert("Buka halaman ini di browser MetaMask / Trust Wallet / TokenPocket");
- try{await window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x89"}]});}
- catch(e){await window.ethereum.request({method:"wallet_addEthereumChain",params:[{chainId:"0x89",chainName:"Polygon Mainnet",nativeCurrency:{name:"POL",symbol:"POL",decimals:18},rpcUrls:["https://polygon-rpc.com"],blockExplorerUrls:["https://polygonscan.com"]}]});}
+ rawProvider=window.ethereum;
+ await ensurePolygon();
+ alert("Jaringan Polygon aktif");
 }
+
 async function addToken(){
  if(!window.ethereum)return alert("Buka halaman ini di browser MetaMask / Trust Wallet / TokenPocket");
- await addPolygon();
+ rawProvider=window.ethereum;
+ await ensurePolygon();
  const ok=await window.ethereum.request({method:"wallet_watchAsset",params:{type:"ERC20",options:{address:TOKEN,symbol:"BOT4X",decimals:18,image:location.origin+location.pathname.replace("index.html","")+"logo.png"}}});
  if(ok)alert("BOT4X berhasil ditambahkan ke wallet");
 }
+
+if(window.ethereum){
+ window.ethereum.on?.("accountsChanged",()=>location.reload());
+ window.ethereum.on?.("chainChanged",()=>location.reload());
+}
+
 load();
+setInterval(load,60000);
 </script>
+
+<script type="module">
+import { createThirdwebClient } from "https://esm.sh/thirdweb@5";
+import { createWallet } from "https://esm.sh/thirdweb@5/wallets";
+import { polygon } from "https://esm.sh/thirdweb@5/chains";
+
+const client = createThirdwebClient({
+  clientId: "f43ae8f9ed195d5e00a6c6eb7e6940ba"
+});
+
+window.connectThirdweb = async () => {
+  const wallet = createWallet("walletConnect");
+  await wallet.connect({ client, chain: polygon });
+  return wallet.getProvider();
+};
+</script>
+
 </body>
 </html>
