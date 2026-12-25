@@ -10,7 +10,7 @@
 body{font-family:Arial,sans-serif;background:#020617;color:#fff;margin:0;padding:16px}
 .card{background:#0f1b33;border:1px solid #1d4ed8;border-radius:16px;padding:18px;margin:14px auto;max-width:520px}
 .logo{width:120px;height:120px;object-fit:cover;border-radius:50%;display:block;margin:0 auto;border:2px solid #38bdf8}
-.hero{width:100%;max-width:520px;height:340px;object-fit:cover;object-position:center 38%;display:block;margin:12px auto;border-radius:16px}
+.hero{width:100%;max-width:520px;display:block;margin:12px auto;border-radius:16px}
 h1{text-align:center;color:#38bdf8;margin:8px}
 .sub{text-align:center;color:#c9d2e8}
 .big{font-size:28px;font-weight:bold;color:#38bdf8}
@@ -26,7 +26,7 @@ a{color:#7cc4ff;word-break:break-all}
 <img class="logo" src="logo.png" alt="Logo BOT4X">
 <h1>BOT4X</h1>
 <div class="sub">Automation • Innovation • Intelligence</div>
-<img class="hero" src="body.png" alt="Robot BOT4X">
+<img class="hero" src="Bot4X%20Neon%20Robot%20Intelligence%20Hub.png" alt="Robot BOT4X">
 
 <div class="card">
 <div>Harga Saat Ini</div>
@@ -85,7 +85,6 @@ const RPCS=["https://polygon-bor-rpc.publicnode.com","https://1rpc.io/matic","ht
 let rate=10000,signer,account;
 const fmt=n=>Number(n).toLocaleString("id-ID");
 function salin(t){navigator.clipboard.writeText(t);alert("Alamat disalin")}
-
 async function load(){
  for(const url of RPCS){
   try{
@@ -111,7 +110,6 @@ function estimate(){
  document.getElementById("estimate").textContent=a?("Anda menerima perkiraan "+fmt(a*rate)+" BOT4X"):"";
 }
 document.getElementById("amount").addEventListener("input",estimate);
-
 async function connect(){
  if(!window.ethereum)return alert("Buka di browser MetaMask / Trust Wallet");
  const p=new ethers.BrowserProvider(window.ethereum);
