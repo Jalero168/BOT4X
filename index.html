@@ -10,8 +10,9 @@
 <style>
 body{font-family:Arial,sans-serif;background:#020617;color:#fff;margin:0;padding:16px}
 .card{background:#0f1b33;border:1px solid #1d4ed8;border-radius:16px;padding:18px;margin:14px auto;max-width:520px}
-.sellcard{background:#00e676;color:#000;border:1px solid #00e676;border-radius:16px;padding:18px;margin:14px auto;max-width:520px}
-.sellcard button{background:#000;color:#00e676}
+.sellcard{background:#0a2e1f;color:#eafff3;border:1px solid #00c853;border-radius:16px;padding:14px 18px;margin:14px auto;max-width:520px}
+.sellcard p{margin:6px 0}
+.sellcard button{background:linear-gradient(90deg,#00c853,#00e676);color:#000}
 .logo{width:120px;height:120px;object-fit:cover;border-radius:50%;display:block;margin:0 auto;border:2px solid #38bdf8}
 .hero{width:100%;max-width:520px;display:block;margin:12px auto;border-radius:16px}
 h1{text-align:center;color:#38bdf8;margin:8px}
@@ -22,10 +23,11 @@ button{background:linear-gradient(90deg,#0284c7,#38bdf8);color:#fff;border:0;bor
 input{width:100%;box-sizing:border-box;padding:13px;border-radius:10px;border:0;font-size:16px}
 a{color:#7cc4ff;word-break:break-all}
 .small{font-size:13px;color:#c9d2e8;line-height:1.6}
-.sellcard .small{color:#000}
+.sellcard .small{color:#c8f7dc}
 .addr{font-size:12px;word-break:break-all;background:#020617;padding:10px;border-radius:8px}
 @media (min-width:700px){
-.card,.sellcard{max-width:760px;padding:26px}
+.card{max-width:760px;padding:26px}
+.sellcard{max-width:760px;padding:18px 26px}
 .hero{max-width:760px}
 .logo{width:160px;height:160px}
 .big{font-size:36px}
@@ -150,16 +152,17 @@ function estimate(){
 }
 document.getElementById("amount").addEventListener("input",estimate);
 async function connect(){
- if(!window.ethereum)return alert("Buka di browser MetaMask / Trust Wallet / TokenPocket, atau klik tombol Buka di MetaMask / Trust Wallet / TokenPocket di atas");
+ if(!window.ethereum){alert("Buka di browser MetaMask / Trust Wallet / TokenPocket, atau klik tombol Buka di MetaMask / Trust Wallet / TokenPocket di atas");return false;}
  const p=new ethers.BrowserProvider(window.ethereum);
  await p.send("eth_requestAccounts",[]);
  signer=await p.getSigner();account=await signer.getAddress();
  const token=new ethers.Contract(TOKEN,tokenAbi,signer);
  document.getElementById("balance").textContent=fmt(ethers.formatEther(await token.balanceOf(account)));
  load();
+ return true;
 }
 async function buy(){
- if(!signer)await connect();
+ if(!signer&&!(await connect()))return;
  const sale=new ethers.Contract(SALE,saleAbi,signer);
  const tx=await sale.buy({value:ethers.parseEther(document.getElementById("amount").value)});
  document.getElementById("status").innerHTML='Transaksi terkirim: <a target="_blank" href="https://polygonscan.com/tx/'+tx.hash+'">cek di Polygonscan</a>';
@@ -174,7 +177,7 @@ async function jualBOT4X(){
  try{
   const jumlah=document.getElementById("sellAmount").value;
   if(!jumlah||jumlah<=0)return alert("Isi jumlah BOT4X dulu");
-  if(!signer)await connect();
+  if(!signer&&!(await connect()))return;
   const amount=ethers.parseUnits(jumlah,18);
   const token=new ethers.Contract(TOKEN,tokenAbi,signer);
   const izin=await token.allowance(account,SWAP);
@@ -190,7 +193,15 @@ async function jualBOT4X(){
   status.textContent="Berhasil! POL sudah masuk ke wallet kamu.";
   connect();
  }catch(e){
-  status.textContent="Gagal: "+(e.reason||e.shortMessage||e.message);
+  const m=e.reason||e.shortMessage||e.message||"";
+  if(m.includes("coalesce")){
+   status.textContent="Transaksi terkirim, cek riwayat wallet kamu. Kalau BOT4X berkurang dan POL bertambah, berarti berhasil.";
+   setTimeout(connect,5000);
+  }else if(m.includes("rejected")||m.includes("denied")){
+   status.textContent="Dibatalkan di wallet.";
+  }else{
+   status.textContent="Gagal: "+m;
+  }
  }
 }
 async function addPolygon(){
