@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BOT4X - Holder Awal</title>
-<link rel="icon" type="image/png" sizes="512x512" href="favicon.png?v=1">
-<link rel="apple-touch-icon" href="favicon.png?v=1">
+<link rel="icon" type="image/png" href="Futuristic%20Chrome%20Robot%20BOT4X%20Emblem.png?v=2">
+<link rel="apple-touch-icon" href="Futuristic%20Chrome%20Robot%20BOT4X%20Emblem.png?v=2">
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
 <style>
 body{font-family:Arial,sans-serif;background:#020617;color:#fff;margin:0;padding:16px}
@@ -25,10 +25,10 @@ a{color:#7cc4ff;word-break:break-all}
 </head>
 <body>
 
-<img class="logo" src="logo.png" alt="Logo BOT4X">
+<img class="logo" src="Futuristic%20Chrome%20Robot%20BOT4X%20Emblem.png" alt="Logo BOT4X">
 <h1>BOT4X</h1>
 <div class="sub">Automation • Innovation • Intelligence</div>
-<img class="hero" src="Bot4X%20Neon%20Robot%20Intelligence%20Hub.png" alt="Robot BOT4X">
+<img class="hero" src="Bot4X%20Neon%20Robot%20Crypto%20Poster.png" alt="Robot BOT4X">
 
 <div class="card">
 <div>Harga Saat Ini</div>
@@ -142,7 +142,7 @@ async function addPolygon(){
 async function addToken(){
  if(!window.ethereum)return alert("Buka halaman ini di browser MetaMask / Trust Wallet / TokenPocket");
  await addPolygon();
- const ok=await window.ethereum.request({method:"wallet_watchAsset",params:{type:"ERC20",options:{address:TOKEN,symbol:"BOT4X",decimals:18,image:location.origin+location.pathname.replace("index.html","")+"logo.png"}}});
+ const ok=await window.ethereum.request({method:"wallet_watchAsset",params:{type:"ERC20",options:{address:TOKEN,symbol:"BOT4X",decimals:18,image:location.origin+location.pathname.replace("index.html","")+"Futuristic%20Chrome%20Robot%20BOT4X%20Emblem.png"}}});
  if(ok)alert("BOT4X berhasil ditambahkan ke wallet");
 }
 load();
