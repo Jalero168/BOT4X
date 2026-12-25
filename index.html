@@ -45,7 +45,9 @@ a{color:#7cc4ff;word-break:break-all}
 <p class="small">Buka dari Chrome dan Connect tidak bisa? Pindah ke aplikasi wallet dulu:</p>
 <a class="btnlink" href="https://metamask.app.link/dapp/jalero168.github.io/BOT4X">🦊 Buka di MetaMask</a>
 <a class="btnlink" href="https://link.trustwallet.com/open_url?coin_id=966&url=https://jalero168.github.io/BOT4X">🛡️ Buka di Trust Wallet</a>
-<a class="btnlink" href="tp://dapp?params=%7B%22url%22%3A%22https%3A%2F%2Fjalero168.github.io%2FBOT4X%22%2C%22chain%22%3A%22POLYGON%22%7D">💎 Buka di TokenPocket</a>
+<a class="btnlink" href="intent://dapp?params=%7B%22url%22%3A%22https%3A%2F%2Fjalero168.github.io%2FBOT4X%22%2C%22chain%22%3A%22POLYGON%22%7D#Intent;scheme=tp;package=vip.mytokenpocket;end">💎 Buka di TokenPocket</a>
+<button onclick="salin('https://jalero168.github.io/BOT4X')">📋 Salin Link Buat TokenPocket</button>
+<p class="small">TokenPocket tidak terbuka? Klik Salin Link, buka aplikasi TokenPocket, masuk menu Discover / Jelajahi, tempel linknya di kolom pencarian DApp.</p>
 </div>
 
 <div class="card">
@@ -89,7 +91,7 @@ const saleAbi=["function tokensPerPOL() view returns(uint256)","function buy() p
 const RPCS=["https://polygon-bor-rpc.publicnode.com","https://1rpc.io/matic","https://rpc.ankr.com/polygon","https://polygon-rpc.com"];
 let rate=10000,signer,account;
 const fmt=n=>Number(n).toLocaleString("id-ID");
-function salin(t){navigator.clipboard.writeText(t);alert("Alamat disalin")}
+function salin(t){navigator.clipboard.writeText(t);alert("Disalin")}
 async function load(){
  for(const url of RPCS){
   try{
