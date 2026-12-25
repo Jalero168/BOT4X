@@ -4,33 +4,29 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BOT4X - Holder Awal</title>
+<link rel="icon" href="logo.png">
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
 <style>
-body{font-family:Arial,sans-serif;background:#0b1020;color:#fff;margin:0;padding:20px}
-.card{background:#151c33;border-radius:16px;padding:18px;margin:14px auto;max-width:520px}
-h1{text-align:center;color:#f5c542;margin:6px}
-.sub{text-align:center;color:#c9d2e8;margin-bottom:10px}
-.logo{width:110px;height:110px;margin:0 auto;display:block}
-.robot{font-size:74px;text-align:center;line-height:1}
-.big{font-size:28px;font-weight:bold;color:#f5c542}
-button{background:#f5c542;border:0;border-radius:10px;padding:13px 18px;font-weight:bold;width:100%;margin-top:10px;cursor:pointer}
+body{font-family:Arial,sans-serif;background:#020617;color:#fff;margin:0;padding:16px}
+.card{background:#0f1b33;border:1px solid #1d4ed8;border-radius:16px;padding:18px;margin:14px auto;max-width:520px}
+.logo{width:120px;height:120px;object-fit:cover;border-radius:50%;display:block;margin:0 auto;border:2px solid #38bdf8}
+.hero{width:100%;max-width:520px;display:block;margin:12px auto;border-radius:16px}
+h1{text-align:center;color:#38bdf8;margin:8px}
+.sub{text-align:center;color:#c9d2e8}
+.big{font-size:28px;font-weight:bold;color:#38bdf8}
+button{background:linear-gradient(90deg,#0284c7,#38bdf8);color:#fff;border:0;border-radius:10px;padding:13px 18px;font-weight:bold;width:100%;margin-top:10px;cursor:pointer}
 input{width:100%;box-sizing:border-box;padding:13px;border-radius:10px;border:0;font-size:16px}
 a{color:#7cc4ff;word-break:break-all}
 .small{font-size:13px;color:#c9d2e8;line-height:1.6}
-.addr{font-size:12px;word-break:break-all;background:#0b1020;padding:10px;border-radius:8px}
+.addr{font-size:12px;word-break:break-all;background:#020617;padding:10px;border-radius:8px}
 </style>
 </head>
 <body>
 
-<svg class="logo" viewBox="0 0 200 200">
-<circle cx="100" cy="100" r="92" fill="#f5c542"/>
-<circle cx="100" cy="100" r="78" fill="#151c33"/>
-<text x="100" y="92" text-anchor="middle" font-size="42">🤖</text>
-<text x="100" y="132" text-anchor="middle" fill="#f5c542" font-size="30" font-weight="bold" font-family="Arial">BOT4X</text>
-</svg>
+<img class="logo" src="logo.png" alt="Logo BOT4X">
 <h1>BOT4X</h1>
-<div class="robot">🤖</div>
-<div class="sub">Holder Awal Resmi Dibuka</div>
+<div class="sub">Automation • Innovation • Intelligence</div>
+<img class="hero" src="body.png" alt="Robot BOT4X">
 
 <div class="card">
 <div>Harga Saat Ini</div>
@@ -140,7 +136,7 @@ async function addPolygon(){
 async function addToken(){
  if(!window.ethereum)return alert("Buka halaman ini di browser MetaMask / Trust Wallet");
  await addPolygon();
- const ok=await window.ethereum.request({method:"wallet_watchAsset",params:{type:"ERC20",options:{address:TOKEN,symbol:"BOT4X",decimals:18}}});
+ const ok=await window.ethereum.request({method:"wallet_watchAsset",params:{type:"ERC20",options:{address:TOKEN,symbol:"BOT4X",decimals:18,image:location.origin+location.pathname.replace("index.html","")+"logo.png"}}});
  if(ok)alert("BOT4X berhasil ditambahkan ke wallet");
 }
 load();
