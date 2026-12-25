@@ -4,38 +4,37 @@
 <title>BOT4X</title>
 <style>
 *{margin:0;box-sizing:border-box;font-family:Arial}
-body{background:radial-gradient(circle at 50% 35%,#002a66,#000 65%);color:#fff;padding:14px;min-height:100dvh;overflow-x:hidden}
-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.brand{display:flex;align-items:center;gap:6px;font-size:22px;font-weight:900;font-style:italic}
-.brand img{width:38px;height:38px;border-radius:50%;border:2px solid #00aaff}
+body{background:radial-gradient(circle at 50% 28%,#003380,#000 68%);color:#fff;height:100dvh;padding:14px;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:6px;font-size:24px;font-weight:900;font-style:italic}
+.brand img{width:42px;height:42px;border-radius:50%;border:2px solid #00aaff}
 .brand b{color:#39ff14}
-nav{display:flex;gap:10px;font-size:11px}
-nav a{color:#fff;text-decoration:none}
-nav a:first-child{border-bottom:2px solid #00aaff;padding-bottom:3px}
-.topbtn{background:#001a33;color:#fff;border:1px solid #00aaff;border-radius:12px;padding:8px 10px;font-size:11px;box-shadow:0 0 12px #0077ff;cursor:pointer;white-space:nowrap}
-.robotwrap{text-align:center;margin-top:6px;position:relative}
-.robotwrap:before{content:"";position:absolute;left:5%;right:5%;bottom:8%;height:70px;border:3px solid #00aaff;border-radius:50%;transform:rotate(-6deg);box-shadow:0 0 35px #0099ff,inset 0 0 35px #0099ff;opacity:.8}
-.robot{width:min(72vw,330px);position:relative;filter:drop-shadow(0 0 28px #0099ff)}
-h1{text-align:center;font-size:clamp(52px,15vw,86px);font-style:italic;font-weight:900;letter-spacing:1px;line-height:1;
+nav{display:flex;gap:12px;font-size:12px}nav a{color:#fff;text-decoration:none}
+.topbtn{background:#001a33;color:#fff;border:1px solid #00aaff;border-radius:12px;padding:9px 12px;font-size:12px;box-shadow:0 0 12px #0077ff;cursor:pointer}
+.robotwrap{text-align:center;position:relative;margin-top:4px}
+.robotwrap:before{content:"";position:absolute;left:2%;right:2%;bottom:6%;height:76px;border:3px solid #00aaff;border-radius:50%;transform:rotate(-6deg);box-shadow:0 0 38px #0099ff,inset 0 0 38px #0099ff}
+.robot{width:min(58vw,260px);position:relative;filter:drop-shadow(0 0 28px #0099ff)}
+h1{text-align:center;font-size:clamp(58px,16vw,92px);font-style:italic;font-weight:900;line-height:1;
 background:linear-gradient(#fff,#8fd8ff 45%,#fff 55%,#4da6ff);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 14px #0099ff)}
 h1 span{color:#39ff14;-webkit-text-fill-color:#39ff14}
-.tag{text-align:center;letter-spacing:3px;font-size:12px;margin:8px 0 16px;color:#dff4ff}
-.cards{display:grid;grid-template-columns:1.2fr .8fr 1.5fr .9fr;gap:8px}
-.card{background:rgba(0,25,60,.75);border:1px solid #0088ff;border-radius:12px;padding:12px 4px;text-align:center;box-shadow:0 0 16px rgba(0,119,255,.65),inset 0 0 18px rgba(0,119,255,.35);font-size:10px}
-.card .icon{font-size:26px;margin-bottom:7px}
-.card b{display:block;font-size:12px;margin-top:4px}
+.tag{text-align:center;letter-spacing:3px;font-size:13px;margin-top:8px;color:#dff4ff}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:auto}
+.card{background:rgba(0,25,60,.8);border:1px solid #0088ff;border-radius:16px;padding:20px 8px;text-align:center;
+box-shadow:0 0 18px rgba(0,119,255,.7),inset 0 0 20px rgba(0,119,255,.35);font-size:15px}
+.card .icon{font-size:38px;margin-bottom:10px}
+.card b{display:block;font-size:18px;margin-top:6px}
 .green{color:#39ff14}.purple{color:#c04dff}
-.buttons{display:flex;gap:12px;justify-content:center;margin-top:18px}
-.buttons button{flex:1;max-width:230px;padding:15px 6px;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer}
+.buttons{display:flex;gap:12px;margin-top:16px}
+.buttons button{flex:1;padding:17px 6px;border-radius:999px;font-size:18px;font-weight:700;cursor:pointer}
 .connect{background:#001226;color:#fff;border:2px solid #00aaff;box-shadow:0 0 18px #0077ff}
 .buy{background:linear-gradient(90deg,#0077ff,#00e5ff);color:#fff;border:0;box-shadow:0 0 24px #00bbff}
-#info{margin-top:12px;text-align:center;color:#39ff14;font:700 12px Arial;word-break:break-all}
-footer{text-align:center;margin-top:18px;font-size:10px;letter-spacing:3px;color:#bfe9ff}
+#info{margin-top:10px;text-align:center;color:#39ff14;font:700 12px Arial;word-break:break-all}
+footer{text-align:center;margin-top:14px;font-size:11px;letter-spacing:3px;color:#bfe9ff;line-height:1.9}
 </style></head><body>
 
 <header>
 <div class="brand"><img src="logo.png">bot4<b>X</b></div>
-<nav><a href="#">Home</a><a href="#tokenomics">Tokenomics</a><a href="#">Data</a><a href="#">Roadmap</a><a href="#">About</a></nav>
+<nav><a href="#">Home</a><a href="#">Tokenomics</a><a href="#">Data</a><a href="#">Roadmap</a><a href="#">About</a></nav>
 <button class="topbtn" onclick="connectWallet()">👛 Connect Wallet</button>
 </header>
 
@@ -43,7 +42,7 @@ footer{text-align:center;margin-top:18px;font-size:10px;letter-spacing:3px;color
 <h1>BOT4<span>X</span></h1>
 <div class="tag">Automation • Innovation • Intelligence</div>
 
-<div class="cards" id="tokenomics">
+<div class="cards">
 <div class="card"><div class="icon">🪙</div>Total Supply<b>807,410,000 <span class="green">BOT4X</span></b></div>
 <div class="card"><div class="icon purple">⬡</div>Chain<b>Polygon</b></div>
 <div class="card"><div class="icon">🛡️ 🔥 🚫</div><b>No Mint • No Burn • No Tax</b></div>
@@ -55,7 +54,7 @@ footer{text-align:center;margin-top:18px;font-size:10px;letter-spacing:3px;color
 <button class="buy" onclick="addToken()">🛒 Buy BOT4X</button>
 </div>
 <div id="info"></div>
-<footer>SMARTER BOTS. STRONGER FUTURE.<br><br>⚙️ AUTOMATION &nbsp;|&nbsp; 💡 INNOVATION &nbsp;|&nbsp; 🧠 INTELLIGENCE</footer>
+<footer>SMARTER BOTS. STRONGER FUTURE.<br>⚙️ AUTOMATION &nbsp;|&nbsp; 💡 INNOVATION &nbsp;|&nbsp; 🧠 INTELLIGENCE</footer>
 
 <script>
 const CONTRACT="0xaF9E708379327fEaA065F62453913e14413b185F";
