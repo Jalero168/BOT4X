@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BOT4X - Holder Awal</title>
-<link rel="icon" type="image/png" href="Futuristic%20Chrome%20Robot%20BOT4X%20Emblem.png?v=2">
-<link rel="apple-touch-icon" href="Futuristic%20Chrome%20Robot%20BOT4X%20Emblem.png?v=2">
+<link rel="icon" type="image/png" href="logo.png?v=3">
+<link rel="apple-touch-icon" href="logo.png?v=3">
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
 <style>
 body{font-family:Arial,sans-serif;background:#020617;color:#fff;margin:0;padding:16px}
@@ -43,7 +43,7 @@ button,.btnlink{font-size:17px;padding:16px 20px}
 </head>
 <body>
 
-<img class="logo" src="Futuristic%20Chrome%20Robot%20BOT4X%20Emblem.png" alt="Logo BOT4X">
+<img class="logo" src="logo.png" alt="Logo BOT4X">
 <h1>BOT4X</h1>
 <div class="sub">Automation • Innovation • Intelligence</div>
 <img class="hero" src="Bot4X%20Neon%20Robot%20Crypto%20Poster.png" alt="Robot BOT4X">
@@ -100,18 +100,28 @@ button,.btnlink{font-size:17px;padding:16px 20px}
 
 <div class="card">
 <h3>Kontrak Resmi, Silakan Dicek</h3>
+<p class="small">BOT4X berjalan dengan 3 kontrak resmi di jaringan Polygon. Semuanya terbuka, silakan cek sendiri di Polygonscan sebelum membeli.</p>
+
 <p class="small"><b>1. Kontrak Token BOT4X</b></p>
 <div class="addr">0xaF9E708379327fEaA065F62453913e14413b185F</div>
-<p><a target="_blank" href="https://polygonscan.com/address/0xaF9E708379327fEaA065F62453913e14413b185F">Cek di Polygonscan</a></p>
+<p class="small">Ini alamat resmi token BOT4X. Alamat inilah yang kamu masukkan ke wallet saat Import Token. Kalau alamatnya beda satu huruf saja, itu token palsu, jangan dibeli.</p>
+<p><a target="_blank" href="https://polygonscan.com/address/0xaF9E708379327fEaA065F62453913e14413b185F">Cek Kontrak Token di Polygonscan</a></p>
 <button onclick="salin('0xaF9E708379327fEaA065F62453913e14413b185F')">Salin Alamat Token</button>
+
 <p class="small"><b>2. Kontrak Sale / Penjualan</b></p>
 <div class="addr">0x0ba37097804CE3dbB479b8f946211d9B3250cFE8</div>
-<p><a target="_blank" href="https://polygonscan.com/address/0x0ba37097804CE3dbB479b8f946211d9B3250cFE8">Cek di Polygonscan</a></p>
+<p class="small">Ini kontrak tempat kamu membeli BOT4X. Stok BOT4X yang dijual tersimpan di kontrak ini, jumlahnya bisa kamu lihat di bagian Stok Dijual di atas dan dicek langsung di Polygonscan.</p>
+<p class="small">⚠️ <b>Jangan kirim POL manual ke alamat ini.</b> Beli selalu lewat tombol <b>Buy BOT4X</b> di atas supaya tokennya terkirim otomatis ke wallet kamu.</p>
+<p><a target="_blank" href="https://polygonscan.com/address/0x0ba37097804CE3dbB479b8f946211d9B3250cFE8">Cek Kontrak Sale di Polygonscan</a></p>
 <button onclick="salin('0x0ba37097804CE3dbB479b8f946211d9B3250cFE8')">Salin Alamat Sale</button>
-<p class="small"><b>3. Kontrak Swap / Jual Balik</b></p>
+
+<p class="small"><b>3. Kontrak Swap / Jual Balik BOT4X</b></p>
 <div class="addr">0x89FDBdaB11864C966fDEb80AF5B493Aa55EeE919</div>
-<p><a target="_blank" href="https://polygonscan.com/address/0x89FDBdaB11864C966fDEb80AF5B493Aa55EeE919">Cek di Polygonscan</a></p>
+<p class="small">Ini kontrak resmi tempat kamu menjual kembali BOT4X menjadi POL. Cadangan POL untuk membayar penjualan tersimpan di kontrak ini, silakan cek saldonya sendiri di Polygonscan biar transparan.</p>
+<p class="small">⚠️ <b>Jangan kirim BOT4X manual ke alamat ini.</b> Token yang dikirim manual tidak akan tertukar otomatis. Jual selalu lewat tombol <b>Jual Sekarang</b> di atas.</p>
+<p><a target="_blank" href="https://polygonscan.com/address/0x89FDBdaB11864C966fDEb80AF5B493Aa55EeE919">Cek Kontrak Swap di Polygonscan</a></p>
 <button onclick="salin('0x89FDBdaB11864C966fDEb80AF5B493Aa55EeE919')">Salin Alamat Swap</button>
+
 <p class="small">Jaringan: Polygon. Selalu cocokkan alamat kontrak di atas sebelum membeli.</p>
 </div>
 
@@ -212,7 +222,7 @@ async function addPolygon(){
 async function addToken(){
  if(!window.ethereum)return alert("Buka halaman ini di browser MetaMask / Trust Wallet / TokenPocket");
  await addPolygon();
- const ok=await window.ethereum.request({method:"wallet_watchAsset",params:{type:"ERC20",options:{address:TOKEN,symbol:"BOT4X",decimals:18,image:location.origin+location.pathname.replace("index.html","")+"Futuristic%20Chrome%20Robot%20BOT4X%20Emblem.png"}}});
+ const ok=await window.ethereum.request({method:"wallet_watchAsset",params:{type:"ERC20",options:{address:TOKEN,symbol:"BOT4X",decimals:18,image:location.origin+location.pathname.replace("index.html","")+"logo.png"}}});
  if(ok)alert("BOT4X berhasil ditambahkan ke wallet");
 }
 load();
