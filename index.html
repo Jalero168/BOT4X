@@ -99,6 +99,16 @@ a{color:#7cc4ff}
 <button class="chartBtn aktif" onclick="gantiChart('BINANCE:POLUSDT',this)">POLYGON</button>
 <button class="chartBtn" onclick="gantiChart('BOT4X',this)">BOT4X</button>
 </div>
+<div id="botHeader" style="display:none">
+<div style="display:flex;gap:6px;margin:6px 0">
+<button class="chartBtn tfBtn" onclick="gantiTf('1m',this)">1m</button>
+<button class="chartBtn tfBtn aktif" onclick="gantiTf('15m',this)">15m</button>
+<button class="chartBtn tfBtn" onclick="gantiTf('30m',this)">30m</button>
+<button class="chartBtn tfBtn" onclick="gantiTf('1h',this)">1h</button>
+</div>
+<div style="font-weight:bold">🪙 BOT4X / Rupiah</div>
+<div id="botHarga" style="font-size:18px;font-weight:bold;color:#00e676">Memuat...</div>
+</div>
 <div id="chart" style="height:300px"></div>
 <div id="chartBot4x" style="height:300px;display:none"></div>
 <p class="small">Harga BOT4X mengikuti Polygon: 1 POL = <span id="rateChart">10.000</span> BOT4X • update tiap 5 detik</p>
@@ -167,17 +177,25 @@ a{color:#7cc4ff}
 <script src="https://s3.tradingview.com/tv.js"></script>
 <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 <script>
-let botChart,botSeries,botTimer,botAktif=false;
+let botChart,botSeries,botVolume,botTimer,botAktif=false,botTf='15m';
 function gantiChart(simbol,btn){
- document.querySelectorAll('.chartBtn').forEach(b=>b.classList.remove('aktif'));
+ document.querySelectorAll('.chartBtn:not(.tfBtn)').forEach(b=>b.classList.remove('aktif'));
  if(btn)btn.classList.add('aktif');
  botAktif=simbol==='BOT4X';
  document.getElementById('chart').style.display=botAktif?'none':'block';
  document.getElementById('chartBot4x').style.display=botAktif?'block':'none';
+ document.getElementById('botHeader').style.display=botAktif?'block':'none';
  clearInterval(botTimer);
  if(botAktif){mulaiChartBot4x();return;}
  document.getElementById('chart').innerHTML='';
  new TradingView.widget({container_id:'chart',symbol:simbol,interval:'15',theme:'dark',style:'1',locale:'id',autosize:true,allow_symbol_change:true});
+}
+function gantiTf(tf,btn){
+ botTf=tf;
+ document.querySelectorAll('.tfBtn').forEach(b=>b.classList.remove('aktif'));
+ btn.classList.add('aktif');
+ clearInterval(botTimer);
+ mulaiChartBot4x();
 }
 async function mulaiChartBot4x(){
  const el=document.getElementById('chartBot4x');
@@ -193,14 +211,18 @@ async function mulaiChartBot4x(){
    wickUpColor:'#00e676',wickDownColor:'#ff5252',borderVisible:false,
    priceFormat:{type:'price',precision:6,minMove:0.000001}
   });
+  botVolume=botChart.addHistogramSeries({priceFormat:{type:'volume'},priceScaleId:''});
+  botChart.priceScale('').applyOptions({scaleMargins:{top:0.82,bottom:0}});
  }
  try{
-  const [rK,rKurs]=await Promise.all([
-   fetch('https://api.binance.com/api/v3/klines?symbol=POLUSDT&interval=15m&limit=96'),
-   fetch('https://api.binance.com/api/v3/ticker/price?symbol=USDTIDR')
+  const [rK,rKurs,r24]=await Promise.all([
+   fetch('https://api.binance.com/api/v3/klines?symbol=POLUSDT&interval='+botTf+'&limit=96'),
+   fetch('https://api.binance.com/api/v3/ticker/price?symbol=USDTIDR'),
+   fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=POLUSDT')
   ]);
   const klines=await rK.json();
   const kurs=parseFloat((await rKurs.json()).price);
+  const d24=await r24.json();
   const skala=kurs/10000;
   botSeries.setData(klines.map(k=>({
    time:Math.floor(k[0]/1000),
@@ -209,7 +231,20 @@ async function mulaiChartBot4x(){
    low:parseFloat(k[3])*skala,
    close:parseFloat(k[4])*skala
   })));
+  botVolume.setData(klines.map(k=>({
+   time:Math.floor(k[0]/1000),
+   value:parseFloat(k[5]),
+   color:parseFloat(k[4])>=parseFloat(k[1])?'rgba(0,230,118,.45)':'rgba(255,82,82,.45)'
+  })));
   botChart.timeScale().fitContent();
+  const persen=parseFloat(d24.priceChangePercent);
+  const selisih=parseFloat(d24.priceChange)*skala;
+  const tampilHarga=(harga)=>{
+   const elH=document.getElementById('botHarga');
+   elH.textContent='Rp'+harga.toLocaleString('id-ID',{minimumFractionDigits:6,maximumFractionDigits:6})+'  '+(selisih>=0?'+':'')+selisih.toFixed(6)+' ('+(persen>=0?'+':'')+persen.toFixed(2)+'%)';
+   elH.style.color=persen>=0?'#00e676':'#ff5252';
+  };
+  tampilHarga(parseFloat(d24.lastPrice)*skala);
   const t=klines[klines.length-1];
   let candle={time:Math.floor(t[0]/1000),open:parseFloat(t[1])*skala,high:parseFloat(t[2])*skala,low:parseFloat(t[3])*skala,close:parseFloat(t[4])*skala};
   botTimer=setInterval(async()=>{
@@ -221,10 +256,11 @@ async function mulaiChartBot4x(){
     candle.high=Math.max(candle.high,harga);
     candle.low=Math.min(candle.low,harga);
     botSeries.update(candle);
+    tampilHarga(harga);
    }catch(e){}
   },5000);
  }catch(e){
-  el.innerHTML='<p class="small">Gagal memuat chart BOT4X, coba lagi.</p>';
+  document.getElementById('botHarga').textContent='Gagal memuat chart BOT4X, coba lagi.';
  }
 }
 gantiChart('BINANCE:POLUSDT',document.querySelector('.chartBtn.aktif'));
