@@ -9,89 +9,68 @@
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
 <style>
 *{box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#050505;color:#fff;margin:0;padding:10px 10px 92px}
+body{font-family:Arial,sans-serif;background:#000;color:#fff;margin:0;padding:6px 6px 86px}
 .wrap{max-width:480px;margin:0 auto}
-.topbar{display:flex;align-items:center;gap:9px;margin:2px 0 12px}
-.topbar img{width:42px;height:42px;object-fit:cover;border-radius:50%;border:2px solid #d4af37}
-.topbar b{font-size:19px;letter-spacing:.5px}
-.topbar b span{color:#f5c542}
-.topbar button{margin:0 0 0 auto;width:auto;background:#1c1c1c;color:#fff;border:1px solid #333;border-radius:999px;padding:9px 14px;font-size:12px}
-.card{background:#141414;border:1px solid #262626;border-radius:20px;padding:14px;margin:10px 0}
-.goldcard{background:linear-gradient(135deg,#ffe27a,#e9b949 55%,#c9930a);color:#111;border-radius:16px;padding:16px;margin-top:10px;position:relative;overflow:hidden}
-.goldcard:after{content:"";position:absolute;right:-55px;top:-35px;width:170px;height:170px;border:22px solid rgba(255,255,255,.18);border-radius:50%}
-.goldcard .label{font-size:11px;letter-spacing:2px;font-weight:bold;color:#5c4300}
-.goldcard .nilai{font-size:28px;font-weight:bold;margin:8px 0 2px;position:relative;z-index:1}
-.sell{border-color:#14532d}
+.card{background:linear-gradient(180deg,#1a1a1a,#0d0d0d);border:1px solid #8a6d1f;border-radius:16px;padding:12px;margin:8px 0;box-shadow:0 0 14px rgba(212,175,55,.15)}
+.sell{border-color:#00c853}
 .sell button{background:linear-gradient(90deg,#00c853,#00e676);color:#000}
-.hero{width:100%;max-height:190px;object-fit:cover;display:block;border-radius:20px}
-.sub{text-align:center;color:#aaa;font-size:11px;margin:8px 0}
-.big{font-size:19px;font-weight:bold;color:#f5c542}
-button,.btn{display:block;text-align:center;text-decoration:none;background:linear-gradient(90deg,#e9b949,#f5c542);color:#000;border:0;border-radius:12px;padding:11px;font-weight:bold;width:100%;margin-top:6px;cursor:pointer;font-size:14px}
-button:disabled{opacity:.5}
-.btn{background:#1c1c1c;color:#f5c542;border:1px solid #333}
+.logo{width:56px;height:56px;object-fit:cover;border-radius:50%;display:block;margin:2px auto;border:2px solid #d4af37}
+.hero{width:100%;max-height:180px;object-fit:cover;display:block;margin:6px 0;border-radius:16px}
+h1{text-align:center;color:#f5c542;margin:1px;font-size:24px;letter-spacing:1px}
+.sub{text-align:center;color:#d8c690;font-size:11px}
+.big{font-size:19px;font-weight:bold;color:#f5c542;line-height:1.2}
+button,.btn{display:block;text-align:center;text-decoration:none;background:linear-gradient(90deg,#b8860b,#f5c542);color:#000;border:0;border-radius:12px;padding:10px;font-weight:bold;width:100%;margin-top:6px;cursor:pointer;font-size:14px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.btn{background:#111;color:#f5c542;border:1px solid #8a6d1f}
 .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px}
-.row .btn{font-size:12px;padding:8px 2px}
+.row .btn{font-size:12px;padding:7px 2px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:5px}
-.row2 button,.row2 .btn{font-size:12px;padding:8px 2px}
-input{width:100%;padding:12px;border-radius:12px;border:1px solid #333;background:#000;color:#fff;font-size:15px;margin-top:5px}
-.small{font-size:12px;color:#bbb;line-height:1.4;margin:4px 0}
-.addr{font-size:10px;word-break:break-all;background:#000;padding:6px 8px;border-radius:8px;margin-top:3px;color:#ddd}
+.row2 button,.row2 .btn{font-size:12px;padding:7px 2px}
+input{width:100%;padding:11px;border-radius:12px;border:1px solid #8a6d1f;background:#000;color:#fff;font-size:15px;margin-top:5px}
+.small{font-size:12px;color:#e8ddba;line-height:1.35;margin:4px 0}
+.addr{font-size:10px;word-break:break-all;background:#000;padding:5px 7px;border-radius:6px;margin-top:3px}
 details{margin-top:6px}
 summary{cursor:pointer;color:#f5c542;font-weight:bold;font-size:13px;padding:3px 0}
-h3{margin:1px 0 6px;font-size:15px}
+h3{margin:1px 0 4px;font-size:15px;color:#f5c542}
 a{color:#f5c542}
 .foot{text-align:center}
-.pill{display:block;width:max-content;margin:14px auto 4px;background:#141414;border:1px solid #8a6d1f;color:#f5c542;border-radius:999px;padding:7px 16px;font-size:11px;letter-spacing:2px;font-weight:bold}
-.judul{text-align:center;font-size:25px;font-weight:bold;margin:4px 0 10px}
-.judul span{color:#f5c542}
-.tk{background:#141414;border:1px solid #262626;border-radius:20px;padding:14px;margin:10px 0}
-.tk h2{text-align:center;color:#f5c542;margin:2px 0 6px;letter-spacing:2px;font-size:14px}
-.tk .row{display:flex;justify-content:space-between;border-bottom:1px solid #262626;padding:4px 0;font-size:12px}
+.tk{background:linear-gradient(180deg,#1a1503,#0d0d0d);border:1px solid #d4af37;border-radius:16px;padding:12px;margin:8px 0;box-shadow:0 0 14px rgba(212,175,55,.25)}
+.tk h2{text-align:center;color:#f5c542;margin:2px 0 4px;letter-spacing:2px;font-size:15px}
+.tk .row{display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.12);padding:3px 0;font-size:12px}
 .tk .row b{color:#ffd700;text-align:right;white-space:nowrap}
-.tk .contract{word-break:break-all;background:#000;border:1px dashed #8a6d1f;border-radius:8px;padding:6px;font-size:10px;color:#7ee787;margin:6px 0;text-align:center}
-.tk .bar{height:5px;border-radius:4px;background:#2a2a2a;margin:2px 0 6px;overflow:hidden}
-.tk .fill{height:100%}
-.chartBtn{flex:1;width:auto;margin-top:0;padding:9px 2px;background:#222;color:#fff;font-size:12px;border-radius:10px}
+.tk .contract{word-break:break-all;background:#000;border:1px dashed #d4af37;border-radius:7px;padding:5px;font-size:10px;color:#7ee787;margin:5px 0;text-align:center}
+.tk .bar{height:5px;border-radius:4px;background:#333;margin:2px 0 5px;overflow:hidden}
+.tk .fill{height:100%;border-radius:4px}
+.chartBtn{flex:1;width:auto;margin-top:0;padding:9px 2px;background:#222;color:#fff;font-size:12px}
 .chartBtn.aktif{background:#f5c542;color:#000}
 .page{display:none}
 .page.aktif{display:block}
-.nav{position:fixed;left:0;right:0;bottom:0;background:#0d0d0d;border-top:1px solid #262626;display:flex;align-items:flex-end;z-index:999;padding:8px 6px 12px}
-.nav button{flex:1;background:none;color:#999;margin:0;padding:2px 0;font-size:11px;border-radius:0;font-weight:normal}
-.nav button span{display:block;font-size:21px;filter:grayscale(1);opacity:.75;margin-bottom:2px}
-.nav button.aktif{color:#f5c542;font-weight:bold}
-.nav button.aktif span{filter:none;opacity:1}
-.nav .tengah{flex:0 0 62px;height:56px;margin-top:-24px;border-radius:18px;background:linear-gradient(180deg,#ffe27a,#e9b949);color:#000;font-size:10px;font-weight:bold;box-shadow:0 0 20px rgba(245,197,66,.45);padding:4px 0}
-.nav .tengah img{width:30px;height:30px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 1px}
-@media(min-width:700px){.wrap{max-width:700px}.hero{max-height:270px}}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#0d0d0d;border-top:1px solid #8a6d1f;display:flex;z-index:999;padding:6px 4px 10px}
+.nav button{flex:1;background:none;color:#aaa;margin:0;padding:4px 0;font-size:11px;border-radius:0}
+.nav button span{display:block;font-size:20px}
+.nav button.aktif{color:#f5c542}
+.nav .tengah{flex:0 0 62px;height:62px;margin-top:-26px;border-radius:50%;background:linear-gradient(180deg,#ffe27a,#b8860b);color:#000;font-size:10px;border:3px solid #000;box-shadow:0 0 18px rgba(245,197,66,.7)}
+.nav .tengah span{font-size:24px}
+@media(min-width:700px){.wrap{max-width:700px}.big{font-size:24px}h1{font-size:32px}.hero{max-height:260px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<div class="topbar">
-<img src="logo.png" alt="Logo BOT4X">
-<b>BOT<span>4X</span></b>
-<button id="connectBtn" onclick="connect()">● Connect</button>
-</div>
+<img class="logo" src="logo.png" alt="Logo BOT4X">
+<h1>BOT4X TOKEN</h1>
+<div class="sub">Automation • Innovation • Intelligence</div>
 
 <div class="page aktif" id="page-home">
 <img class="hero" src="IMG-20261226-WA1307.jpg" alt="HOLD BOT4X TOKEN FREE BOT TRADE">
-<div class="sub">Automation • Innovation • Intelligence</div>
-
 <div class="card">
-<div style="display:flex;justify-content:space-between"><span class="small">Harga BOT4X</span><b style="color:#00e676;font-size:12px">● LIVE</b></div>
-<div class="small" id="price">Memuat...</div>
-<div class="goldcard">
-<div class="label">STOK DIJUAL</div>
-<div class="nilai" id="stock">Memuat...</div>
-<div style="font-size:13px" id="priceIdr"></div>
+<div class="small">Harga: <b id="price">Memuat...</b> <span id="priceIdr"></span></div>
+<div class="small" id="polLive">POL live: memuat...</div>
+<div class="small">Stok Dijual</div>
+<div class="big" id="stock">Memuat...</div>
 </div>
-<div class="small" id="polLive" style="margin-top:10px">POL live: memuat...</div>
-</div>
-
-<span class="pill">● CHART LIVE</span>
-<div class="judul">Chart <span>BOT4X</span></div>
 <div class="card">
+<h3>📈 Chart Live Crypto</h3>
 <div style="display:flex;gap:6px;margin:6px 0">
 <button class="chartBtn" onclick="gantiChart('BINANCE:BTCUSDT',this)">BTC</button>
 <button class="chartBtn aktif" onclick="gantiChart('BINANCE:POLUSDT',this)">POLYGON</button>
@@ -111,10 +90,8 @@ a{color:#f5c542}
 <div id="chartBot4x" style="height:300px;display:none"></div>
 <p class="small">Harga BOT4X mengikuti Polygon: 1 POL = <span id="rateChart">10.000</span> BOT4X • update tiap 5 detik</p>
 </div>
-
-<span class="pill">● ECOSYSTEM</span>
-<div class="judul">Data &amp; <span>Tokenomic</span></div>
 <div class="tk">
+  <h2>DATA BOT4X</h2>
   <div class="row"><span>Total Supply</span><b>807.41M BOT4X</b></div>
   <div class="row"><span>Chain</span><b>Polygon</b></div>
   <div class="row"><span>Features</span><b>No Mint/Burn/Tax</b></div>
@@ -138,24 +115,21 @@ a{color:#f5c542}
 
 <div class="page" id="page-wallet">
 <div class="card">
-<div style="display:flex;justify-content:space-between"><span class="small">Saldo Anda</span><b style="color:#f5c542;font-size:12px">BOT4X</b></div>
-<div class="goldcard">
-<div class="label">BALANCE</div>
-<div class="nilai"><span id="balance">-</span></div>
-<div style="font-size:13px">BOT4X di wallet kamu</div>
-</div>
-<div class="row" style="margin-top:10px">
+<h3>👛 Wallet</h3>
+<div class="small">Saldo Anda: <span id="balance">-</span> BOT4X</div>
+<button id="connectBtn" onclick="connect()">Connect Wallet</button>
+<div class="row">
 <a class="btn" href="https://metamask.app.link/dapp/jalero168.github.io/BOT4X/">🦊 MetaMask</a>
 <a class="btn" href="intent://open_url?coin_id=966&url=https%3A%2F%2Fjalero168.github.io%2FBOT4X%2F#Intent;scheme=trust;package=com.wallet.crypto.trustapp;end">🛡️ Trust</a>
 <a class="btn" href="intent://dapp?params=%7B%22url%22%3A%22https%3A%2F%2Fjalero168.github.io%2FBOT4X%2F%22%7D#Intent;scheme=tp;package=vip.mytokenpocket;end">💎 TokenPocket</a>
 </div>
 <details>
 <summary>Connect tidak bisa? Klik di sini</summary>
-<p class="small">Klik <b>Salin Link</b>, buka MetaMask / Trust / TokenPocket, masuk menu Browser / Discover, tempel linknya, lalu Connect.</p>
+<p class="small">Klik <b>Salin Link</b>, buka MetaMask / Trust / TokenPocket, masuk menu Browser / Discover, tempel linknya, lalu Connect Wallet.</p>
 <button onclick="salin('https://jalero168.github.io/BOT4X/')">📋 Salin Link Website</button>
 </details>
 </div>
-<div class="card">
+<div class="card" id="beli">
 <b>Beli BOT4X</b>
 <input id="amount" type="number" step="0.01" min="0" placeholder="Jumlah POL, contoh 0.01">
 <div class="small" id="estimate"></div>
@@ -184,12 +158,32 @@ a{color:#f5c542}
 <p class="small">⚠️ Hati-hati token palsu, cocokkan alamatnya persis.</p>
 </details>
 </div>
+<div class="card">
+<h3>Kontrak Resmi (Polygon)</h3>
+<p class="small"><b>1. Token BOT4X</b></p>
+<div class="addr">0xaF9E708379327fEaA065F62453913e14413b185F</div>
+<div class="row2">
+<button onclick="salin('0xaF9E708379327fEaA065F62453913e14413b185F')">📋 Salin</button>
+<a class="btn" target="_blank" href="https://polygonscan.com/address/0xaF9E708379327fEaA065F62453913e14413b185F">Cek Polygonscan</a>
+</div>
+<p class="small"><b>2. Sale / Penjualan</b> ⚠️ Jangan kirim POL manual, beli lewat tombol Buy.</p>
+<div class="addr">0x0ba37097804CE3dbB479b8f946211d9B3250cFE8</div>
+<div class="row2">
+<button onclick="salin('0x0ba37097804CE3dbB479b8f946211d9B3250cFE8')">📋 Salin</button>
+<a class="btn" target="_blank" href="https://polygonscan.com/address/0x0ba37097804CE3dbB479b8f946211d9B3250cFE8">Cek Polygonscan</a>
+</div>
+<p class="small"><b>3. Swap / Jual Balik</b> ⚠️ Jangan kirim BOT4X manual, jual lewat tombol Jual Sekarang.</p>
+<div class="addr">0x89FDBdaB11864C966fDEb80AF5B493Aa55EeE919</div>
+<div class="row2">
+<button onclick="salin('0x89FDBdaB11864C966fDEb80AF5B493Aa55EeE919')">📋 Salin</button>
+<a class="btn" target="_blank" href="https://polygonscan.com/address/0x89FDBdaB11864C966fDEb80AF5B493Aa55EeE919">Cek Polygonscan</a>
+</div>
+</div>
 </div>
 
 <div class="page" id="page-network">
-<span class="pill">● NETWORK</span>
-<div class="judul">Bagikan <span>BOT4X</span></div>
 <div class="card">
+<h3>🌐 Network</h3>
 <p class="small">Bagikan link BOT4X ke komunitas. Connect wallet dulu biar linknya memakai alamat wallet kamu.</p>
 <div class="addr" id="linkSaya">https://jalero168.github.io/BOT4X/</div>
 <button onclick="salin(document.getElementById('linkSaya').textContent)">📋 Salin Link Saya</button>
@@ -202,37 +196,12 @@ a{color:#f5c542}
 </div>
 
 <div class="page" id="page-reward">
-<span class="pill">● REWARD</span>
-<div class="judul">Reward <span>Komunitas</span></div>
 <div class="card">
+<h3>🎁 Reward Komunitas</h3>
 <p class="small">Info reward dan kegiatan komunitas BOT4X diumumkan di Telegram resmi.</p>
 <a class="btn" target="_blank" href="https://t.me/+wVGSLJ7LCJFmN2Y1">✈️ Buka Telegram BOT4X</a>
 <p class="small">⚠️ BOT4X tidak menjanjikan dividen atau keuntungan pasti. Harga mengikuti Polygon dan bisa naik turun.</p>
 </div>
-</div>
-
-<div class="card">
-<h3 style="text-align:center">🔎 Kontrak Resmi BOT4X (Polygon)</h3>
-<p class="small" style="text-align:center">Investor bisa cek sendiri, semua transparan di Polygonscan</p>
-<p class="small"><b>1. Smart Contract Token BOT4X</b></p>
-<div class="addr">0xaF9E708379327fEaA065F62453913e14413b185F</div>
-<div class="row2">
-<button onclick="salin('0xaF9E708379327fEaA065F62453913e14413b185F')">📋 Salin</button>
-<a class="btn" target="_blank" href="https://polygonscan.com/address/0xaF9E708379327fEaA065F62453913e14413b185F">Cek Polygonscan</a>
-</div>
-<p class="small"><b>2. Smart Contract Buy / Sale</b> ⚠️ Jangan kirim POL manual, beli lewat tombol Buy.</p>
-<div class="addr">0x0ba37097804CE3dbB479b8f946211d9B3250cFE8</div>
-<div class="row2">
-<button onclick="salin('0x0ba37097804CE3dbB479b8f946211d9B3250cFE8')">📋 Salin</button>
-<a class="btn" target="_blank" href="https://polygonscan.com/address/0x0ba37097804CE3dbB479b8f946211d9B3250cFE8">Cek Polygonscan</a>
-</div>
-<p class="small"><b>3. Smart Contract Sell / Swap</b> ⚠️ Jangan kirim BOT4X manual, jual lewat tombol Jual Sekarang.</p>
-<div class="addr">0x89FDBdaB11864C966fDEb80AF5B493Aa55EeE919</div>
-<div class="row2">
-<button onclick="salin('0x89FDBdaB11864C966fDEb80AF5B493Aa55EeE919')">📋 Salin</button>
-<a class="btn" target="_blank" href="https://polygonscan.com/address/0x89FDBdaB11864C966fDEb80AF5B493Aa55EeE919">Cek Polygonscan</a>
-</div>
-<p class="small foot">BOT4X © 2026 • Dev-JLR • jlr.labscom</p>
 </div>
 
 </div>
@@ -240,8 +209,8 @@ a{color:#f5c542}
 <div class="nav">
 <button class="aktif" onclick="bukaPage('home',this)"><span>🏠</span>Home</button>
 <button onclick="bukaPage('wallet',this)"><span>👛</span>Wallet</button>
-<button class="tengah" onclick="bukaPage('wallet',document.querySelectorAll('.nav button')[1])"><img src="logo.png" alt="BOT4X">BOT4X</button>
-<button onclick="bukaPage('network',this)"><span>👥</span>Network</button>
+<button class="tengah" onclick="bukaPage('wallet',document.querySelectorAll('.nav button')[1])"><span>🪙</span>BOT4X</button>
+<button onclick="bukaPage('network',this)"><span>🌐</span>Network</button>
 <button onclick="bukaPage('reward',this)"><span>🎁</span>Reward</button>
 </div>
 
@@ -284,8 +253,8 @@ async function mulaiChartBot4x(){
  const el=document.getElementById('chartBot4x');
  if(!botChart){
   botChart=LightweightCharts.createChart(el,{
-   layout:{background:{color:'#141414'},textColor:'#bbb'},
-   grid:{vertLines:{color:'#262626'},horzLines:{color:'#262626'}},
+   layout:{background:{color:'#0d0d0d'},textColor:'#e8ddba'},
+   grid:{vertLines:{color:'#2a2a2a'},horzLines:{color:'#2a2a2a'}},
    timeScale:{timeVisible:true},
    width:el.clientWidth,height:300
   });
@@ -383,7 +352,7 @@ async function ambilHargaPol(){
   const persen=parseFloat(dPol.priceChangePercent);
   if(!pol||!kurs)throw 0;
   const bot4xIdr=pol*kurs/rate;
-  $("priceIdr").textContent="1 BOT4X ≈ Rp"+bot4xIdr.toLocaleString("id-ID",{minimumFractionDigits:4,maximumFractionDigits:6});
+  $("priceIdr").textContent="(1 BOT4X ≈ Rp"+bot4xIdr.toLocaleString("id-ID",{minimumFractionDigits:4,maximumFractionDigits:6})+")";
   $("polLive").innerHTML="POL live: <b>$"+pol.toFixed(4)+"</b> ("+(persen>=0?"▲ +":"▼ ")+persen.toFixed(2)+"% 24 jam) • update "+new Date().toLocaleTimeString("id-ID");
   $("polLive").style.color=persen>=0?"#7ee787":"#ff8a80";
  }catch(e){}
@@ -435,7 +404,7 @@ async function refreshBalance(){
 async function connect(){
  const btn=$("connectBtn");
  try{
-  btn.disabled=true; btn.textContent="...";
+  btn.disabled=true; btn.textContent="Menghubungkan...";
   rawProvider=window.ethereum||null;
   if(!rawProvider){
    if(!window.connectThirdweb)throw new Error("Sistem connect belum siap, tunggu 3 detik lalu coba lagi");
@@ -447,7 +416,7 @@ async function connect(){
   const p2=new ethers.BrowserProvider(rawProvider);
   signer=await p2.getSigner();
   account=await signer.getAddress();
-  btn.textContent="● "+account.slice(0,6)+"..."+account.slice(-4);
+  btn.textContent="✅ "+account.slice(0,6)+"..."+account.slice(-4);
   const link="https://jalero168.github.io/BOT4X/?ref="+account;
   $("linkSaya").textContent=link;
   $("shareWa").href="https://wa.me/?text="+encodeURIComponent(link);
@@ -455,7 +424,7 @@ async function connect(){
   load();
   return true;
  }catch(e){
-  btn.textContent="● Connect";
+  btn.textContent="Connect Wallet";
   const m=e.shortMessage||e.message||"";
   if(!m.includes("rejected")&&!m.includes("denied"))alert("Gagal connect: "+m);
   return false;
