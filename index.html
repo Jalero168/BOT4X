@@ -94,24 +94,6 @@ a{color:#f5c542}
 <div id="chartBot4x" style="height:300px;display:none"></div>
 <p class="small">Harga BOT4X mengikuti Polygon: 1 POL = <span id="rateChart">10.000</span> BOT4X • update tiap 5 detik</p>
 </div>
-<div class="tk">
-  <h2>DATA BOT4X</h2>
-  <div class="row"><span>Total Supply</span><b>807.41M BOT4X</b></div>
-  <div class="row"><span>Chain</span><b>Polygon</b></div>
-  <div class="row"><span>Features</span><b>No Mint/Burn/Tax</b></div>
-  <div class="row"><span>Can Pause</span><b>Deployer Only</b></div>
-  <div class="row"><span>Developer</span><b>Dev-JLR</b></div>
-  <div class="contract">0xaF9E708379327fEaA065F62453913e14413b185F</div>
-  <h2>TOKENOMIC</h2>
-  <div class="row"><span>Community &amp; Liquidity</span><b>60%</b></div>
-  <div class="bar"><div class="fill" style="width:60%;background:#f5c542"></div></div>
-  <div class="row"><span>Safety Wallet</span><b>20%</b></div>
-  <div class="bar"><div class="fill" style="width:20%;background:#00c853"></div></div>
-  <div class="row"><span>Development</span><b>12%</b></div>
-  <div class="bar"><div class="fill" style="width:12%;background:#ffd700"></div></div>
-  <div class="row"><span>Team</span><b>8%</b></div>
-  <div class="bar"><div class="fill" style="width:8%;background:#ff5252"></div></div>
-</div>
 </div>
 
 <div class="page" id="page-wallet">
@@ -145,6 +127,27 @@ a{color:#f5c542}
 <button id="sellBtn" onclick="jualBOT4X()">Jual Sekarang</button>
 <div class="small" id="sellStatus"></div>
 </div>
+</div>
+
+<div class="page" id="page-tokenomic">
+<div class="tk">
+  <h2>DATA BOT4X</h2>
+  <div class="row"><span>Total Supply</span><b>807.41M BOT4X</b></div>
+  <div class="row"><span>Chain</span><b>Polygon</b></div>
+  <div class="row"><span>Features</span><b>No Mint/Burn/Tax</b></div>
+  <div class="row"><span>Can Pause</span><b>Deployer Only</b></div>
+  <div class="row"><span>Developer</span><b>Dev-JLR</b></div>
+  <div class="contract">0xaF9E708379327fEaA065F62453913e14413b185F</div>
+  <h2>TOKENOMIC</h2>
+  <div class="row"><span>Community &amp; Liquidity</span><b>60%</b></div>
+  <div class="bar"><div class="fill" style="width:60%;background:#f5c542"></div></div>
+  <div class="row"><span>Safety Wallet</span><b>20%</b></div>
+  <div class="bar"><div class="fill" style="width:20%;background:#00c853"></div></div>
+  <div class="row"><span>Development</span><b>12%</b></div>
+  <div class="bar"><div class="fill" style="width:12%;background:#ffd700"></div></div>
+  <div class="row"><span>Team</span><b>8%</b></div>
+  <div class="bar"><div class="fill" style="width:8%;background:#ff5252"></div></div>
+</div>
 <div class="card">
 <h3>Tambah Token ke Wallet</h3>
 <div class="row2">
@@ -173,17 +176,6 @@ a{color:#f5c542}
 </div>
 <p class="small" id="refInfo"></p>
 </div>
-</div>
-
-<div class="page" id="page-reward">
-<div class="card">
-<h3>🎁 Reward Komunitas</h3>
-<p class="small">Info reward dan kegiatan komunitas BOT4X diumumkan di Telegram resmi.</p>
-<a class="btn" target="_blank" href="https://t.me/+wVGSLJ7LCJFmN2Y1">✈️ Buka Telegram BOT4X</a>
-<p class="small">⚠️ BOT4X tidak menjanjikan dividen atau keuntungan pasti. Harga mengikuti Polygon dan bisa naik turun.</p>
-</div>
-</div>
-
 <div class="card">
 <h3 style="text-align:center">🔎 Kontrak Resmi BOT4X (Polygon)</h3>
 <p class="small" style="text-align:center">Investor bisa cek sendiri, semua transparan di Polygonscan</p>
@@ -207,17 +199,26 @@ a{color:#f5c542}
 </div>
 <p class="small foot">BOT4X © 2026 • Dev-JLR • jlr.labscom</p>
 </div>
-
 <img class="hero" src="IMG-20261225-WA0152.webp" alt="BOT-4X">
 <p class="small foot">BOT-4X • ON 22 Desember 2026 • jlr.labscom</p>
 <p class="small foot">Token crypto ini di ciptakan dan tercipta oleh komunitas pecinta trade forex ,semoga dapat berguna bagi kita semua🙏</p>
+</div>
+
+<div class="page" id="page-reward">
+<div class="card">
+<h3>🎁 Reward Komunitas</h3>
+<p class="small">Info reward dan kegiatan komunitas BOT4X diumumkan di Telegram resmi.</p>
+<a class="btn" target="_blank" href="https://t.me/+wVGSLJ7LCJFmN2Y1">✈️ Buka Telegram BOT4X</a>
+<p class="small">⚠️ BOT4X tidak menjanjikan dividen atau keuntungan pasti. Harga mengikuti Polygon dan bisa naik turun.</p>
+</div>
+</div>
 
 </div>
 
 <div class="nav">
 <button class="aktif" onclick="bukaPage('home',this)"><span>🏠</span>Home</button>
 <button onclick="bukaPage('wallet',this)"><span>👛</span>Wallet</button>
-<button class="tengah" onclick="bukaPage('wallet',document.querySelectorAll('.nav button')[1])"><span>🪙</span>BOT4X</button>
+<button class="tengah" onclick="bukaPage('tokenomic',this)"><span>🪙</span>BOT4X</button>
 <button onclick="bukaPage('network',this)"><span>🌐</span>Network</button>
 <button onclick="bukaPage('reward',this)"><span>🎁</span>Reward</button>
 </div>
