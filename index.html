@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BOT4X - crypto bot forex</title>
 <link rel="icon" href="logo.png?v=3">
@@ -15,7 +15,7 @@ button,.btn{display:block;text-align:center;text-decoration:none;background:line
 button:disabled{opacity:.5}.btn{background:#111;color:#f5c542;border:1px solid #a07d1e}
 .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.row .btn{font-size:12px;padding:9px 2px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:6px}.row2 button,.row2 .btn{font-size:12px;padding:9px 2px}
-input{width:100%;padding:13px;border-radius:14px;border:1px solid #a07d1e;background:#000;color:#fff;font-size:16px;margin-top:6px}
+input,select{width:100%;padding:13px;border-radius:14px;border:1px solid #a07d1e;background:#000;color:#fff;font-size:16px;margin-top:6px}
 .small{font-size:13px;color:#e8ddba;line-height:1.45;margin:3px 0}
 .addr{font-size:10px;word-break:break-all;background:#000;padding:7px;border-radius:8px;margin-top:4px;border:1px dashed #8a6d1f;color:#7ee787}
 summary{cursor:pointer;color:#f5c542;font-weight:bold}h3{margin:0 0 6px;color:#f5c542}a{color:#f5c542}.foot{text-align:center}
@@ -31,17 +31,31 @@ summary{cursor:pointer;color:#f5c542;font-weight:bold}h3{margin:0 0 6px;color:#f
 .nav .tengah{flex:0 0 64px;height:64px;margin-top:-28px;border-radius:50%;background:#000;color:#f5c542;font-size:9px;border:3px solid #ffd700;overflow:hidden;padding:0}
 .nav .tengah img{width:100%;height:44px;border-radius:0;margin:0}
 #chart,#chartBot4x{border-radius:14px;overflow:hidden;border:1px solid #8a6d1f}
+.langbar{display:flex;justify-content:flex-end;align-items:center;gap:6px}
+.langbar select{width:auto;padding:7px 10px;font-size:13px;margin:0;border-radius:999px;color:#f5c542;font-weight:bold}
 </style></head><body><div class="wrap">
+
+<!-- LANGUAGE SELECTOR -->
+<div class="langbar">🌐
+<select id="langSelect" onchange="setLang(this.value)">
+<option value="en">English</option>
+<option value="id">Indonesia</option>
+<option value="zh">中文</option>
+<option value="ms">Melayu</option>
+<option value="vi">Tiếng Việt</option>
+</select></div>
+
 <img class="logo" src="logo.png"><h1>BOT4X TOKEN</h1>
 <div class="sub">Automation • Innovation • Intelligence</div>
 <a href="https://t.me/+wVGSLJ7LCJFmN2Y1" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;margin:8px auto 0;background:#111;border:1px solid #a07d1e;color:#f5c542;text-decoration:none;font-weight:bold;font-size:13px;padding:4px 14px 4px 4px;border-radius:999px"><img src="1001060405.png" style="width:24px;height:24px;border-radius:50%">Telegram BOT4X</a>
+
 <div class="page aktif" id="page-home">
 <img class="hero" src="4b16937e-9590-4129-98e8-be17ec0c0359.png">
-<div class="card"><div class="small">Harga: <b id="price">Memuat...</b> <span id="priceIdr"></span></div>
-<div class="small" id="polLive">POL live: memuat...</div><div class="small">Stok Dijual</div>
-<div class="big" id="stock">Memuat...</div>
-<div class="small">Total Supply: <b>807.410.000 BOT4X</b></div></div>
-<div class="card"><h3>📈 Chart Live Crypto</h3>
+<div class="card"><div class="small"><span data-k="price">Price</span>: <b id="price">Loading...</b> <span id="priceIdr"></span></div>
+<div class="small" id="polLive">POL live: loading...</div><div class="small" data-k="stock">Available Stock</div>
+<div class="big" id="stock">Loading...</div>
+<div class="small">Total Supply: <b>807,410,000 BOT4X</b></div></div>
+<div class="card"><h3 data-k="chart">📈 Live Crypto Chart</h3>
 <div style="display:flex;gap:6px;margin:6px 0">
 <button class="chartBtn" onclick="gantiChart('BINANCE:BTCUSDT',this)">BTC</button>
 <button class="chartBtn aktif" onclick="gantiChart('BINANCE:POLUSDT',this)">POLYGON</button>
@@ -51,31 +65,36 @@ summary{cursor:pointer;color:#f5c542;font-weight:bold}h3{margin:0 0 6px;color:#f
 <button class="chartBtn tfBtn aktif" onclick="gantiTf('15m',this)">15m</button>
 <button class="chartBtn tfBtn" onclick="gantiTf('30m',this)">30m</button>
 <button class="chartBtn tfBtn" onclick="gantiTf('1h',this)">1h</button></div>
-<b>🪙 BOT4X / Rupiah</b><div id="botHarga" style="font-size:17px;font-weight:bold;color:#00e676">Memuat...</div></div>
+<b>🪙 BOT4X / Rupiah</b><div id="botHarga" style="font-size:17px;font-weight:bold;color:#00e676">Loading...</div></div>
 <div id="chart" style="height:260px"></div><div id="chartBot4x" style="height:260px;display:none"></div>
-<p class="small">1 POL = <span id="rateChart">10.000</span> BOT4X • update tiap 5 detik</p></div></div>
+<p class="small">1 POL = <span id="rateChart">10,000</span> BOT4X • <span data-k="update">updates every 5 seconds</span></p></div></div>
+
 <div class="page" id="page-wallet">
-<div class="card"><h3>👛 Wallet</h3><div class="small">Saldo Anda: <span id="balance">-</span> BOT4X</div>
+<div class="card"><h3>👛 Wallet</h3><div class="small"><span data-k="balance">Your Balance</span>: <span id="balance">-</span> BOT4X</div>
 <button id="connectBtn" onclick="connect()">Connect Wallet</button>
 <div class="row"><a class="btn" href="https://metamask.app.link/dapp/jalero168.github.io/BOT4X/">🦊 MetaMask</a>
 <a class="btn" href="intent://open_url?coin_id=966&url=https%3A%2F%2Fjalero168.github.io%2FBOT4X%2F#Intent;scheme=trust;package=com.wallet.crypto.trustapp;end">🛡️ Trust</a>
 <a class="btn" href="intent://dapp?params=%7B%22url%22%3A%22https%3A%2F%2Fjalero168.github.io%2FBOT4X%2F%22%7D#Intent;scheme=tp;package=vip.mytokenpocket;end">💎 TokenPocket</a></div>
-<details><summary>Connect tidak bisa? Klik di sini</summary>
-<p class="small">Salin link, buka MetaMask/Trust/TokenPocket, menu Browser/Discover, tempel, lalu Connect.</p>
-<button onclick="salin('https://jalero168.github.io/BOT4X/')">📋 Salin Link Website</button></details></div>
+<details><summary data-k="cantConnect">Can't connect? Click here</summary>
+<p class="small" data-k="cantConnectText">Copy the link, open MetaMask/Trust/TokenPocket, go to Browser/Discover, paste it, then Connect.</p>
+<button onclick="salin('https://jalero168.github.io/BOT4X/')" data-k="copyWeb">📋 Copy Website Link</button></details></div>
+
 <div class="card"><b>Buy BOT4X</b>
-<input id="amount" type="number" step="0.01" min="0" placeholder="Jumlah POL, contoh 0.01">
+<input id="amount" type="number" step="0.01" min="0">
 <div class="small" id="estimate"></div><button id="buyBtn" onclick="buy()">Buy BOT4X</button>
 <div class="small" id="status"></div></div>
-<div class="card sell"><b>Sell BOT4X → POL</b><p class="small">10.000 BOT4X = 0,77 POL (fee 23%)</p>
-<input id="sellAmount" type="number" min="0" placeholder="Jumlah BOT4X, contoh 10000" oninput="hitungJual()">
-<p class="small" id="sellHasil"><b>Kamu terima: 0 POL</b></p>
+
+<div class="card sell"><b>Sell BOT4X → POL</b><p class="small">10,000 BOT4X = 0.77 POL (fee 23%)</p>
+<input id="sellAmount" type="number" min="0" oninput="hitungJual()">
+<p class="small" id="sellHasil"></p>
 <button id="sellBtn" onclick="jualBOT4X()">Sell BOT4X</button><div class="small" id="sellStatus"></div></div>
-<div class="card"><h3>🛒 Cara Beli BOT4X</h3>
-<p class="small">1. Klik <b>Connect Wallet</b>, jaringan <b>Polygon</b>.<br>2. Siapkan saldo <b>POL</b> + gas fee.<br>3. Isi jumlah POL di <b>Buy BOT4X</b>, contoh 0.01.<br>4. Klik <b>Buy BOT4X</b>, konfirmasi di wallet.<br>5. Token belum kelihatan? Menu <b>BOT4X</b> di bawah → <b>Tambah Token ke Wallet</b>.</p>
-<p class="small">Jual langsung di web ini. BOT4X tidak ada staking.</p></div></div>
-<div class="page" id="page-tokenomic"><div class="tk"><h2>DATA BOT4X</h2>
-<div class="row"><span>Total Supply</span><b>807.410.000 BOT4X</b></div>
+
+<div class="card"><h3 data-k="howBuyTitle">🛒 How to Buy BOT4X</h3>
+<p class="small" data-k="howBuy"></p>
+<p class="small" data-k="howBuy2"></p></div></div>
+
+<div class="page" id="page-tokenomic"><div class="tk"><h2>BOT4X DATA</h2>
+<div class="row"><span>Total Supply</span><b>807,410,000 BOT4X</b></div>
 <div class="row"><span>Chain</span><b>Polygon</b></div>
 <div class="row"><span>Features</span><b>No Mint/Burn/Tax</b></div>
 <div class="row"><span>Can Pause</span><b>Deployer Only</b></div>
@@ -85,57 +104,78 @@ summary{cursor:pointer;color:#f5c542;font-weight:bold}h3{margin:0 0 6px;color:#f
 <div class="row"><span>Safety Wallet</span><b>20%</b></div><div class="bar"><div class="fill" style="width:20%;background:#00c853"></div></div>
 <div class="row"><span>Development</span><b>12%</b></div><div class="bar"><div class="fill" style="width:12%;background:#ffd700"></div></div>
 <div class="row"><span>Team</span><b>8%</b></div><div class="bar"><div class="fill" style="width:8%;background:#ff5252"></div></div></div>
-<div class="card"><h3>Tambah Token ke Wallet</h3>
-<div class="row2"><button onclick="addPolygon()">1. Jaringan Polygon</button>
-<button onclick="addToken()">2. Token Otomatis</button></div>
-<details><summary>Cara manual</summary>
-<p class="small">Wallet → <b>Polygon</b> → <b>Import Token</b> → <b>Custom Token</b> → tempel alamat, simbol <b>BOT4X</b>, desimal <b>18</b>.</p>
+
+<div class="card"><h3 data-k="addTokenTitle">Add Token to Wallet</h3>
+<div class="row2"><button onclick="addPolygon()" data-k="addNetwork">1. Polygon Network</button>
+<button onclick="addToken()" data-k="addTokenAuto">2. Add Token Automatically</button></div>
+<details><summary data-k="manual">Manual way</summary>
+<p class="small" data-k="manualText"></p>
 <div class="addr">0xaF9E708379327fEaA065F62453913e14413b185F</div>
-<button onclick="salin('0xaF9E708379327fEaA065F62453913e14413b185F')">Salin Alamat Token</button>
-<p class="small">⚠️ Hati-hati token palsu.</p></details></div></div>
+<button onclick="salin('0xaF9E708379327fEaA065F62453913e14413b185F')" data-k="copyTokenAddr">Copy Token Address</button>
+<p class="small" data-k="bewareFake">⚠️ Beware of fake tokens.</p></details></div></div>
+
 <div class="page" id="page-network">
 <div class="card"><h3>🌐 Network</h3>
-<p class="small">Connect wallet dulu biar link memakai alamat wallet kamu.</p>
+<p class="small" data-k="networkText">Connect your wallet first so the link uses your wallet address.</p>
 <div class="addr" id="linkSaya">https://jalero168.github.io/BOT4X/</div>
-<button onclick="salin(document.getElementById('linkSaya').textContent)">📋 Salin Link Saya</button>
+<button onclick="salin(document.getElementById('linkSaya').textContent)" data-k="copyMyLink">📋 Copy My Link</button>
 <div class="row2"><a class="btn" target="_blank" id="shareWa" href="https://wa.me/?text=https%3A%2F%2Fjalero168.github.io%2FBOT4X%2F">💬 WhatsApp</a>
 <a class="btn" target="_blank" href="https://t.me/+wVGSLJ7LCJFmN2Y1">✈️ Telegram</a></div>
 <p class="small" id="refInfo"></p></div>
-<div class="card"><h3 style="text-align:center">🔎 Kontrak Resmi BOT4X</h3>
+
+<div class="card"><h3 style="text-align:center" data-k="officialContracts">🔎 Official BOT4X Contracts</h3>
 <p class="small"><b>1. Token BOT4X</b></p><div class="addr">0xaF9E708379327fEaA065F62453913e14413b185F</div>
-<div class="row2"><button onclick="salin('0xaF9E708379327fEaA065F62453913e14413b185F')">📋 Salin</button>
+<div class="row2"><button onclick="salin('0xaF9E708379327fEaA065F62453913e14413b185F')" data-k="copy">📋 Copy</button>
 <a class="btn" target="_blank" href="https://polygonscan.com/address/0xaF9E708379327fEaA065F62453913e14413b185F">Polygonscan</a></div>
-<p class="small"><b>2. Buy/Sale</b> ⚠️ Jangan kirim POL manual.</p><div class="addr">0x0ba37097804CE3dbB479b8f946211d9B3250cFE8</div>
-<div class="row2"><button onclick="salin('0x0ba37097804CE3dbB479b8f946211d9B3250cFE8')">📋 Salin</button>
+<p class="small"><b>2. Buy/Sale</b> <span data-k="dontSendPol">⚠️ Do not send POL manually.</span></p><div class="addr">0x0ba37097804CE3dbB479b8f946211d9B3250cFE8</div>
+<div class="row2"><button onclick="salin('0x0ba37097804CE3dbB479b8f946211d9B3250cFE8')" data-k="copy">📋 Copy</button>
 <a class="btn" target="_blank" href="https://polygonscan.com/address/0x0ba37097804CE3dbB479b8f946211d9B3250cFE8">Polygonscan</a></div>
-<p class="small"><b>3. Sell/Swap</b> ⚠️ Jangan kirim BOT4X manual.</p><div class="addr">0x89FDBdaB11864C966fDEb80AF5B493Aa55EeE919</div>
-<div class="row2"><button onclick="salin('0x89FDBdaB11864C966fDEb80AF5B493Aa55EeE919')">📋 Salin</button>
+<p class="small"><b>3. Sell/Swap</b> <span data-k="dontSendBot">⚠️ Do not send BOT4X manually.</span></p><div class="addr">0x89FDBdaB11864C966fDEb80AF5B493Aa55EeE919</div>
+<div class="row2"><button onclick="salin('0x89FDBdaB11864C966fDEb80AF5B493Aa55EeE919')" data-k="copy">📋 Copy</button>
 <a class="btn" target="_blank" href="https://polygonscan.com/address/0x89FDBdaB11864C966fDEb80AF5B493Aa55EeE919">Polygonscan</a></div></div>
 <img class="hero" src="IMG-20261225-WA0152.webp">
-<p class="small foot">BOT-4X • ON 22 Desember 2026 • jlr.labscom</p>
-<p class="small foot">Token crypto ini diciptakan oleh komunitas pecinta trade forex, semoga berguna bagi kita semua🙏</p></div>
-<div class="page" id="page-reward"><div class="card"><h3>🎁 Reward Komunitas</h3>
-<p class="small">Info reward diumumkan di Telegram resmi.</p>
-<a class="btn" target="_blank" href="https://t.me/+wVGSLJ7LCJFmN2Y1">✈️ Buka Telegram BOT4X</a>
-<p class="small">⚠️ BOT4X tidak menjanjikan keuntungan pasti. Harga bisa naik turun.</p></div></div>
+<p class="small foot">BOT-4X • ON 22 December 2026 • jlr.labscom</p>
+<p class="small foot" data-k="footText"></p></div>
+
+<div class="page" id="page-reward"><div class="card"><h3 data-k="rewardTitle">🎁 Community Reward</h3>
+<p class="small" data-k="rewardText">Reward information is announced on the official Telegram.</p>
+<a class="btn" target="_blank" href="https://t.me/+wVGSLJ7LCJFmN2Y1" data-k="openTelegram">✈️ Open BOT4X Telegram</a>
+<p class="small" data-k="rewardWarn">⚠️ BOT4X does not guarantee profit. Prices can go up and down.</p></div></div>
 </div>
+
 <div class="nav">
 <button class="aktif" onclick="bukaPage('home',this)"><img src="images%20(3).jpeg">Home</button>
 <button onclick="bukaPage('wallet',this)"><img src="images.png">Wallet</button>
 <button class="tengah" onclick="bukaPage('tokenomic',this)"><img src="tombol.png"></button>
 <button onclick="bukaPage('network',this)"><img src="images%20(4).jpeg">Network</button>
 <button onclick="bukaPage('reward',this)"><span>🎁</span>Reward</button></div>
+
 <script>
+const LANG={
+en:{price:"Price",stock:"Available Stock",chart:"📈 Live Crypto Chart",update:"updates every 5 seconds",balance:"Your Balance",cantConnect:"Can't connect? Click here",cantConnectText:"Copy the link, open MetaMask/Trust/TokenPocket, go to Browser/Discover, paste it, then Connect.",copyWeb:"📋 Copy Website Link",howBuyTitle:"🛒 How to Buy BOT4X",howBuy:"1. Click <b>Connect Wallet</b>, network <b>Polygon</b>.<br>2. Prepare <b>POL</b> balance + gas fee.<br>3. Enter POL amount in <b>Buy BOT4X</b>, e.g. 0.01.<br>4. Click <b>Buy BOT4X</b>, confirm in wallet.<br>5. Token not visible? <b>BOT4X</b> menu below → <b>Add Token to Wallet</b>.",howBuy2:"Sell directly on this website. BOT4X has no staking.",addTokenTitle:"Add Token to Wallet",addNetwork:"1. Polygon Network",addTokenAuto:"2. Add Token Automatically",manual:"Manual way",manualText:"Wallet → <b>Polygon</b> → <b>Import Token</b> → <b>Custom Token</b> → paste address, symbol <b>BOT4X</b>, decimals <b>18</b>.",copyTokenAddr:"Copy Token Address",bewareFake:"⚠️ Beware of fake tokens.",networkText:"Connect your wallet first so the link uses your wallet address.",copyMyLink:"📋 Copy My Link",officialContracts:"🔎 Official BOT4X Contracts",copy:"📋 Copy",dontSendPol:"⚠️ Do not send POL manually.",dontSendBot:"⚠️ Do not send BOT4X manually.",footText:"This crypto token was created by a forex trading lover community, hopefully useful for all of us 🙏",rewardTitle:"🎁 Community Reward",rewardText:"Reward information is announced on the official Telegram.",openTelegram:"✈️ Open BOT4X Telegram",rewardWarn:"⚠️ BOT4X does not guarantee profit. Prices can go up and down.",loading:"Loading...",failLoad:"Failed to load, refresh",youReceive:"You receive",estimateReceive:"Estimated receive",copied:"Copied",copyManual:"Copy manually:",connecting:"Connecting...",connectNotReady:"Connect system not ready, wait 3 seconds",failConnect:"Failed to connect: ",cancelled:"Cancelled in wallet.",insufficientPol:"Insufficient POL balance + gas fee.",txSentCheck:"Transaction sent, check wallet history.",failed:"Failed: ",fillPol:"Enter POL amount first, e.g. 0.01",fillBot:"Enter BOT4X amount first",confirmWallet:"Confirm in wallet...",processing:"Processing...",sent:"Sent",buySuccess:"Success! BOT4X received in wallet.",sellSuccess:"Success! POL received in wallet.",insufficientBot:"Insufficient BOT4X balance.",approveStep:"1/2 approve token...",sellStep:"2/2 confirm sale...",sellNow:"Sell Now",openInWallet:"Open in MetaMask/Trust/TokenPocket browser",polygonActive:"Polygon active",tokenAdded:"BOT4X added",fromLink:"You came from link: ",failChart:"Failed to load BOT4X chart",amountPol:"POL amount, e.g. 0.01",amountBot:"BOT4X amount, e.g. 10000",hours24:"24 hours"},
+id:{price:"Harga",stock:"Stok Dijual",chart:"📈 Chart Live Crypto",update:"update tiap 5 detik",balance:"Saldo Anda",cantConnect:"Connect tidak bisa? Klik di sini",cantConnectText:"Salin link, buka MetaMask/Trust/TokenPocket, menu Browser/Discover, tempel, lalu Connect.",copyWeb:"📋 Salin Link Website",howBuyTitle:"🛒 Cara Beli BOT4X",howBuy:"1. Klik <b>Connect Wallet</b>, jaringan <b>Polygon</b>.<br>2. Siapkan saldo <b>POL</b> + gas fee.<br>3. Isi jumlah POL di <b>Buy BOT4X</b>, contoh 0.01.<br>4. Klik <b>Buy BOT4X</b>, konfirmasi di wallet.<br>5. Token belum kelihatan? Menu <b>BOT4X</b> di bawah → <b>Tambah Token ke Wallet</b>.",howBuy2:"Jual langsung di web ini. BOT4X tidak ada staking.",addTokenTitle:"Tambah Token ke Wallet",addNetwork:"1. Jaringan Polygon",addTokenAuto:"2. Token Otomatis",manual:"Cara manual",manualText:"Wallet → <b>Polygon</b> → <b>Import Token</b> → <b>Custom Token</b> → tempel alamat, simbol <b>BOT4X</b>, desimal <b>18</b>.",copyTokenAddr:"Salin Alamat Token",bewareFake:"⚠️ Hati-hati token palsu.",networkText:"Connect wallet dulu biar link memakai alamat wallet kamu.",copyMyLink:"📋 Salin Link Saya",officialContracts:"🔎 Kontrak Resmi BOT4X",copy:"📋 Salin",dontSendPol:"⚠️ Jangan kirim POL manual.",dontSendBot:"⚠️ Jangan kirim BOT4X manual.",footText:"Token crypto ini diciptakan oleh komunitas pecinta trade forex, semoga berguna bagi kita semua 🙏",rewardTitle:"🎁 Reward Komunitas",rewardText:"Info reward diumumkan di Telegram resmi.",openTelegram:"✈️ Buka Telegram BOT4X",rewardWarn:"⚠️ BOT4X tidak menjanjikan keuntungan pasti. Harga bisa naik turun.",loading:"Memuat...",failLoad:"Gagal memuat, refresh",youReceive:"Kamu terima",estimateReceive:"Perkiraan terima",copied:"Disalin",copyManual:"Salin manual:",connecting:"Menghubungkan...",connectNotReady:"Sistem connect belum siap, tunggu 3 detik",failConnect:"Gagal connect: ",cancelled:"Dibatalkan di wallet.",insufficientPol:"Saldo POL tidak cukup + gas fee.",txSentCheck:"Transaksi terkirim, cek riwayat wallet.",failed:"Gagal: ",fillPol:"Isi jumlah POL dulu, contoh 0.01",fillBot:"Isi jumlah BOT4X dulu",confirmWallet:"Konfirmasi di wallet...",processing:"Memproses...",sent:"Terkirim",buySuccess:"Berhasil! BOT4X masuk wallet.",sellSuccess:"Berhasil! POL masuk wallet.",insufficientBot:"Saldo BOT4X tidak cukup.",approveStep:"1/2 setujui token...",sellStep:"2/2 konfirmasi penjualan...",sellNow:"Jual Sekarang",openInWallet:"Buka di browser MetaMask/Trust/TokenPocket",polygonActive:"Polygon aktif",tokenAdded:"BOT4X ditambahkan",fromLink:"Kamu datang dari link: ",failChart:"Gagal memuat chart BOT4X",amountPol:"Jumlah POL, contoh 0.01",amountBot:"Jumlah BOT4X, contoh 10000",hours24:"24 jam"},
+zh:{price:"价格",stock:"可售库存",chart:"📈 加密货币实时图表",update:"每5秒更新",balance:"您的余额",cantConnect:"无法连接？点击这里",cantConnectText:"复制链接，打开 MetaMask/Trust/TokenPocket，进入 Browser/Discover，粘贴后连接。",copyWeb:"📋 复制网站链接",howBuyTitle:"🛒 如何购买 BOT4X",howBuy:"1. 点击 <b>Connect Wallet</b>，网络 <b>Polygon</b>。<br>2. 准备 <b>POL</b> 余额 + 燃气费。<br>3. 在 <b>Buy BOT4X</b> 输入 POL 数量，例如 0.01。<br>4. 点击 <b>Buy BOT4X</b>，在钱包确认。<br>5. 看不到代币？下方 <b>BOT4X</b> 菜单 → <b>添加代币到钱包</b>。",howBuy2:"直接在本网站出售。BOT4X 没有质押。",addTokenTitle:"添加代币到钱包",addNetwork:"1. Polygon 网络",addTokenAuto:"2. 自动添加代币",manual:"手动方式",manualText:"钱包 → <b>Polygon</b> → <b>Import Token</b> → <b>Custom Token</b> → 粘贴地址，符号 <b>BOT4X</b>，小数 <b>18</b>。",copyTokenAddr:"复制代币地址",bewareFake:"⚠️ 小心假代币。",networkText:"先连接钱包，链接将使用您的钱包地址。",copyMyLink:"📋 复制我的链接",officialContracts:"🔎 BOT4X 官方合约",copy:"📋 复制",dontSendPol:"⚠️ 不要手动发送 POL。",dontSendBot:"⚠️ 不要手动发送 BOT4X。",footText:"此加密货币由外汇交易爱好者社区创建，希望对大家有用 🙏",rewardTitle:"🎁 社区奖励",rewardText:"奖励信息在官方 Telegram 公布。",openTelegram:"✈️ 打开 BOT4X Telegram",rewardWarn:"⚠️ BOT4X 不保证盈利。价格可能涨跌。",loading:"加载中...",failLoad:"加载失败，请刷新",youReceive:"您将收到",estimateReceive:"预计收到",copied:"已复制",copyManual:"手动复制：",connecting:"连接中...",connectNotReady:"连接系统未就绪，等待3秒",failConnect:"连接失败：",cancelled:"已在钱包取消。",insufficientPol:"POL 余额不足 + 燃气费。",txSentCheck:"交易已发送，请查看钱包记录。",failed:"失败：",fillPol:"先输入 POL 数量，例如 0.01",fillBot:"先输入 BOT4X 数量",confirmWallet:"在钱包确认...",processing:"处理中...",sent:"已发送",buySuccess:"成功！BOT4X 已到钱包。",sellSuccess:"成功！POL 已到钱包。",insufficientBot:"BOT4X 余额不足。",approveStep:"1/2 批准代币...",sellStep:"2/2 确认出售...",sellNow:"立即出售",openInWallet:"在 MetaMask/Trust/TokenPocket 浏览器打开",polygonActive:"Polygon 已激活",tokenAdded:"BOT4X 已添加",fromLink:"您来自链接：",failChart:"BOT4X 图表加载失败",amountPol:"POL 数量，例如 0.01",amountBot:"BOT4X 数量，例如 10000",hours24:"24小时"},
+ms:{price:"Harga",stock:"Stok Dijual",chart:"📈 Carta Kripto Langsung",update:"kemas kini setiap 5 saat",balance:"Baki Anda",cantConnect:"Tidak boleh sambung? Klik di sini",cantConnectText:"Salin pautan, buka MetaMask/Trust/TokenPocket, menu Browser/Discover, tampal, kemudian Connect.",copyWeb:"📋 Salin Pautan Laman Web",howBuyTitle:"🛒 Cara Beli BOT4X",howBuy:"1. Klik <b>Connect Wallet</b>, rangkaian <b>Polygon</b>.<br>2. Sediakan baki <b>POL</b> + gas fee.<br>3. Isi jumlah POL di <b>Buy BOT4X</b>, contoh 0.01.<br>4. Klik <b>Buy BOT4X</b>, sahkan di wallet.<br>5. Token belum nampak? Menu <b>BOT4X</b> di bawah → <b>Tambah Token ke Wallet</b>.",howBuy2:"Jual terus di laman web ini. BOT4X tiada staking.",addTokenTitle:"Tambah Token ke Wallet",addNetwork:"1. Rangkaian Polygon",addTokenAuto:"2. Token Automatik",manual:"Cara manual",manualText:"Wallet → <b>Polygon</b> → <b>Import Token</b> → <b>Custom Token</b> → tampal alamat, simbol <b>BOT4X</b>, desimal <b>18</b>.",copyTokenAddr:"Salin Alamat Token",bewareFake:"⚠️ Berhati-hati token palsu.",networkText:"Sambung wallet dahulu supaya pautan guna alamat wallet anda.",copyMyLink:"📋 Salin Pautan Saya",officialContracts:"🔎 Kontrak Rasmi BOT4X",copy:"📋 Salin",dontSendPol:"⚠️ Jangan hantar POL manual.",dontSendBot:"⚠️ Jangan hantar BOT4X manual.",footText:"Token kripto ini dicipta oleh komuniti pencinta dagangan forex, semoga berguna untuk kita semua 🙏",rewardTitle:"🎁 Ganjaran Komuniti",rewardText:"Info ganjaran diumumkan di Telegram rasmi.",openTelegram:"✈️ Buka Telegram BOT4X",rewardWarn:"⚠️ BOT4X tidak menjanjikan keuntungan pasti. Harga boleh naik turun.",loading:"Memuatkan...",failLoad:"Gagal memuatkan, refresh",youReceive:"Anda terima",estimateReceive:"Anggaran terima",copied:"Disalin",copyManual:"Salin manual:",connecting:"Menyambung...",connectNotReady:"Sistem connect belum siap, tunggu 3 saat",failConnect:"Gagal sambung: ",cancelled:"Dibatalkan di wallet.",insufficientPol:"Baki POL tidak cukup + gas fee.",txSentCheck:"Transaksi dihantar, semak sejarah wallet.",failed:"Gagal: ",fillPol:"Isi jumlah POL dahulu, contoh 0.01",fillBot:"Isi jumlah BOT4X dahulu",confirmWallet:"Sahkan di wallet...",processing:"Memproses...",sent:"Dihantar",buySuccess:"Berjaya! BOT4X masuk wallet.",sellSuccess:"Berjaya! POL masuk wallet.",insufficientBot:"Baki BOT4X tidak cukup.",approveStep:"1/2 luluskan token...",sellStep:"2/2 sahkan jualan...",sellNow:"Jual Sekarang",openInWallet:"Buka di browser MetaMask/Trust/TokenPocket",polygonActive:"Polygon aktif",tokenAdded:"BOT4X ditambah",fromLink:"Anda datang dari pautan: ",failChart:"Gagal memuatkan carta BOT4X",amountPol:"Jumlah POL, contoh 0.01",amountBot:"Jumlah BOT4X, contoh 10000",hours24:"24 jam"},
+vi:{price:"Giá",stock:"Số lượng đang bán",chart:"📈 Biểu đồ Crypto trực tiếp",update:"cập nhật mỗi 5 giây",balance:"Số dư của bạn",cantConnect:"Không kết nối được? Nhấn vào đây",cantConnectText:"Sao chép liên kết, mở MetaMask/Trust/TokenPocket, vào Browser/Discover, dán, rồi Connect.",copyWeb:"📋 Sao chép liên kết website",howBuyTitle:"🛒 Cách mua BOT4X",howBuy:"1. Nhấn <b>Connect Wallet</b>, mạng <b>Polygon</b>.<br>2. Chuẩn bị số dư <b>POL</b> + phí gas.<br>3. Nhập số POL ở <b>Buy BOT4X</b>, ví dụ 0.01.<br>4. Nhấn <b>Buy BOT4X</b>, xác nhận trong ví.<br>5. Chưa thấy token? Menu <b>BOT4X</b> bên dưới → <b>Thêm Token vào Ví</b>.",howBuy2:"Bán trực tiếp trên website này. BOT4X không có staking.",addTokenTitle:"Thêm Token vào Ví",addNetwork:"1. Mạng Polygon",addTokenAuto:"2. Thêm Token tự động",manual:"Cách thủ công",manualText:"Ví → <b>Polygon</b> → <b>Import Token</b> → <b>Custom Token</b> → dán địa chỉ, ký hiệu <b>BOT4X</b>, thập phân <b>18</b>.",copyTokenAddr:"Sao chép địa chỉ Token",bewareFake:"⚠️ Cẩn thận token giả.",networkText:"Kết nối ví trước để liên kết dùng địa chỉ ví của bạn.",copyMyLink:"📋 Sao chép liên kết của tôi",officialContracts:"🔎 Hợp đồng chính thức BOT4X",copy:"📋 Sao chép",dontSendPol:"⚠️ Đừng gửi POL thủ công.",dontSendBot:"⚠️ Đừng gửi BOT4X thủ công.",footText:"Token crypto này được tạo bởi cộng đồng yêu thích giao dịch forex, hy vọng hữu ích cho tất cả chúng ta 🙏",rewardTitle:"🎁 Phần thưởng cộng đồng",rewardText:"Thông tin phần thưởng được thông báo trên Telegram chính thức.",openTelegram:"✈️ Mở Telegram BOT4X",rewardWarn:"⚠️ BOT4X không đảm bảo lợi nhuận. Giá có thể tăng giảm.",loading:"Đang tải...",failLoad:"Tải thất bại, hãy làm mới",youReceive:"Bạn nhận",estimateReceive:"Dự kiến nhận",copied:"Đã sao chép",copyManual:"Sao chép thủ công:",connecting:"Đang kết nối...",connectNotReady:"Hệ thống kết nối chưa sẵn sàng, đợi 3 giây",failConnect:"Kết nối thất bại: ",cancelled:"Đã hủy trong ví.",insufficientPol:"Số dư POL không đủ + phí gas.",txSentCheck:"Giao dịch đã gửi, kiểm tra lịch sử ví.",failed:"Thất bại: ",fillPol:"Nhập số POL trước, ví dụ 0.01",fillBot:"Nhập số BOT4X trước",confirmWallet:"Xác nhận trong ví...",processing:"Đang xử lý...",sent:"Đã gửi",buySuccess:"Thành công! BOT4X đã vào ví.",sellSuccess:"Thành công! POL đã vào ví.",insufficientBot:"Số dư BOT4X không đủ.",approveStep:"1/2 phê duyệt token...",sellStep:"2/2 xác nhận bán...",sellNow:"Bán ngay",openInWallet:"Mở trong trình duyệt MetaMask/Trust/TokenPocket",polygonActive:"Polygon đang hoạt động",tokenAdded:"Đã thêm BOT4X",fromLink:"Bạn đến từ liên kết: ",failChart:"Không tải được biểu đồ BOT4X",amountPol:"Số POL, ví dụ 0.01",amountBot:"Số BOT4X, ví dụ 10000",hours24:"24 giờ"}
+};
+let curLang=localStorage.getItem("bot4x_lang")||"en";
+function t(k){return (LANG[curLang]&&LANG[curLang][k])||LANG.en[k]||k}
+function setLang(l){curLang=l;localStorage.setItem("bot4x_lang",l);document.documentElement.lang=l;
+document.querySelectorAll("[data-k]").forEach(e=>e.innerHTML=t(e.dataset.k));
+document.getElementById("amount").placeholder=t("amountPol");
+document.getElementById("sellAmount").placeholder=t("amountBot");
+if(typeof estimate==="function"){estimate();hitungJual();load()}
+const ref=new URLSearchParams(location.search).get("ref");
+if(ref)document.getElementById("refInfo").textContent=t("fromLink")+ref.slice(0,6)+"..."+ref.slice(-4);
+}
 function bukaPage(n,b){document.querySelectorAll('.page').forEach(p=>p.classList.remove('aktif'));document.getElementById('page-'+n).classList.add('aktif');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('aktif'));if(b)b.classList.add('aktif');scrollTo(0,0)}
-const ref=new URLSearchParams(location.search).get('ref');
-if(ref)document.getElementById('refInfo').textContent='Kamu datang dari link: '+ref.slice(0,6)+'...'+ref.slice(-4);
 </script>
 <script src="https://s3.tradingview.com/tv.js"></script>
 <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 <script>
 let botChart,botSeries,botVolume,botTimer,botAktif=false,botTf='15m';
-function gantiChart(s,b){document.querySelectorAll('.chartBtn:not(.tfBtn)').forEach(x=>x.classList.remove('aktif'));if(b)b.classList.add('aktif');botAktif=s==='BOT4X';chart.style.display=botAktif?'none':'block';chartBot4x.style.display=botAktif?'block':'none';botHeader.style.display=botAktif?'block':'none';clearInterval(botTimer);if(botAktif)return mulaiChartBot4x();chart.innerHTML='';new TradingView.widget({container_id:'chart',symbol:s,interval:'15',theme:'dark',style:'1',locale:'id',autosize:true,allow_symbol_change:true})}
-function gantiTf(t,b){botTf=t;document.querySelectorAll('.tfBtn').forEach(x=>x.classList.remove('aktif'));b.classList.add('aktif');clearInterval(botTimer);mulaiChartBot4x()}
+function gantiChart(s,b){document.querySelectorAll('.chartBtn:not(.tfBtn)').forEach(x=>x.classList.remove('aktif'));if(b)b.classList.add('aktif');botAktif=s==='BOT4X';chart.style.display=botAktif?'none':'block';chartBot4x.style.display=botAktif?'block':'none';botHeader.style.display=botAktif?'block':'none';clearInterval(botTimer);if(botAktif)return mulaiChartBot4x();chart.innerHTML='';new TradingView.widget({container_id:'chart',symbol:s,interval:'15',theme:'dark',style:'1',locale:curLang==='zh'?'zh_CN':curLang,autosize:true,allow_symbol_change:true})}
+function gantiTf(x,b){botTf=x;document.querySelectorAll('.tfBtn').forEach(y=>y.classList.remove('aktif'));b.classList.add('aktif');clearInterval(botTimer);mulaiChartBot4x()}
 async function mulaiChartBot4x(){const el=chartBot4x;
 if(!botChart){botChart=LightweightCharts.createChart(el,{layout:{background:{color:'#0d0d0d'},textColor:'#e8ddba'},grid:{vertLines:{color:'#2a2a2a'},horzLines:{color:'#2a2a2a'}},timeScale:{timeVisible:true},width:el.clientWidth,height:260});
 botSeries=botChart.addCandlestickSeries({upColor:'#00e676',downColor:'#ff5252',wickUpColor:'#00e676',wickDownColor:'#ff5252',borderVisible:false,priceFormat:{type:'price',precision:6,minMove:1e-6}});
@@ -147,74 +187,76 @@ botSeries.setData(k.map(x=>({time:x[0]/1000|0,open:x[1]*sk,high:x[2]*sk,low:x[3]
 botVolume.setData(k.map(x=>({time:x[0]/1000|0,value:+x[5],color:x[4]>=x[1]?'rgba(0,230,118,.45)':'rgba(255,82,82,.45)'})));
 botChart.timeScale().fitContent();const pc=+d.priceChangePercent,sl=d.priceChange*sk;
 const tampil=h=>{botHarga.textContent='Rp'+h.toLocaleString('id-ID',{minimumFractionDigits:6,maximumFractionDigits:6})+' '+(sl>=0?'+':'')+sl.toFixed(6)+' ('+(pc>=0?'+':'')+pc.toFixed(2)+'%)';botHarga.style.color=pc>=0?'#00e676':'#ff5252'};
-tampil(d.lastPrice*sk);const t=k[k.length-1];let cd={time:t[0]/1000|0,open:t[1]*sk,high:t[2]*sk,low:t[3]*sk,close:t[4]*sk};
+tampil(d.lastPrice*sk);const x=k[k.length-1];let cd={time:x[0]/1000|0,open:x[1]*sk,high:x[2]*sk,low:x[3]*sk,close:x[4]*sk};
 botTimer=setInterval(async()=>{if(!botAktif)return;try{const r=await fetch('https://api.binance.com/api/v3/ticker/price?symbol=POLUSDT');const h=(await r.json()).price*sk;cd.close=h;cd.high=Math.max(cd.high,h);cd.low=Math.min(cd.low,h);botSeries.update(cd);tampil(h)}catch(e){}},5000);
-}catch(e){botHarga.textContent='Gagal memuat chart BOT4X'}}
-gantiChart('BINANCE:POLUSDT',document.querySelector('.chartBtn.aktif'));
+}catch(e){botHarga.textContent=t("failChart")}}
 </script>
 <script>
 const TOKEN="0xaF9E708379327fEaA065F62453913e14413b185F",SALE="0x0ba37097804CE3dbB479b8f946211d9B3250cFE8",SWAP="0x89FDBdaB11864C966fDEb80AF5B493Aa55EeE919";
 const tokenAbi=["function balanceOf(address) view returns(uint256)","function approve(address,uint256) returns(bool)","function allowance(address,address) view returns(uint256)"];
 const RPCS=["https://polygon.drpc.org","https://polygon.llamarpc.com","https://polygon-bor-rpc.publicnode.com","https://1rpc.io/matic","https://polygon-mainnet.public.blastapi.io","https://polygon-rpc.com"];
-let rate=10000,signer,account,rawProvider;const fmt=n=>Number(n).toLocaleString("id-ID"),$=i=>document.getElementById(i);
-async function salin(t){try{await navigator.clipboard.writeText(t);alert("Disalin")}catch(e){prompt("Salin manual:",t)}}
+let rate=10000,signer,account,rawProvider;const fmt=n=>Number(n).toLocaleString("en-US"),$=i=>document.getElementById(i);
+async function salin(x){try{await navigator.clipboard.writeText(x);alert(t("copied"))}catch(e){prompt(t("copyManual"),x)}}
 function ethCall(to,data){return Promise.any(RPCS.map(u=>fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},signal:AbortSignal.timeout(5000),body:JSON.stringify({jsonrpc:"2.0",id:1,method:"eth_call",params:[{to,data},"latest"]})}).then(r=>r.json()).then(j=>{if(!j.result||j.result=="0x")throw 0;return BigInt(j.result)})))}
 async function ambilHargaPol(){try{const[a,b]=await Promise.all([fetch("https://api.binance.com/api/v3/ticker/24hr?symbol=POLUSDT"),fetch("https://api.binance.com/api/v3/ticker/price?symbol=USDTIDR")]);
 const d=await a.json(),pol=+d.lastPrice,kurs=+(await b.json()).price,pc=+d.priceChangePercent;if(!pol||!kurs)throw 0;
 $("priceIdr").textContent="(1 BOT4X ≈ Rp"+(pol*kurs/rate).toLocaleString("id-ID",{minimumFractionDigits:4,maximumFractionDigits:6})+")";
-$("polLive").innerHTML="POL live: <b>$"+pol.toFixed(4)+"</b> ("+(pc>=0?"▲ +":"▼ ")+pc.toFixed(2)+"% 24 jam) • "+new Date().toLocaleTimeString("id-ID");
+$("polLive").innerHTML="POL live: <b>$"+pol.toFixed(4)+"</b> ("+(pc>=0?"▲ +":"▼ ")+pc.toFixed(2)+"% "+t("hours24")+") • "+new Date().toLocaleTimeString();
 $("polLive").style.color=pc>=0?"#7ee787":"#ff8a80"}catch(e){}}
 async function load(){try{const pad=SALE.slice(2).toLowerCase().padStart(64,"0");
 const[s,r]=await Promise.allSettled([ethCall(TOKEN,"0x70a08231"+pad),ethCall(SALE,ethers.id("tokensPerPOL()").slice(0,10))]);
 if(r.status=="fulfilled")rate=r.value>1000000000000n?Number(ethers.formatEther(r.value)):Number(r.value);
-$("stock").textContent=s.status=="fulfilled"?fmt(ethers.formatEther(s.value))+" BOT4X":"Gagal memuat, refresh";
-}catch(e){$("stock").textContent="Gagal memuat, refresh"}
+$("stock").textContent=s.status=="fulfilled"?fmt(ethers.formatEther(s.value))+" BOT4X":t("failLoad");
+}catch(e){$("stock").textContent=t("failLoad")}
 $("price").textContent="1 POL = "+fmt(rate)+" BOT4X";$("rateChart").textContent=fmt(rate);ambilHargaPol();estimate();hitungJual()}
-function estimate(){const a=parseFloat($("amount").value||0);$("estimate").textContent=a>0?"Perkiraan terima "+fmt(a*rate)+" BOT4X":""}
+function estimate(){const a=parseFloat($("amount").value||0);$("estimate").textContent=a>0?t("estimateReceive")+" "+fmt(a*rate)+" BOT4X":""}
 $("amount").addEventListener("input",estimate);
 async function ensurePolygon(){if(!rawProvider?.request)return;try{await rawProvider.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x89"}]})}
 catch(e){if(e.code==4902)await rawProvider.request({method:"wallet_addEthereumChain",params:[{chainId:"0x89",chainName:"Polygon Mainnet",nativeCurrency:{name:"POL",symbol:"POL",decimals:18},rpcUrls:["https://polygon-rpc.com"],blockExplorerUrls:["https://polygonscan.com"]}]})}}
 async function refreshBalance(){if(!signer)return;try{$("balance").textContent=fmt(ethers.formatEther(await new ethers.Contract(TOKEN,tokenAbi,signer).balanceOf(account)))}catch(e){}}
-async function connect(){const btn=$("connectBtn");try{btn.disabled=true;btn.textContent="Menghubungkan...";
+async function connect(){const btn=$("connectBtn");try{btn.disabled=true;btn.textContent=t("connecting");
 rawProvider=window.ethereum||null;
-if(!rawProvider){if(!window.connectThirdweb)throw new Error("Sistem connect belum siap, tunggu 3 detik");rawProvider=await window.connectThirdweb()}
+if(!rawProvider){if(!window.connectThirdweb)throw new Error(t("connectNotReady"));rawProvider=await window.connectThirdweb()}
 await new ethers.BrowserProvider(rawProvider).send("eth_requestAccounts",[]);await ensurePolygon();
 signer=await new ethers.BrowserProvider(rawProvider).getSigner();account=await signer.getAddress();
 btn.textContent="✅ "+account.slice(0,6)+"..."+account.slice(-4);
 const link="https://jalero168.github.io/BOT4X/?ref="+account;$("linkSaya").textContent=link;
 $("shareWa").href="https://wa.me/?text="+encodeURIComponent(link);await refreshBalance();load();return true;
 }catch(e){btn.textContent="Connect Wallet";const m=e.shortMessage||e.message||"";
-if(!m.includes("rejected")&&!m.includes("denied"))alert("Gagal connect: "+m);return false}finally{btn.disabled=false}}
- function pesanError(e){const m=e.reason||e.shortMessage||e.message||"";
-if(m.includes("rejected")||m.includes("denied"))return"Dibatalkan di wallet.";
-if(m.includes("insufficient funds"))return"Saldo POL tidak cukup + gas fee.";
-if(m.includes("coalesce"))return"Transaksi terkirim, cek riwayat wallet.";return"Gagal: "+m}
+if(!m.includes("rejected")&&!m.includes("denied"))alert(t("failConnect")+m);return false}finally{btn.disabled=false}}
+function pesanError(e){const m=e.reason||e.shortMessage||e.message||"";
+if(m.includes("rejected")||m.includes("denied"))return t("cancelled");
+if(m.includes("insufficient funds"))return t("insufficientPol");
+if(m.includes("coalesce"))return t("txSentCheck");return t("failed")+m}
 async function buy(){const st=$("status"),btn=$("buyBtn");try{const j=$("amount").value;
-if(!j||j<=0)return alert("Isi jumlah POL dulu, contoh 0.01");
+if(!j||j<=0)return alert(t("fillPol"));
 if(!signer&&!await connect())return;await ensurePolygon();
-btn.disabled=true;btn.textContent="Memproses...";st.textContent="Konfirmasi di wallet...";
+btn.disabled=true;btn.textContent=t("processing");st.textContent=t("confirmWallet");
 const tx=await new ethers.Contract(SALE,["function buy() payable"],signer).buy({value:ethers.parseEther(j)});
-st.innerHTML='Terkirim: <a target="_blank" href="https://polygonscan.com/tx/'+tx.hash+'">Polygonscan</a>';
-await tx.wait();st.textContent="Berhasil! BOT4X masuk wallet.";await refreshBalance();load();
+st.innerHTML=t("sent")+': <a target="_blank" href="https://polygonscan.com/tx/'+tx.hash+'">Polygonscan</a>';
+await tx.wait();st.textContent=t("buySuccess");await refreshBalance();load();
 }catch(e){st.textContent=pesanError(e)}finally{btn.disabled=false;btn.textContent="Buy BOT4X"}}
-function hitungJual(){$("sellHasil").innerHTML="<b>Kamu terima: "+(($("sellAmount").value||0)/rate*.77).toFixed(4)+" POL</b>"}
+function hitungJual(){$("sellHasil").innerHTML="<b>"+t("youReceive")+": "+(($("sellAmount").value||0)/rate*.77).toFixed(4)+" POL</b>"}
 async function jualBOT4X(){const st=$("sellStatus"),btn=$("sellBtn");try{const j=$("sellAmount").value;
-if(!j||j<=0)return alert("Isi jumlah BOT4X dulu");
+if(!j||j<=0)return alert(t("fillBot"));
 if(!signer&&!await connect())return;await ensurePolygon();
-btn.disabled=true;btn.textContent="Memproses...";
+btn.disabled=true;btn.textContent=t("processing");
 const amt=ethers.parseUnits(j,18),tk=new ethers.Contract(TOKEN,tokenAbi,signer);
-if(await tk.balanceOf(account)<amt){st.textContent="Saldo BOT4X tidak cukup.";return}
-if(await tk.allowance(account,SWAP)<amt){st.textContent="1/2 setujui token...";await(await tk.approve(SWAP,amt)).wait()}
-st.textContent="2/2 konfirmasi penjualan...";
+if(await tk.balanceOf(account)<amt){st.textContent=t("insufficientBot");return}
+if(await tk.allowance(account,SWAP)<amt){st.textContent=t("approveStep");await(await tk.approve(SWAP,amt)).wait()}
+st.textContent=t("sellStep");
 const tx=await new ethers.Contract(SWAP,["function sell(uint256)"],signer).sell(amt);
-st.innerHTML='Terkirim: <a target="_blank" href="https://polygonscan.com/tx/'+tx.hash+'">Polygonscan</a>';
-await tx.wait();st.textContent="Berhasil! POL masuk wallet.";await refreshBalance();load();
+st.innerHTML=t("sent")+': <a target="_blank" href="https://polygonscan.com/tx/'+tx.hash+'">Polygonscan</a>';
+await tx.wait();st.textContent=t("sellSuccess");await refreshBalance();load();
 }catch(e){st.textContent=pesanError(e);if((e.message||"").includes("coalesce"))setTimeout(refreshBalance,5000)}
-finally{btn.disabled=false;btn.textContent="Jual Sekarang"}}
-async function addPolygon(){if(!window.ethereum)return alert("Buka di browser MetaMask/Trust/TokenPocket");rawProvider=window.ethereum;await ensurePolygon();alert("Polygon aktif")}
-async function addToken(){if(!window.ethereum)return alert("Buka di browser MetaMask/Trust/TokenPocket");rawProvider=window.ethereum;await ensurePolygon();
-if(await window.ethereum.request({method:"wallet_watchAsset",params:{type:"ERC20",options:{address:TOKEN,symbol:"BOT4X",decimals:18,image:location.origin+location.pathname.replace("index.html","")+"logo.png"}}}))alert("BOT4X ditambahkan")}
+finally{btn.disabled=false;btn.textContent=t("sellNow")}}
+async function addPolygon(){if(!window.ethereum)return alert(t("openInWallet"));rawProvider=window.ethereum;await ensurePolygon();alert(t("polygonActive"))}
+async function addToken(){if(!window.ethereum)return alert(t("openInWallet"));rawProvider=window.ethereum;await ensurePolygon();
+if(await window.ethereum.request({method:"wallet_watchAsset",params:{type:"ERC20",options:{address:TOKEN,symbol:"BOT4X",decimals:18,image:location.origin+location.pathname.replace("index.html","")+"logo.png"}}}))alert(t("tokenAdded"))}
 if(window.ethereum){window.ethereum.on?.("accountsChanged",()=>location.reload());window.ethereum.on?.("chainChanged",()=>location.reload())}
+document.getElementById("langSelect").value=curLang;
+setLang(curLang);
+gantiChart('BINANCE:POLUSDT',document.querySelector('.chartBtn.aktif'));
 load();setInterval(load,60000);setInterval(ambilHargaPol,5000);
 </script>
 <script type="module">
