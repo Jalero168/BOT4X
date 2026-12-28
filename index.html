@@ -211,7 +211,16 @@ try{const polWei=await signer.provider.getBalance(account);$("polBalance").textC
 let pendingConnectResolve=null;
 function tutupWalletModal(result=false){const modal=$("walletModal");if(modal)modal.classList.remove("show");
 if(pendingConnectResolve){const done=pendingConnectResolve;pendingConnectResolve=null;done(result)}}
+async function disconnectWallet(){if(!confirm("Disconnect wallet?"))return false;
+try{if(window.disconnectThirdweb)await window.disconnectThirdweb()}catch(e){}
+signer=null;account=null;rawProvider=null;
+$("balance").textContent="-";$("polBalance").textContent="-";
+$("connectBtn").textContent="Connect Wallet";
+$("linkSaya").textContent="https://jalero168.github.io/BOT4X-WEBSITE/";
+$("shareWa").href="https://wa.me/?text=https%3A%2F%2Fjalero168.github.io%2FBOT4X-WEBSITE%2F";
+$("status").textContent="";$("sellStatus").textContent="";return true}
 async function connect(walletId){
+if(account&&!walletId)return disconnectWallet();
 if(!walletId){const modal=$("walletModal");if(!modal)return false;modal.classList.add("show");
 return new Promise(resolve=>{pendingConnectResolve=resolve})}
 const btn=$("connectBtn");const modal=$("walletModal");if(modal)modal.classList.remove("show");
@@ -225,7 +234,7 @@ await browserProvider.send("eth_requestAccounts",[]);
 await ensurePolygon();
 signer=await new ethers.BrowserProvider(rawProvider).getSigner();
 account=await signer.getAddress();
-btn.textContent="✅ "+account.slice(0,6)+"..."+account.slice(-4);
+btn.textContent="✅ "+account.slice(0,6)+"..."+account.slice(-4)+" ⏻ Disconnect";
 const link="https://jalero168.github.io/BOT4X-WEBSITE/?ref="+account;
 $("linkSaya").textContent=link;
 $("shareWa").href="https://wa.me/?text="+encodeURIComponent(link);
@@ -277,10 +286,12 @@ import{createWallet,EIP1193}from"https://esm.sh/thirdweb@5/wallets";
 import{polygon}from"https://esm.sh/thirdweb@5/chains";
 const client=createThirdwebClient({clientId:"f43ae8f9ed195d5e00a6c6eb7e6940ba"});
 const appMetadata={name:"BOT4X Token",url:"https://jalero168.github.io/BOT4X-WEBSITE/",description:"BOT4X Token on Polygon"};
+let currentWallet=null;
 window.connectThirdweb=async(walletId)=>{
-const wallet=createWallet(walletId);
-await wallet.connect({client,chain:polygon,appMetadata});
-return EIP1193.toProvider({wallet,chain:polygon,client});};
+currentWallet=createWallet(walletId);
+await currentWallet.connect({client,chain:polygon,appMetadata});
+return EIP1193.toProvider({wallet:currentWallet,chain:polygon,client});};
+window.disconnectThirdweb=async()=>{if(currentWallet)await currentWallet.disconnect();currentWallet=null};
 </script>
 <div class="wallet-modal" id="walletModal" onclick="if(event.target===this)tutupWalletModal(false)">
 <div class="wallet-modal-box">
