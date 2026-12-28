@@ -234,7 +234,7 @@ await browserProvider.send("eth_requestAccounts",[]);
 await ensurePolygon();
 signer=await new ethers.BrowserProvider(rawProvider).getSigner();
 account=await signer.getAddress();
-btn.textContent="✅ "+account.slice(0,6)+"..."+account.slice(-4)+" ⏻ Disconnect";
+btn.textContent="✅ "+account.slice(0,6)+"..."+account.slice(-4)+" 🔂 Disconnect";
 const link="https://jalero168.github.io/BOT4X-WEBSITE/?ref="+account;
 $("linkSaya").textContent=link;
 $("shareWa").href="https://wa.me/?text="+encodeURIComponent(link);
