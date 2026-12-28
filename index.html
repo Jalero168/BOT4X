@@ -49,8 +49,7 @@ summary{cursor:pointer;color:#f5c542;font-weight:bold}h3{margin:0 0 6px;color:#f
 <div class="small">Total Supply: <b>807,410,000 BOT4X</b></div></div>
 <div class="card"><h3 data-k="chart">📈 Live Crypto Chart</h3>
 <div style="display:flex;gap:6px;margin:6px 0">
-<button class="chartBtn" onclick="gantiChart('BINANCE:BTCUSDT',this)">BTC</button>
-<button class="chartBtn aktif" onclick="gantiChart('BINANCE:POLUSDT',this)">POLYGON</button>
+<button class="chartBtn aktif" onclick="gantiChart('BINANCE:POLUSDT',this)">POL/USDT</button>
 <button class="chartBtn" onclick="gantiChart('BOT4X',this)">BOT4X</button></div>
 <div id="botHeader" style="display:none"><div style="display:flex;gap:6px;margin:6px 0">
 <button class="chartBtn tfBtn" onclick="gantiTf('1m',this)">1m</button>
@@ -64,12 +63,12 @@ summary{cursor:pointer;color:#f5c542;font-weight:bold}h3{margin:0 0 6px;color:#f
 <div class="card"><h3>👛 Wallet</h3><div class="small"><span data-k="balance">Your Balance</span>: <span id="balance">-</span> BOT4X</div>
 <div class="small">POL Balance: <span id="polBalance">-</span> POL</div>
 <button id="connectBtn" onclick="connect()">Connect Wallet</button>
-<div class="row"><a class="btn" href="https://metamask.app.link/dapp/jalero168.github.io/BOT4X/">🦊 MetaMask</a>
-<a class="btn" href="intent://open_url?coin_id=966&url=https%3A%2F%2Fjalero168.github.io%2FBOT4X%2F#Intent;scheme=trust;package=com.wallet.crypto.trustapp;end">🛡️ Trust</a>
-<a class="btn" href="intent://dapp?params=%7B%22url%22%3A%22https%3A%2F%2Fjalero168.github.io%2FBOT4X%2F%22%7D#Intent;scheme=tp;package=vip.mytokenpocket;end">💎 TokenPocket</a></div>
+<div class="row"><a class="btn" href="https://metamask.app.link/dapp/jalero168.github.io/BOT4X-WEBSITE/">🦊 MetaMask</a>
+<a class="btn" href="intent://open_url?coin_id=966&url=https%3A%2F%2Fjalero168.github.io%2FBOT4X-WEBSITE%2F#Intent;scheme=trust;package=com.wallet.crypto.trustapp;end">🛡️ Trust</a>
+<a class="btn" href="intent://dapp?params=%7B%22url%22%3A%22https%3A%2F%2Fjalero168.github.io%2FBOT4X-WEBSITE%2F%22%7D#Intent;scheme=tp;package=vip.mytokenpocket;end">💎 TokenPocket</a></div>
 <details><summary data-k="cantConnect">Can't connect? Click here</summary>
 <p class="small" data-k="cantConnectText">Copy the link, open MetaMask/Trust/TokenPocket, go to Browser/Discover, paste it, then Connect.</p>
-<button onclick="salin('https://jalero168.github.io/BOT4X/')" data-k="copyWeb">📋 Copy Website Link</button></details></div>
+<button onclick="salin('https://jalero168.github.io/BOT4X-WEBSITE/')" data-k="copyWeb">📋 Copy Website Link</button></details></div>
 <div class="card"><b>Buy BOT4X</b>
 <input id="amount" type="number" step="0.01" min="0">
 <div class="small" id="estimate"></div><button id="buyBtn" onclick="buy()">Buy BOT4X</button>
@@ -102,9 +101,9 @@ summary{cursor:pointer;color:#f5c542;font-weight:bold}h3{margin:0 0 6px;color:#f
 <div class="page" id="page-network">
 <div class="card"><h3>🌐 Network</h3>
 <p class="small" data-k="networkText">Connect your wallet first so the link uses your wallet address.</p>
-<div class="addr" id="linkSaya">https://jalero168.github.io/BOT4X/</div>
+<div class="addr" id="linkSaya">https://jalero168.github.io/BOT4X-WEBSITE/</div>
 <button onclick="salin(document.getElementById('linkSaya').textContent)" data-k="copyMyLink">📋 Copy My Link</button>
-<div class="row2"><a class="btn" target="_blank" id="shareWa" href="https://wa.me/?text=https%3A%2F%2Fjalero168.github.io%2FBOT4X%2F">💬 WhatsApp</a>
+<div class="row2"><a class="btn" target="_blank" id="shareWa" href="https://wa.me/?text=https%3A%2F%2Fjalero168.github.io%2FBOT4X-WEBSITE%2F">💬 WhatsApp</a>
 <a class="btn" target="_blank" href="https://t.me/+wVGSLJ7LCJFmN2Y1">✈️ Telegram</a></div>
 <p class="small" id="refInfo"></p></div>
 <div class="card"><h3 style="text-align:center" data-k="officialContracts">🔎 Official BOT4X Contracts</h3>
@@ -154,12 +153,12 @@ function bukaPage(n,b){document.querySelectorAll('.page').forEach(p=>p.classList
 <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 <script>
 let botChart,botSeries,botVolume,botTimer,botAktif=false,botTf='15m';
-function gantiChart(s,b){document.querySelectorAll('.chartBtn:not(.tfBtn)').forEach(x=>x.classList.remove('aktif'));if(b)b.classList.add('aktif');botAktif=s==='BOT4X';chart.style.display=botAktif?'none':'block';chartBot4x.style.display=botAktif?'block':'none';botHeader.style.display=botAktif?'block':'none';clearInterval(botTimer);if(botAktif)return mulaiChartBot4x();chart.innerHTML='';new TradingView.widget({container_id:'chart',symbol:s,interval:'15',theme:'dark',style:'1',locale:curLang==='zh'?'zh_CN':curLang,autosize:true,allow_symbol_change:true})}
+function gantiChart(s,b){document.querySelectorAll('.chartBtn:not(.tfBtn)').forEach(x=>x.classList.remove('aktif'));if(b)b.classList.add('aktif');botAktif=s==='BOT4X';chart.style.display=botAktif?'none':'block';chartBot4x.style.display=botAktif?'block':'none';botHeader.style.display=botAktif?'block':'none';clearInterval(botTimer);if(botAktif)return mulaiChartBot4x();chart.innerHTML='';new TradingView.widget({container_id:'chart',symbol:s,interval:'15',theme:'dark',style:'1',locale:curLang==='zh'?'zh_CN':curLang,autosize:true,allow_symbol_change:false,hide_top_toolbar:true,hide_legend:true,hide_side_toolbar:true})}
 function gantiTf(x,b){botTf=x;document.querySelectorAll('.tfBtn').forEach(y=>y.classList.remove('aktif'));b.classList.add('aktif');clearInterval(botTimer);mulaiChartBot4x()}
 async function mulaiChartBot4x(){const el=chartBot4x;
-if(!botChart){botChart=LightweightCharts.createChart(el,{layout:{background:{color:'#0d0d0d'},textColor:'#e8ddba'},grid:{vertLines:{color:'#2a2a2a'},horzLines:{color:'#2a2a2a'}},timeScale:{timeVisible:true},width:el.clientWidth,height:260});
-botSeries=botChart.addCandlestickSeries({upColor:'#00e676',downColor:'#ff5252',wickUpColor:'#00e676',wickDownColor:'#ff5252',borderVisible:false,priceFormat:{type:'price',precision:6,minMove:1e-6}});
-botVolume=botChart.addHistogramSeries({priceFormat:{type:'volume'},priceScaleId:''});
+if(!botChart){botChart=LightweightCharts.createChart(el,{layout:{background:{color:'#0d0d0d'},textColor:'#e8ddba',attributionLogo:false},grid:{vertLines:{color:'#2a2a2a'},horzLines:{color:'#2a2a2a'}},timeScale:{timeVisible:true},width:el.clientWidth,height:260});
+botSeries=botChart.addCandlestickSeries({upColor:'#00e676',downColor:'#ff5252',wickUpColor:'#00e676',wickDownColor:'#ff5252',borderVisible:false,lastValueVisible:false,priceLineVisible:false,priceFormat:{type:'price',precision:6,minMove:1e-6}});
+botVolume=botChart.addHistogramSeries({priceFormat:{type:'volume'},priceScaleId:'',lastValueVisible:false,priceLineVisible:false});
 botChart.priceScale('').applyOptions({scaleMargins:{top:.82,bottom:0}})}
 try{const[a,b,c]=await Promise.all([fetch('https://api.binance.com/api/v3/klines?symbol=POLUSDT&interval='+botTf+'&limit=96'),fetch('https://api.binance.com/api/v3/ticker/price?symbol=USDTIDR'),fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=POLUSDT')]);
 const k=await a.json(),sk=parseFloat((await b.json()).price)/10000,d=await c.json();
@@ -202,7 +201,7 @@ if(!rawProvider){if(!window.connectThirdweb)throw new Error(t("connectNotReady")
 await new ethers.BrowserProvider(rawProvider).send("eth_requestAccounts",[]);await ensurePolygon();
 signer=await new ethers.BrowserProvider(rawProvider).getSigner();account=await signer.getAddress();
 btn.textContent="✅ "+account.slice(0,6)+"..."+account.slice(-4);
-const link="https://jalero168.github.io/BOT4X/?ref="+account;$("linkSaya").textContent=link;
+const link="https://jalero168.github.io/BOT4X-WEBSITE/?ref="+account;$("linkSaya").textContent=link;
 $("shareWa").href="https://wa.me/?text="+encodeURIComponent(link);await refreshBalance();load();return true;
 }catch(e){btn.textContent="Connect Wallet";const m=e.shortMessage||e.message||"";
 if(!m.includes("rejected")&&!m.includes("denied"))alert(t("failConnect")+m);return false}finally{btn.disabled=false}}
