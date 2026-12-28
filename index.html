@@ -41,6 +41,7 @@ summary{cursor:pointer;color:#f5c542;font-weight:bold}h3{margin:0 0 6px;color:#f
 <img class="logo" src="logo.png"><h1>BOT4X TOKEN</h1>
 <div class="sub">Automation • Innovation • Intelligence</div>
 <a href="https://t.me/+wVGSLJ7LCJFmN2Y1" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;margin:8px auto 0;background:#111;border:1px solid #a07d1e;color:#f5c542;text-decoration:none;font-weight:bold;font-size:13px;padding:4px 14px 4px 4px;border-radius:999px"><img src="1001060405.png" style="width:24px;height:24px;border-radius:50%">Telegram BOT4X</a>
+
 <div class="page aktif" id="page-home">
 <img class="hero" src="4b16937e-9590-4129-98e8-be17ec0c0359.png">
 <div class="card"><div class="small"><span data-k="price">Price</span>: <b id="price">Loading...</b> <span id="priceIdr"></span></div>
@@ -59,10 +60,12 @@ summary{cursor:pointer;color:#f5c542;font-weight:bold}h3{margin:0 0 6px;color:#f
 <b>🪙 BOT4X / Rupiah</b><div id="botHarga" style="font-size:17px;font-weight:bold;color:#00e676">Loading...</div></div>
 <div id="chart" style="height:260px"></div><div id="chartBot4x" style="height:260px;display:none"></div>
 <p class="small">1 POL = <span id="rateChart">10,000</span> BOT4X • <span data-k="update">updates every 5 seconds</span></p></div></div>
+
 <div class="page" id="page-wallet">
 <div class="card"><h3>👛 Wallet</h3><div class="small"><span data-k="balance">Your Balance</span>: <span id="balance">-</span> BOT4X</div>
 <div class="small">POL Balance: <span id="polBalance">-</span> POL</div>
 <button id="connectBtn" onclick="connect()">Connect Wallet</button>
+<p class="small" style="text-align:center;margin-top:8px">🦊 Dari Chrome: Connect Wallet untuk <b>MetaMask</b><br>🛡️ Trust &amp; 💎 TokenPocket: klik tombol wallet di bawah, masuk lewat browser wallet masing-masing, lalu Connect di sana</p>
 <div class="row"><a class="btn" href="https://metamask.app.link/dapp/jalero168.github.io/BOT4X-WEBSITE/">🦊 MetaMask</a>
 <a class="btn" href="intent://open_url?coin_id=966&url=https%3A%2F%2Fjalero168.github.io%2FBOT4X-WEBSITE%2F#Intent;scheme=trust;package=com.wallet.crypto.trustapp;end">🛡️ Trust</a>
 <a class="btn" href="intent://dapp?params=%7B%22url%22%3A%22https%3A%2F%2Fjalero168.github.io%2FBOT4X-WEBSITE%2F%22%7D#Intent;scheme=tp;package=vip.mytokenpocket;end">💎 TokenPocket</a></div>
@@ -79,6 +82,7 @@ summary{cursor:pointer;color:#f5c542;font-weight:bold}h3{margin:0 0 6px;color:#f
 <button id="sellBtn" onclick="jualBOT4X()">Sell BOT4X</button><div class="small" id="sellStatus"></div></div>
 <div class="card"><h3 data-k="howBuyTitle">🛒 How to Buy BOT4X</h3>
 <p class="small" data-k="howBuy"></p><p class="small" data-k="howBuy2"></p></div></div>
+
 <div class="page" id="page-tokenomic"><div class="tk"><h2>BOT4X DATA</h2>
 <div class="row"><span>Total Supply</span><b>807,410,000 BOT4X</b></div>
 <div class="row"><span>Chain</span><b>Polygon</b></div>
@@ -98,6 +102,7 @@ summary{cursor:pointer;color:#f5c542;font-weight:bold}h3{margin:0 0 6px;color:#f
 <div class="addr">0xaF9E708379327fEaA065F62453913e14413b185F</div>
 <button onclick="salin('0xaF9E708379327fEaA065F62453913e14413b185F')" data-k="copyTokenAddr">Copy Token Address</button>
 <p class="small" data-k="bewareFake">⚠️ Beware of fake tokens.</p></details></div></div>
+
 <div class="page" id="page-network">
 <div class="card"><h3>🌐 Network</h3>
 <p class="small" data-k="networkText">Connect your wallet first so the link uses your wallet address.</p>
@@ -119,17 +124,20 @@ summary{cursor:pointer;color:#f5c542;font-weight:bold}h3{margin:0 0 6px;color:#f
 <img class="hero" src="IMG-20261225-WA0152.webp">
 <p class="small foot">BOT-4X • ON 22 December 2026 • jlr.labscom</p>
 <p class="small foot" data-k="footText"></p></div>
+
 <div class="page" id="page-reward"><div class="card"><h3 data-k="rewardTitle">🎁 Community Reward</h3>
 <p class="small" data-k="rewardText">Reward information is announced on the official Telegram.</p>
 <a class="btn" target="_blank" href="https://t.me/+wVGSLJ7LCJFmN2Y1" data-k="openTelegram">✈️ Open BOT4X Telegram</a>
 <p class="small" data-k="rewardWarn">⚠️ BOT4X does not guarantee profit. Prices can go up and down.</p></div></div>
 </div>
+
 <div class="nav">
 <button class="aktif" onclick="bukaPage('home',this)"><img src="images%20(3).jpeg">Home</button>
 <button onclick="bukaPage('wallet',this)"><img src="images.png">Wallet</button>
 <button class="tengah" onclick="bukaPage('tokenomic',this)"><img src="tombol.png"></button>
 <button onclick="bukaPage('network',this)"><img src="images%20(4).jpeg">Network</button>
 <button onclick="bukaPage('reward',this)"><span>🎁</span>Reward</button></div>
+
 <script>
 const LANG={
 en:{price:"Price",stock:"Available Stock",chart:"📈 Live Crypto Chart",update:"updates every 5 seconds",balance:"Your Balance",cantConnect:"Can't connect? Click here",cantConnectText:"Copy the link, open MetaMask/Trust/TokenPocket, go to Browser/Discover, paste it, then Connect.",copyWeb:"📋 Copy Website Link",howBuyTitle:"🛒 How to Buy BOT4X",howBuy:"1. Click <b>Connect Wallet</b>, network <b>Polygon</b>.<br>2. Prepare <b>POL</b> balance + gas fee.<br>3. Enter POL amount in <b>Buy BOT4X</b>, e.g. 0.01.<br>4. Click <b>Buy BOT4X</b>, confirm in wallet.<br>5. Token not visible? <b>BOT4X</b> menu below → <b>Add Token to Wallet</b>.",howBuy2:"Sell directly on this website. BOT4X has no staking.",addTokenTitle:"Add Token to Wallet",addNetwork:"1. Polygon Network",addTokenAuto:"2. Add Token Automatically",manual:"Manual way",manualText:"Wallet → <b>Polygon</b> → <b>Import Token</b> → <b>Custom Token</b> → paste address, symbol <b>BOT4X</b>, decimals <b>18</b>.",copyTokenAddr:"Copy Token Address",bewareFake:"⚠️ Beware of fake tokens.",networkText:"Connect your wallet first so the link uses your wallet address.",copyMyLink:"📋 Copy My Link",officialContracts:"🔎 Official BOT4X Contracts",copy:"📋 Copy",dontSendPol:"⚠️ Do not send POL manually.",dontSendBot:"⚠️ Do not send BOT4X manually.",footText:"This crypto token was created by a forex trading lover community, hopefully useful for all of us 🙏",rewardTitle:"🎁 Community Reward",rewardText:"Reward information is announced on the official Telegram.",openTelegram:"✈️ Open BOT4X Telegram",rewardWarn:"⚠️ BOT4X does not guarantee profit. Prices can go up and down.",loading:"Loading...",failLoad:"Failed to load, refresh",youReceive:"You receive",estimateReceive:"Estimated receive",copied:"Copied",copyManual:"Copy manually:",connecting:"Connecting...",connectNotReady:"Connect system not ready, wait 3 seconds",failConnect:"Failed to connect: ",cancelled:"Cancelled in wallet.",insufficientPol:"Insufficient POL balance + gas fee.",txSentCheck:"Transaction sent, check wallet history.",failed:"Failed: ",fillPol:"Enter POL amount first, e.g. 0.01",fillBot:"Enter BOT4X amount first",confirmWallet:"Confirm in wallet...",processing:"Processing...",sent:"Sent",buySuccess:"Success! BOT4X received in wallet.",sellSuccess:"Success! POL received in wallet.",insufficientBot:"Insufficient BOT4X balance.",approveStep:"1/2 approve token...",sellStep:"2/2 confirm sale...",sellNow:"Sell Now",openInWallet:"Open in MetaMask/Trust/TokenPocket browser",polygonActive:"Polygon active",tokenAdded:"BOT4X added",fromLink:"You came from link: ",failChart:"Failed to load BOT4X chart",amountPol:"POL amount, e.g. 0.01",amountBot:"BOT4X amount, e.g. 10000",hours24:"24 hours"},
@@ -245,8 +253,5 @@ import{createThirdwebClient}from"https://esm.sh/thirdweb@5";
 import{createWallet,EIP1193}from"https://esm.sh/thirdweb@5/wallets";
 import{polygon}from"https://esm.sh/thirdweb@5/chains";
 const client=createThirdwebClient({clientId:"f43ae8f9ed195d5e00a6c6eb7e6940ba"});
-window.connectThirdweb=async()=>{const w=createWallet("walletConnect");await w.connect({client,chain:polygon});return EIP1193.toProvider({wallet:w,chain:polygon,client})};
-  window.connectThirdweb=async()=>{const bersih=()=>{try{Object.keys(localStorage).filter(k=>/walletconnect|wc@|thirdweb/i.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}};for(let i=0;i<2;i++){try{bersih();const w=createWallet("walletConnect");await w.connect({client,chain:polygon});return EIP1193.toProvider({wallet:w,chain:polygon,client})}catch(e){if(i||!/UNIQUE|ProposalDao/i.test(e.message||""))throw e;bersih();await new Promise(r=>setTimeout(r,1000))}}};
-  window.connectThirdweb=async()=>{const bersih=()=>{try{Object.keys(localStorage).filter(k=>/walletconnect|wc@|thirdweb/i.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}};for(let i=0;i<2;i++){try{bersih();const w=createWallet("walletConnect",{chains:[polygon]});await w.connect({client,chain:polygon,chains:[polygon],optionalChains:[polygon]});return EIP1193.toProvider({wallet:w,chain:polygon,client})}catch(e){if(i||!/UNIQUE|ProposalDao/i.test(e.message||""))throw e;bersih();await new Promise(r=>setTimeout(r,1000))}}};
-  window.connectThirdweb=()=>new Promise((res,rej)=>{const d=document.createElement("div");d.style.cssText="position:fixed;inset:0;background:#000c;z-index:99;display:flex;flex-direction:column;gap:10px;justify-content:center;padding:30px";d.innerHTML='<h3 style="text-align:center">Connect Wallet</h3>';[["🦊 MetaMask","io.metamask"],["🛡️ Trust Wallet","com.trustwallet.app"],["💎 TokenPocket","pro.tokenpocket"]].forEach(([n,id])=>{const b=document.createElement("button");b.textContent=n;b.onclick=async()=>{d.remove();try{Object.keys(localStorage).filter(k=>/walletconnect|wc@|thirdweb/i.test(k)).forEach(k=>localStorage.removeItem(k));const w=createWallet(id);await w.connect({client,chain:polygon});res(EIP1193.toProvider({wallet:w,chain:polygon,client}))}catch(e){rej(e)}};d.appendChild(b)});const c=document.createElement("button");c.textContent="✖ Cancel";c.onclick=()=>{d.remove();rej(new Error("rejected"))};d.appendChild(c);document.body.appendChild(d)});
+window.connectThirdweb=async()=>{for(let i=0;i<2;i++){try{Object.keys(localStorage).filter(k=>/walletconnect|wc@|thirdweb/i.test(k)).forEach(k=>localStorage.removeItem(k));const w=createWallet("io.metamask");await w.connect({client,chain:polygon,walletConnect:{optionalChains:[polygon]}});return EIP1193.toProvider({wallet:w,chain:polygon,client})}catch(e){if(i||!/UNIQUE|ProposalDao/i.test(e.message||""))throw e;await new Promise(r=>setTimeout(r,1000))}}};
 </script></body></html>
