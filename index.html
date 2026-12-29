@@ -4,6 +4,23 @@
 <link rel="icon" href="logo.png?v=3">
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
 <style>
+  @media (min-width:900px){
+body{padding:20px 24px 110px !important}
+.wrap{max-width:1100px !important}
+.logo{width:88px !important;height:88px !important}
+h1{font-size:44px !important}
+.sub{font-size:15px !important}
+.hero{max-height:340px !important}
+#page-home.aktif{display:grid;grid-template-columns:1fr 1.5fr;gap:14px;align-items:start}
+#page-home .hero{grid-column:1/-1}
+#page-home .card{margin:0}
+#chart,#chartBot4x{height:420px !important}
+#page-wallet.aktif,#page-tokenomic.aktif,#page-network.aktif{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+#page-wallet .card,#page-tokenomic .card,#page-tokenomic .tk,#page-network .card{margin:0}
+#page-network .hero,#page-network .foot{grid-column:1/-1}
+#page-reward .card{max-width:640px;margin:10px auto}
+.nav{left:50% !important;right:auto !important;transform:translateX(-50%);width:min(1100px,100%);border-radius:18px 18px 0 0}
+  }
 *{box-sizing:border-box}body{font-family:Arial;background:radial-gradient(600px 300px at 50% -50px,rgba(245,197,66,.18),transparent),#000;color:#fff;margin:0;padding:10px 8px 96px}
 .wrap{max-width:480px;margin:auto}.card,.tk{background:linear-gradient(180deg,#1c1808,#0a0a0a);border:1px solid #a07d1e;border-radius:18px;padding:14px;margin:10px 0;box-shadow:0 0 22px rgba(212,175,55,.2)}
 .sell{border-color:#00c853}.sell button{background:linear-gradient(90deg,#00c853,#00e676)}
