@@ -49,11 +49,10 @@ filter:drop-shadow(0 3px 0 #4a3402) drop-shadow(0 10px 18px rgba(0,0,0,.7))}
 .balance .unit{font-size:12px;color:#ffd94d;font-weight:bold}
 .menu{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:12px 0}
 .menu button{padding:12px 2px;border-radius:14px;font-size:13px}
-.menu button.aktif{color:#1a1200;background:linear-gradient(180deg,#fff0a6,#f5c542 55%,#c98f04);box-shadow:0 5px 0 #7a5603,0 0 20px rgba(245,197,66,.45)}
+.menu button.aktif,.tab button.aktif{color:#1a1200;background:linear-gradient(180deg,#fff0a6,#f5c542 55%,#c98f04);box-shadow:0 5px 0 #7a5603,0 0 20px rgba(245,197,66,.45)}
 .panel{display:none;text-align:left;padding:17px;margin-bottom:13px}.panel.aktif{display:block}
 .panel h3{margin:0 0 10px;color:#ffd94d;text-align:center}
-.tab{display:flex;gap:10px;margin-bottom:13px}.tab button{flex:1;padding:13px;border-radius:13px;font-size:16px}
-.tab button.aktif{color:#1a1200;background:linear-gradient(180deg,#fff0a6,#f5c542 55%,#c98f04);box-shadow:0 5px 0 #7a5603}
+.tab{display:flex;gap:10px;margin-bottom:13px}.tab button{flex:1;padding:13px;border-radius:13px;font-size:15px}
 input{width:100%;padding:15px;font-size:20px;border-radius:13px;border:1px solid rgba(245,197,66,.8);color:#fff;text-align:center;
 background:linear-gradient(180deg,#050403,#171106);box-shadow:inset 0 4px 10px rgba(0,0,0,.85);outline:none}
 #estimate{margin:13px 0;font-size:16px;text-align:center}#estimate b{color:#ffd94d}
@@ -142,7 +141,18 @@ background:linear-gradient(180deg,#ff7a7a,#e03131 55%,#b91c1c);box-shadow:0 5px 
 <a class="btnDark" style="display:block;text-align:center;padding:13px;border-radius:14px" target="_blank" href="https://t.me/+wVGSLJ7LCJFmN2Y1">✈️ Telegram BOT4X</a>
 <p class="small">⚠️ BOT4X does not guarantee profit. Prices can go up and down.</p></div>
 
-<div class="panel card" id="panel-chartP"><h3>📈 POL / USDT</h3><div id="chart"></div>
+<div class="panel card" id="panel-chartP"><h3>📈 Live Crypto Chart</h3>
+<div class="tab"><button id="btnChartPol" class="btnDark aktif" onclick="gantiChart('POL',this)">POL/USDT</button>
+<button id="btnChartBot" class="btnDark" onclick="gantiChart('BOT4X',this)">BOT4X</button></div>
+<div id="botHeader" style="display:none">
+<div class="tab" style="gap:7px">
+<button class="btnDark tfBtn" onclick="gantiTf('1m',this)">1m</button>
+<button class="btnDark tfBtn aktif" onclick="gantiTf('15m',this)">15m</button>
+<button class="btnDark tfBtn" onclick="gantiTf('30m',this)">30m</button>
+<button class="btnDark tfBtn" onclick="gantiTf('1h',this)">1h</button></div>
+<b>🪙 BOT4X / IDR</b>
+<div id="botHarga" style="font-size:16px;font-weight:bold;color:#00e676;margin:5px 0 9px">Loading...</div></div>
+<div id="chart"></div><div id="chartBot4x" style="height:300px;display:none"></div>
 <p class="small" id="chartInfo"></p></div>
 
 <div class="panel card" id="panel-network"><h3>🌐 Network</h3>
@@ -178,6 +188,7 @@ background:linear-gradient(180deg,#ff7a7a,#e03131 55%,#b91c1c);box-shadow:0 5px 
 <button class="close" onclick="tutupModal()">Cancel</button></div></div>
 
 <script src="https://s3.tradingview.com/tv.js"></script>
+<script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 <script>
 const TOKEN="0xaF9E708379327fEaA065F62453913e14413b185F",SALE="0xBB2328D5CbA78Bee6217D3e86F8BB55525235240";
 const abi=["function balanceOf(address) view returns(uint256)","function approve(address,uint256) returns(bool)","function allowance(address,address) view returns(uint256)"];
@@ -196,8 +207,44 @@ document.querySelectorAll("[data-k]").forEach(e=>e.textContent=LANG[curLang][e.d
 async function salin(x){try{await navigator.clipboard.writeText(x);alert("Copied")}catch(e){prompt("Copy manually:",x)}}
 function bukaPanel(n,b){document.querySelectorAll(".panel").forEach(p=>p.classList.remove("aktif"));
 $("panel-"+n).classList.add("aktif");document.querySelectorAll(".menu button").forEach(x=>x.classList.remove("aktif"));b.classList.add("aktif");
-if(n==="chartP"&&!chartDone){chartDone=true;$("chart").innerHTML="";
-new TradingView.widget({container_id:"chart",symbol:"BINANCE:POLUSDT",interval:"15",theme:"dark",style:"1",autosize:true,allow_symbol_change:false,hide_top_toolbar:true,hide_legend:true,hide_side_toolbar:true})}}
+if(n==="chartP"&&!chartDone){chartDone=true;gantiChart('POL',$("btnChartPol"))}}
+let botChart,botSeries,botVolume,botTimer,botAktif=false,botTf='15m';
+function gantiChart(s,b){
+$("btnChartPol").classList.toggle("aktif",s==="POL");
+$("btnChartBot").classList.toggle("aktif",s==="BOT4X");
+botAktif=s==="BOT4X";
+$("chart").style.display=botAktif?"none":"block";
+$("chartBot4x").style.display=botAktif?"block":"none";
+$("botHeader").style.display=botAktif?"block":"none";
+clearInterval(botTimer);
+$("chartInfo").textContent="1 POL = "+fmt(rate)+" BOT4X";
+if(botAktif)return mulaiChartBot4x();
+$("chart").innerHTML="";
+new TradingView.widget({container_id:"chart",symbol:"BINANCE:POLUSDT",interval:"15",theme:"dark",style:"1",autosize:true,allow_symbol_change:false,hide_top_toolbar:true,hide_legend:true,hide_side_toolbar:true})}
+function gantiTf(x,b){botTf=x;document.querySelectorAll(".tfBtn").forEach(y=>y.classList.remove("aktif"));b.classList.add("aktif");clearInterval(botTimer);mulaiChartBot4x()}
+async function mulaiChartBot4x(){const el=$("chartBot4x");
+if(!botChart){botChart=LightweightCharts.createChart(el,{layout:{background:{color:"#0d0d0d"},textColor:"#e8ddba",attributionLogo:false},grid:{vertLines:{color:"#2a2a2a"},horzLines:{color:"#2a2a2a"}},timeScale:{timeVisible:true},width:el.clientWidth,height:300});
+botSeries=botChart.addCandlestickSeries({upColor:"#00e676",downColor:"#ff5252",wickUpColor:"#00e676",wickDownColor:"#ff5252",borderVisible:false,lastValueVisible:false,priceLineVisible:false,priceFormat:{type:"price",precision:6,minMove:1e-6}});
+botVolume=botChart.addHistogramSeries({priceFormat:{type:"volume"},priceScaleId:"",lastValueVisible:false,priceLineVisible:false});
+botChart.priceScale("").applyOptions({scaleMargins:{top:.82,bottom:0}})}
+try{const[a,b,c]=await Promise.all([
+fetch("https://api.binance.com/api/v3/klines?symbol=POLUSDT&interval="+botTf+"&limit=96"),
+fetch("https://api.binance.com/api/v3/ticker/price?symbol=USDTIDR"),
+fetch("https://api.binance.com/api/v3/ticker/24hr?symbol=POLUSDT")]);
+const k=await a.json(),sk=parseFloat((await b.json()).price)/rate,d=await c.json();
+botSeries.setData(k.map(x=>({time:x[0]/1000|0,open:x[1]*sk,high:x[2]*sk,low:x[3]*sk,close:x[4]*sk})));
+botVolume.setData(k.map(x=>({time:x[0]/1000|0,value:+x[5],color:x[4]>=x[1]?"rgba(0,230,118,.45)":"rgba(255,82,82,.45)"})));
+botChart.timeScale().fitContent();
+const pc=+d.priceChangePercent,sl=d.priceChange*sk;
+const tampil=h=>{$("botHarga").textContent="IDR "+h.toLocaleString("en-US",{minimumFractionDigits:6,maximumFractionDigits:6})+" "+(sl>=0?"+":"")+sl.toFixed(6)+" ("+(pc>=0?"+":"")+pc.toFixed(2)+"%)";
+$("botHarga").style.color=pc>=0?"#00e676":"#ff5252"};
+tampil(d.lastPrice*sk);
+const x=k[k.length-1];let cd={time:x[0]/1000|0,open:x[1]*sk,high:x[2]*sk,low:x[3]*sk,close:x[4]*sk};
+botTimer=setInterval(async()=>{if(!botAktif)return;try{
+const r=await fetch("https://api.binance.com/api/v3/ticker/price?symbol=POLUSDT");
+const h=(await r.json()).price*sk;cd.close=h;cd.high=Math.max(cd.high,h);cd.low=Math.min(cd.low,h);
+botSeries.update(cd);tampil(h)}catch(e){}},5000);
+}catch(e){$("botHarga").textContent="Failed to load BOT4X chart"}}
 function setMode(m){mode=m;$("tabBuy").classList.toggle("aktif",m==="buy");$("tabSell").classList.toggle("aktif",m==="sell");
 $("amount").placeholder=m==="buy"?"POL":"BOT4X";$("btnTrade").textContent=(m==="buy"?LANG[curLang].buy:LANG[curLang].sell)+" BOT4X";calculate()}
 function calculate(){const j=parseFloat($("amount").value)||0;
