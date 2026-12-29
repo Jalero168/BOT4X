@@ -138,6 +138,12 @@ Bonus is paid automatically in BOT4X when your downline buys.</p>
 </div>
 <h3>My 10 Uplines</h3><div id="uplineList"><p class="small">Loading...</p></div>
 <p class="small">⚠️ Your sponsor is recorded permanently on your first buy through an affiliate link and cannot be changed.</p>
+<div class="rewardBox">
+<div class="row"><span>Direct Downline (Level 1)</span><b id="directDownline">-</b></div>
+<div class="row"><span>Total Network (10 Level)</span><b id="totalNetwork">-</b></div>
+</div>
+<h3>Bonus History</h3>
+<div id="bonusHistory"><p class="small">Loading...</p></div>
 <p class="small"><b>Affiliate Contract:</b></p>
 <div class="addr">0x4a3C2ab8065b93aE0965D9BE18C78ca9526518e7</div>
 <div class="grid2"><button class="btnDark" onclick="salin('0x4a3C2ab8065b93aE0965D9BE18C78ca9526518e7')">📋 Copy</button>
@@ -317,7 +323,47 @@ $("uplineList").innerHTML=list.map((a,i)=>{
 const empty=/^0x0{40}$/.test(a);
 return '<div class="levelRow"><b>Level '+(i+1)+' ('+(i===0?5:1)+'%)</b><span>'+(empty?"-":a)+'</span></div>'}).join("");
 if(myUplineAddr)$("sponsorInfo").textContent="👥 Sponsor: "+short(myUplineAddr);
+loadAffiliateHistory();
 }catch(e){$("uplineList").innerHTML='<p class="small">Failed to load affiliate data</p>'}}
+async function rpcLogs(topics){
+return Promise.any(RPCS.map(u=>fetch(u,{method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({jsonrpc:"2.0",id:1,method:"eth_getLogs",
+params:[{address:AFFILIATE,fromBlock:"0x0",toBlock:"latest",topics}]})})
+.then(r=>r.json()).then(j=>{
+if(!j.result)throw 0;return j.result})))}
+const topicAddr=t=>"0x"+t.slice(26).toLowerCase();
+async function loadAffiliateHistory(){
+if(!account)return;
+try{
+const me=account.toLowerCase();
+const padMe="0x"+me.slice(2).padStart(64,"0");
+const[regs,bonuses]=await Promise.all([
+rpcLogs([ethers.id("Registered(address,address)")]),
+rpcLogs([ethers.id("Bonus(address,address,uint256,uint256)"),null,padMe])]);
+const children={};
+regs.forEach(l=>{
+const user=topicAddr(l.topics[1]),up=topicAddr(l.topics[2]);
+(children[up]=children[up]||[]).push(user)});
+$("directDownline").textContent=(children[me]||[]).length+" wallet";
+let total=0,frontier=[me],seen=new Set([me]);
+for(let d=0;d<10;d++){
+const next=[];
+frontier.forEach(a=>(children[a]||[]).forEach(c=>{
+if(!seen.has(c)){seen.add(c);next.push(c);total++}}));
+frontier=next}
+$("totalNetwork").textContent=total+" wallet";
+$("bonusHistory").innerHTML=bonuses.length?
+bonuses.slice().reverse().slice(0,20).map(l=>{
+const from=topicAddr(l.topics[1]);
+const level=Number(BigInt("0x"+l.data.slice(2,66)));
+const amount=ethers.formatEther(BigInt("0x"+l.data.slice(66,130)));
+return '<div class="levelRow"><b>+'+fmt(amount)+' BOT4X</b><span>Level '+level+
+' • from '+short(from)+'<br><a target="_blank" href="https://polygonscan.com/tx/'+
+l.transactionHash+'">Polygonscan</a></span></div>'}).join("")
+:'<p class="small">No bonus yet</p>';
+}catch(e){
+$("bonusHistory").innerHTML='<p class="small">Failed to load history, click Refresh</p>'}}
 function tutupModal(){$("walletModal").classList.remove("show")}
 async function connect(walletId){
 if(account&&!walletId){scrollTo(0,0);return true}
