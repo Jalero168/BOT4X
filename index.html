@@ -326,12 +326,23 @@ if(myUplineAddr)$("sponsorInfo").textContent="👥 Sponsor: "+short(myUplineAddr
 loadAffiliateHistory();
 }catch(e){$("uplineList").innerHTML='<p class="small">Failed to load affiliate data</p>'}}
 async function rpcLogs(topics){
-return Promise.any(RPCS.map(u=>fetch(u,{method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({jsonrpc:"2.0",id:1,method:"eth_getLogs",
-params:[{address:AFFILIATE,fromBlock:"0x0",toBlock:"latest",topics}]})})
-.then(r=>r.json()).then(j=>{
-if(!j.result)throw 0;return j.result})))}
+let url="https://polygon.blockscout.com/api/v2/addresses/"+
+AFFILIATE+"/logs",all=[];
+for(let page=0;page<20&&url;page++){
+const r=await fetch(url);
+if(!r.ok)throw 0;
+const j=await r.json();
+(j.items||[]).forEach(l=>all.push({
+topics:l.topics,data:l.data,
+transactionHash:l.transaction_hash}));
+const n=j.next_page_params;
+url=n?("https://polygon.blockscout.com/api/v2/addresses/"+
+AFFILIATE+"/logs?"+new URLSearchParams(n)):""}
+return all.filter(l=>
+l.topics&&l.topics[0]&&
+l.topics[0].toLowerCase()===topics[0].toLowerCase()&&
+(!topics[2]||(l.topics[2]&&
+l.topics[2].toLowerCase()===topics[2].toLowerCase())))}
 const topicAddr=t=>"0x"+t.slice(26).toLowerCase();
 async function loadAffiliateHistory(){
 if(!account)return;
