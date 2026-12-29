@@ -4,62 +4,81 @@
 <link rel="icon" href="logo.png?v=3">
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
 <style>
-  @media (min-width:1025px){
-body{padding:20px 24px 110px !important}
+@media (min-width:1025px){
+body{padding:24px 28px 120px !important}
 .wrap{max-width:1100px !important}
-.logo{width:88px !important;height:88px !important}
-h1{font-size:44px !important}
+.logo{width:96px !important;height:96px !important}
+h1{font-size:48px !important}
 .sub{font-size:15px !important}
 .hero{max-height:340px !important}
-#page-home.aktif{display:grid;grid-template-columns:1fr 1.5fr;gap:14px;align-items:start}
+#page-home.aktif{display:grid;grid-template-columns:1fr 1.5fr;gap:20px;align-items:start}
 #page-home .hero{grid-column:1/-1}
 #page-home .card{margin:0}
 #chart,#chartBot4x{height:420px !important}
-#page-wallet.aktif,#page-tokenomic.aktif,#page-network.aktif{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+#page-wallet.aktif,#page-tokenomic.aktif,#page-network.aktif{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
 #page-wallet .card,#page-tokenomic .card,#page-tokenomic .tk,#page-network .card{margin:0}
 #page-network .hero,#page-network .foot{grid-column:1/-1}
-#page-reward .card{max-width:640px;margin:10px auto}
-.nav{left:50% !important;right:auto !important;transform:translateX(-50%);width:min(1100px,100%);border-radius:18px 18px 0 0}
-  }
-*{box-sizing:border-box}body{font-family:Arial;background:radial-gradient(600px 300px at 50% -50px,rgba(245,197,66,.18),transparent),#000;color:#fff;margin:0;padding:10px 8px 96px}
-.wrap{max-width:480px;margin:auto}.card,.tk{background:linear-gradient(180deg,#1c1808,#0a0a0a);border:1px solid #a07d1e;border-radius:18px;padding:14px;margin:10px 0;box-shadow:0 0 22px rgba(212,175,55,.2)}
-.sell{border-color:#00c853}.sell button{background:linear-gradient(90deg,#00c853,#00e676)}
-.logo{width:64px;height:64px;object-fit:cover;border-radius:50%;display:block;margin:auto;border:2px solid #f5c542;box-shadow:0 0 20px rgba(245,197,66,.55)}
-.hero{width:100%;max-height:210px;object-fit:cover;display:block;margin:10px 0;border-radius:18px;border:1px solid #a07d1e}
-h1{text-align:center;color:#f5c542;margin:8px 0 0;font-size:30px;letter-spacing:2px}
-.sub{text-align:center;color:#d8c690;font-size:12px;margin-top:4px}.big{font-size:24px;font-weight:bold;color:#ffd700}
-button,.btn{display:block;text-align:center;text-decoration:none;background:linear-gradient(90deg,#b8860b,#ffd700,#b8860b);color:#000;border:0;border-radius:14px;padding:13px;font-weight:bold;width:100%;margin-top:8px;cursor:pointer;font-size:15px}
-button:disabled{opacity:.5}.btn{background:#111;color:#f5c542;border:1px solid #a07d1e}
-.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.row .btn{font-size:12px;padding:9px 2px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:6px}.row2 button,.row2 .btn{font-size:12px;padding:9px 2px}
-input,select{width:100%;padding:13px;border-radius:14px;border:1px solid #a07d1e;background:#000;color:#fff;font-size:16px;margin-top:6px}
-.small{font-size:13px;color:#e8ddba;line-height:1.45;margin:3px 0}
-.addr{font-size:10px;word-break:break-all;background:#000;padding:7px;border-radius:8px;margin-top:4px;border:1px dashed #8a6d1f;color:#7ee787}
-summary{cursor:pointer;color:#f5c542;font-weight:bold}h3{margin:0 0 6px;color:#f5c542}a{color:#f5c542}.foot{text-align:center}
-.tk h2{text-align:center;color:#f5c542;letter-spacing:3px;font-size:17px}
-.tk .row{display:flex;justify-content:space-between;border-bottom:1px solid #ffffff22;padding:5px 0;font-size:13px}
-.tk .row b{color:#ffd700}.bar{height:6px;background:#333;border-radius:4px;margin:3px 0 7px}.fill{height:100%;border-radius:4px}
-.chartBtn{flex:1;width:auto;margin:0;padding:8px 2px;background:#1a1a1a;color:#fff;border:1px solid #8a6d1f;font-size:13px}
-.chartBtn.aktif{background:#ffd700;color:#000}.page{display:none}.page.aktif{display:block}
-.nav{position:fixed;left:0;right:0;bottom:0;background:#0a0a0af7;border-top:1px solid #a07d1e;display:flex;z-index:9;padding:6px 4px 10px}
-.nav button{flex:1;background:none;color:#aaa;margin:0;padding:2px 0;font-size:11px}
-.nav button img{width:34px;height:34px;object-fit:cover;border-radius:10px;display:block;margin:0 auto 2px}
-.nav button span{display:block;font-size:22px;line-height:34px}.nav button span[data-k]{font-size:11px;line-height:1.15;white-space:nowrap}.nav button.aktif{color:#ffd700}
-.nav .tengah{flex:0 0 64px;height:64px;margin-top:-28px;border-radius:50%;background:#000;color:#f5c542;font-size:9px;border:3px solid #ffd700;overflow:hidden;padding:0}
-.nav .tengah img{width:100%;height:44px;border-radius:0;margin:0}
-#chart,#chartBot4x{border-radius:14px;overflow:hidden;border:1px solid #8a6d1f}
-.langbar{display:flex;justify-content:flex-end;align-items:center;gap:6px}
-.langbar select{width:auto;padding:7px 10px;font-size:13px;margin:0;border-radius:999px;color:#f5c542;font-weight:bold}
-.wallet-modal{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;padding:18px}
+#page-reward .card{max-width:640px;margin:16px auto}
+.nav{left:50% !important;right:auto !important;transform:translateX(-50%);width:min(1100px,100%);border-radius:20px 20px 0 0}
+}
+*{box-sizing:border-box}
+body{font-family:Arial;background:radial-gradient(650px 320px at 50% -60px,rgba(245,197,66,.24),transparent),radial-gradient(500px 260px at 50% 112%,rgba(245,197,66,.10),transparent),#000;color:#fff;margin:0;padding:14px 12px 110px}
+.wrap{max-width:480px;margin:auto}
+.card,.tk{background:linear-gradient(155deg,#2a2109,#0a0a0a 65%);border:1px solid rgba(245,197,66,.75);border-radius:20px;padding:18px;margin:18px 0;box-shadow:0 18px 34px rgba(0,0,0,.65),0 4px 0 rgba(120,86,8,.6),inset 0 1px 0 rgba(255,240,180,.35),inset 0 -16px 26px rgba(0,0,0,.5)}
+.sell{border-color:rgba(0,200,83,.8)}
+.sell button{background:linear-gradient(180deg,#69f0ae,#00c853 55%,#009624);box-shadow:0 7px 0 #005c1c,0 15px 26px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.8)}
+.logo{width:84px;height:84px;object-fit:cover;border-radius:50%;display:block;margin:14px auto 4px;padding:4px;background:conic-gradient(from 210deg,#6b4d03,#ffe98a,#3a2a02,#f5c542,#6b4d03);border:none;box-shadow:0 22px 38px rgba(0,0,0,.75),0 8px 0 #2a1e02,0 0 52px rgba(245,197,66,.6),inset 0 3px 5px rgba(255,255,255,.9),inset 0 -8px 14px rgba(0,0,0,.7);animation:logoFloat 3s ease-in-out infinite}
+@keyframes logoFloat{0%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}100%{transform:translateY(0) rotate(-2deg)}}
+.hero{width:100%;max-height:215px;object-fit:cover;display:block;margin:16px 0;border-radius:20px;border:1px solid rgba(245,197,66,.75);box-shadow:0 18px 34px rgba(0,0,0,.65),0 4px 0 rgba(120,86,8,.55),inset 0 1px 0 rgba(255,240,180,.3)}
+h1{text-align:center;margin:12px 0 0;font-size:34px;letter-spacing:2px;font-weight:900;background:linear-gradient(180deg,#fff6c9 0%,#ffe98a 30%,#f5c542 55%,#a87603 82%,#ffd94d 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 2px 0 #7a5603) drop-shadow(0 5px 0 #4a3402) drop-shadow(0 10px 18px rgba(0,0,0,.75)) drop-shadow(0 0 26px rgba(245,197,66,.45))}
+.sub{text-align:center;color:#e8d9a8;font-size:12.5px;margin-top:7px;letter-spacing:.4px}
+.big{font-size:25px;font-weight:bold;color:#ffd700;text-shadow:0 0 16px rgba(255,215,0,.45)}
+button,.btn{display:block;text-align:center;text-decoration:none;background:linear-gradient(180deg,#fff0a6 0%,#f5c542 48%,#c98f04 100%);color:#1a1200;border:0;border-radius:15px;padding:14px;font-weight:bold;width:100%;margin-top:12px;cursor:pointer;font-size:15px;box-shadow:0 7px 0 #7a5603,0 15px 26px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.85);transition:transform .08s,box-shadow .08s}
+button:active,.btn:active{transform:translateY(5px);box-shadow:0 2px 0 #7a5603,0 8px 16px rgba(0,0,0,.55)}
+button:disabled{opacity:.5}
+.btn{background:linear-gradient(180deg,#2a2109,#100c04);color:#ffd94d;border:1px solid rgba(245,197,66,.8);box-shadow:0 6px 0 #000,0 13px 24px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,240,180,.35)}
+.btn:active{box-shadow:0 2px 0 #000,0 7px 14px rgba(0,0,0,.55)}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.row .btn{font-size:12px;padding:11px 2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row2 button,.row2 .btn{font-size:12.5px;padding:11px 2px}
+input,select{width:100%;padding:14px;border-radius:15px;border:1px solid rgba(245,197,66,.8);background:linear-gradient(180deg,#050403,#171106);color:#fff;font-size:16px;margin-top:9px;box-shadow:inset 0 5px 12px rgba(0,0,0,.85),0 1px 0 rgba(255,240,180,.18);outline:none}
+.small{font-size:13px;color:#e8ddba;line-height:1.55;margin:5px 0}
+.addr{font-size:10.5px;word-break:break-all;background:#000;padding:9px;border-radius:10px;margin-top:7px;border:1px dashed #8a6d1f;color:#7ee787;box-shadow:inset 0 3px 8px rgba(0,0,0,.8)}
+summary{cursor:pointer;color:#ffd94d;font-weight:bold;padding:4px 0}
+h3{margin:0 0 9px;color:#ffd94d;text-shadow:0 2px 0 #4a3402,0 5px 12px rgba(0,0,0,.6)}
+a{color:#f5c542}.foot{text-align:center}
+.tk h2{text-align:center;color:#ffd94d;letter-spacing:3px;font-size:17px;margin:16px 0 8px;text-shadow:0 2px 0 #4a3402}
+.tk .row{display:flex;justify-content:space-between;border-bottom:1px solid #ffffff22;padding:7px 0;font-size:13px}
+.tk .row b{color:#ffd700}
+.bar{height:8px;background:#222;border-radius:5px;margin:5px 0 11px;box-shadow:inset 0 2px 5px rgba(0,0,0,.85)}
+.fill{height:100%;border-radius:5px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 10px rgba(245,197,66,.35)}
+.chartBtn{flex:1;width:auto;margin:0;padding:10px 2px;background:linear-gradient(180deg,#2a2109,#100c04);color:#ffd94d;border:1px solid rgba(245,197,66,.8);font-size:13px;box-shadow:0 5px 0 #000,inset 0 1px 0 rgba(255,240,180,.3)}
+.chartBtn.aktif{background:linear-gradient(180deg,#fff0a6,#f5c542 55%,#c98f04);color:#1a1200;box-shadow:0 5px 0 #7a5603,0 10px 20px rgba(245,197,66,.35)}
+.page{display:none}.page.aktif{display:block}
+.nav{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(180deg,#1c1607,#050403);border-top:1px solid rgba(245,197,66,.8);display:flex;z-index:9;padding:8px 6px 12px;box-shadow:0 -14px 30px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,240,180,.3)}
+.nav button{flex:1;background:none;color:#b8a97e;margin:0;padding:3px 0;font-size:11px;box-shadow:none}
+.nav button:active{transform:none;box-shadow:none}
+.nav button img{width:36px;height:36px;object-fit:cover;border-radius:12px;display:block;margin:0 auto 3px;border:1px solid rgba(245,197,66,.65);box-shadow:0 6px 12px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.35)}
+.nav button span{display:block;font-size:22px;line-height:36px}
+.nav button span[data-k]{font-size:11px;line-height:1.15;white-space:nowrap}
+.nav button.aktif{color:#ffd700;text-shadow:0 0 14px rgba(255,215,0,.6)}
+.nav button.aktif img{border-color:#ffd700;box-shadow:0 6px 14px rgba(0,0,0,.65),0 0 18px rgba(255,215,0,.55)}
+.nav .tengah{flex:0 0 68px;height:68px;margin-top:-32px;border-radius:50%;background:conic-gradient(from 210deg,#6b4d03,#ffe98a,#3a2a02,#f5c542,#6b4d03);color:#f5c542;font-size:9px;border:none;overflow:hidden;padding:4px;box-shadow:0 16px 28px rgba(0,0,0,.75),0 6px 0 #2a1e02,0 0 34px rgba(245,197,66,.55),inset 0 2px 4px rgba(255,255,255,.85)}
+.nav .tengah img{width:100%;height:100%;border-radius:50%;margin:0;border:none;box-shadow:inset 0 -10px 18px rgba(0,0,0,.6)}
+#chart,#chartBot4x{border-radius:16px;overflow:hidden;border:1px solid rgba(245,197,66,.7);box-shadow:0 14px 28px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,240,180,.25)}
+.langbar{display:flex;justify-content:flex-end;align-items:center;gap:7px;margin-bottom:6px}
+.langbar select{width:auto;padding:9px 12px;font-size:13px;margin:0;border-radius:999px;color:#ffd94d;font-weight:bold;background:linear-gradient(180deg,#2a2109,#100c04);box-shadow:0 5px 0 #000,0 10px 18px rgba(0,0,0,.55)}
+.wallet-modal{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.86);display:none;align-items:center;justify-content:center;padding:18px}
 .wallet-modal.show{display:flex}
-.wallet-modal-box{width:100%;max-width:390px;background:linear-gradient(180deg,#211b08,#090909);border:1px solid #d2a72b;border-radius:20px;padding:18px;box-shadow:0 12px 50px #000}
-.wallet-modal-box h3{color:#ffd54a;text-align:center;margin:2px 0 8px}
-.wallet-modal-box p{color:#ddd1a9;text-align:center;font-size:13px;line-height:1.5}
-.wallet-choice{display:flex;align-items:center;gap:12px;text-align:left;background:#151515;color:#fff;border:1px solid #6e581b;border-radius:12px;padding:12px;margin-top:9px}
+.wallet-modal-box{width:100%;max-width:390px;background:linear-gradient(155deg,#2e240c,#090909 65%);border:1px solid rgba(245,197,66,.85);border-radius:22px;padding:20px;box-shadow:0 24px 55px rgba(0,0,0,.85),0 5px 0 rgba(120,86,8,.6),inset 0 1px 0 rgba(255,240,180,.4)}
+.wallet-modal-box h3{color:#ffd54a;text-align:center;margin:2px 0 10px}
+.wallet-modal-box p{color:#ddd1a9;text-align:center;font-size:13px;line-height:1.55}
+.wallet-choice{display:flex;align-items:center;gap:12px;text-align:left;background:linear-gradient(180deg,#241c08,#100c04);color:#fff;border:1px solid rgba(245,197,66,.65);border-radius:14px;padding:13px;margin-top:11px;box-shadow:0 6px 0 #000,0 12px 22px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,240,180,.3)}
 .wallet-choice .wicon{font-size:24px;width:32px;text-align:center}
 .wallet-choice .wname{font-weight:bold}
 .wallet-choice .wdesc{font-size:11px;color:#b9b9b9;margin-top:3px}
-.wallet-cancel{background:#333;color:#fff;border:1px solid #555;margin-top:12px}
+.wallet-cancel{background:linear-gradient(180deg,#4a4a4a,#262626);color:#fff;border:1px solid #666;margin-top:14px;box-shadow:0 6px 0 #000,0 12px 22px rgba(0,0,0,.55)}
 </style></head><body><div class="wrap">
 <div class="langbar">🌐
 <select id="langSelect" onchange="setLang(this.value)">
@@ -67,7 +86,7 @@ summary{cursor:pointer;color:#f5c542;font-weight:bold}h3{margin:0 0 6px;color:#f
 </select></div>
 <img class="logo" src="logo.png"><h1>BOT4X TOKEN</h1>
 <div class="sub">Automation • Innovation • Intelligence</div>
-<a href="https://t.me/+wVGSLJ7LCJFmN2Y1" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;margin:8px auto 0;background:#111;border:1px solid #a07d1e;color:#f5c542;text-decoration:none;font-weight:bold;font-size:13px;padding:4px 14px 4px 4px;border-radius:999px"><img src="1001060405.png" style="width:24px;height:24px;border-radius:50%">Telegram BOT4X</a>
+<a href="https://t.me/+wVGSLJ7LCJFmN2Y1" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;margin:12px auto 0;background:linear-gradient(180deg,#2a2109,#100c04);border:1px solid rgba(245,197,66,.8);color:#ffd94d;text-decoration:none;font-weight:bold;font-size:13px;padding:5px 16px 5px 5px;border-radius:999px;box-shadow:0 6px 0 #000,0 13px 24px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,240,180,.35)"><img src="1001060405.png" style="width:26px;height:26px;border-radius:50%">Telegram BOT4X</a>
 
 <div class="page aktif" id="page-home">
 <img class="hero" src="4b16937e-9590-4129-98e8-be17ec0c0359.png">
@@ -76,10 +95,10 @@ summary{cursor:pointer;color:#f5c542;font-weight:bold}h3{margin:0 0 6px;color:#f
 <div class="big" id="stock">Loading...</div>
 <div class="small"><span data-k="totalSupply">Total Supply</span>: <b>807,410,000 BOT4X</b></div></div>
 <div class="card"><h3 data-k="chart">📈 Live Crypto Chart</h3>
-<div style="display:flex;gap:6px;margin:6px 0">
+<div style="display:flex;gap:8px;margin:10px 0">
 <button class="chartBtn aktif" onclick="gantiChart('BINANCE:POLUSDT',this)">POL/USDT</button>
 <button class="chartBtn" onclick="gantiChart('BOT4X',this)">BOT4X</button></div>
-<div id="botHeader" style="display:none"><div style="display:flex;gap:6px;margin:6px 0">
+<div id="botHeader" style="display:none"><div style="display:flex;gap:8px;margin:10px 0">
 <button class="chartBtn tfBtn" onclick="gantiTf('1m',this)">1m</button>
 <button class="chartBtn tfBtn aktif" onclick="gantiTf('15m',this)">15m</button>
 <button class="chartBtn tfBtn" onclick="gantiTf('30m',this)">30m</button>
@@ -92,7 +111,7 @@ summary{cursor:pointer;color:#f5c542;font-weight:bold}h3{margin:0 0 6px;color:#f
 <div class="card"><h3>👛 <span data-k="wallet">Wallet</span></h3><div class="small"><span data-k="balance">Your Balance</span>: <span id="balance">-</span> BOT4X</div>
 <div class="small"><span data-k="polBalance">POL Balance</span>: <span id="polBalance">-</span> POL</div>
 <button id="connectBtn" onclick="connect()">Connect Wallet</button>
-<p class="small" style="text-align:center;margin-top:8px" data-k="connectInfo"></p>
+<p class="small" style="text-align:center;margin-top:12px" data-k="connectInfo"></p>
 <div class="row"><a class="btn" href="https://metamask.app.link/dapp/jalero168.github.io/BOT4X-WEBSITE/">🦊 MetaMask</a>
 <a class="btn" href="intent://open_url?coin_id=966&url=https%3A%2F%2Fjalero168.github.io%2FBOT4X-WEBSITE%2F#Intent;scheme=trust;package=com.wallet.crypto.trustapp;end">🛡️ Trust</a>
 <a class="btn" href="intent://dapp?params=%7B%22url%22%3A%22https%3A%2F%2Fjalero168.github.io%2FBOT4X-WEBSITE%2F%22%7D#Intent;scheme=tp;package=vip.mytokenpocket;end">💎 TokenPocket</a></div>
