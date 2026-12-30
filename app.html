@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BOT4X</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#071126;color:#fff;text-align:center;padding:32px 20px}
+.robot{font-size:90px}
+h1{color:#f5c542;font-size:52px;margin:8px 0}
+p{color:#c9d6f2}
+.box{background:#0d1e3e;border:1px solid #2b4a86;border-radius:20px;padding:22px;margin:22px 0}
+.poin{font-size:44px;font-weight:bold;color:#f5c542}
+button{width:100%;padding:18px;border:0;border-radius:16px;background:#f5c542;color:#071126;font-size:20px;font-weight:bold}
+button:disabled{background:#445;color:#aab}
+small{color:#8fa3c8}
+</style></head><body>
+<div class="robot">🤖</div>
+<h1>BOT4X</h1>
+<p>Smarter Bots. Stronger Future.</p>
+<div class="box"><div>Total Poin Kamu</div><div class="poin" id="poin">0</div></div>
+<button id="btn" onclick="checkin()">Check-in Hari Ini +100 Poin</button>
+<p><small>Check-in lagi besok untuk dapat poin berikutnya.</small></p>
+<script>
+let poin=+localStorage.getItem('poin')||0;
+let last=localStorage.getItem('last')||'';
+let today=new Date().toDateString();
+function tampil(){document.getElementById('poin').textContent=poin;
+if(last===today){let b=document.getElementById('btn');b.disabled=true;b.textContent='Sudah Check-in Hari Ini ✓';}}
+function checkin(){poin+=100;last=today;localStorage.setItem('poin',poin);localStorage.setItem('last',last);tampil();}
+tampil();
+</script></body></html>
