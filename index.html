@@ -4,15 +4,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BOT4X - Crypto bot forex</title>
 <link rel="icon" type="image/png" href="logo.png?v=4">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#080b08">
+<meta name="description" content="BOT4X Token — Polygon ecosystem, wallet trading and community tools.">
+<meta name="color-scheme" content="dark">
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100svh;font-family:Arial,sans-serif;color:#fff;text-align:center;padding:12px;
-background:radial-gradient(circle at 50% 14%,rgba(245,197,66,.32),transparent 46%),radial-gradient(circle at 50% 112%,rgba(245,197,66,.16),transparent 52%),linear-gradient(180deg,#241a05,#0a0702 55%,#000)}
-.card{background:linear-gradient(145deg,#2a2109,#0a0a0a 65%);border:1px solid rgba(245,197,66,.8);border-radius:18px;
+background:radial-gradient(circle at 50% 12%,rgba(245,197,66,.19),transparent 43%),radial-gradient(circle at 90% 85%,rgba(0,190,105,.10),transparent 42%),linear-gradient(180deg,#171509,#080b08 58%,#020403)}
+.card{background:linear-gradient(145deg,#25200d,#101710 68%,#080b08);border:1px solid rgba(202,164,64,.72);border-radius:18px;
 box-shadow:0 16px 30px rgba(0,0,0,.6),0 4px 0 rgba(120,86,8,.6),inset 0 1px 0 rgba(255,240,180,.35),inset 0 -14px 24px rgba(0,0,0,.45)}
-.btn{border:none;cursor:pointer;font-weight:bold;color:#1a1200;background:linear-gradient(180deg,#fff0a6,#f5c542 48%,#c98f04);
+.btn{border:none;cursor:pointer;font-weight:bold;color:#1a1200;background:linear-gradient(180deg,#fff0ae 0%,#e9bd48 48%,#a87513 100%);
 box-shadow:0 6px 0 #7a5603,0 13px 22px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.85);transition:.08s}
 .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #7a5603}
 .btnDark{border:1px solid rgba(245,197,66,.8);cursor:pointer;font-weight:bold;color:#ffd94d;text-decoration:none;
@@ -25,10 +27,10 @@ width:100%;max-width:390px;margin:auto;padding-top:52px;padding-bottom:4px;gap:1
 .logoWrap{width:168px;height:168px;border-radius:50%;padding:9px;margin:auto;
 background:conic-gradient(from 210deg,#6b4d03,#ffe98a,#3a2a02,#f5c542,#6b4d03);
 box-shadow:0 26px 42px rgba(0,0,0,.7),0 8px 0 #2a1e02,0 0 58px rgba(245,197,66,.55),inset 0 3px 5px rgba(255,255,255,.85);
-animation:floaty 3s ease-in-out infinite}
+animation:floaty 6s ease-in-out infinite}
 .logoWrap img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
-.logoShadow{width:128px;height:18px;margin:12px auto 0;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.75),transparent 70%);animation:sh 3s ease-in-out infinite}
-@keyframes floaty{0%{transform:rotate(-3.5deg);box-shadow:0 26px 42px rgba(0,0,0,.7),0 8px 0 #2a1e02,0 0 35px rgba(245,197,66,.45),inset 0 3px 5px rgba(255,255,255,.85)}50%{transform:rotate(3.5deg) translateY(-11px);box-shadow:0 26px 42px rgba(0,0,0,.7),0 8px 0 #2a1e02,0 0 85px rgba(245,197,66,.95),0 0 130px rgba(245,197,66,.45),inset 0 3px 5px rgba(255,255,255,.85)}100%{transform:rotate(-3.5deg);box-shadow:0 26px 42px rgba(0,0,0,.7),0 8px 0 #2a1e02,0 0 35px rgba(245,197,66,.45),inset 0 3px 5px rgba(255,255,255,.85)}}
+.logoShadow{width:128px;height:18px;margin:12px auto 0;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.75),transparent 70%);animation:sh 6s ease-in-out infinite}
+@keyframes floaty{0%{transform:translateY(0) rotate(-1deg);box-shadow:0 26px 42px rgba(0,0,0,.7),0 8px 0 #2a1e02,0 0 35px rgba(245,197,66,.45),inset 0 3px 5px rgba(255,255,255,.85)}50%{transform:translateY(-5px) rotate(1deg);box-shadow:0 26px 42px rgba(0,0,0,.7),0 8px 0 #2a1e02,0 0 85px rgba(245,197,66,.95),0 0 130px rgba(245,197,66,.45),inset 0 3px 5px rgba(255,255,255,.85)}100%{transform:translateY(0) rotate(-1deg);box-shadow:0 26px 42px rgba(0,0,0,.7),0 8px 0 #2a1e02,0 0 35px rgba(245,197,66,.45),inset 0 3px 5px rgba(255,255,255,.85)}}
 @keyframes sh{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(.78);opacity:.55}}
 h1.title{font-size:44px;letter-spacing:3px;margin:0;font-weight:900;
 background:linear-gradient(180deg,#fff6c9,#ffe98a 30%,#f5c542 55%,#a87603 82%,#ffd94d);
@@ -81,6 +83,49 @@ background:linear-gradient(180deg,#ff7a7a,#e03131 55%,#b91c1c);box-shadow:0 5px 
 .logoWrap img{width:100%;height:100%;object-fit:contain}
 h1{font-size:64px}
          }
+
+button,a,select{touch-action:manipulation}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #65e69b;outline-offset:3px}
+.btnDark{background:linear-gradient(160deg,#1d2a1d,#090d0a);border-color:rgba(77,190,116,.48);box-shadow:0 5px 0 #030604,0 9px 18px #0008,inset 0 1px 0 #ffffff20}
+.btnDark:active{transform:translateY(3px);box-shadow:0 2px 0 #030604}
+.menu button,.tab button,.grid2 button,.grid2 a,.modalBox button.pick{min-height:44px}
+.modalBox{max-height:min(82svh,680px);overflow:auto}
+.walletGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.modalBox button.pick{margin:0;text-align:center;min-width:0;overflow-wrap:anywhere}
+.walletNote{font-size:11px;color:#b9c8b9;line-height:1.5;margin:12px 0 0}
+@media(min-width:768px){
+ body{padding:24px}
+ #screen2{max-width:1120px;padding:76px 22px 36px}
+ #screen1{max-width:1000px;min-height:calc(100svh - 48px)}
+ .balances{max-width:680px;margin:0 auto 14px}
+ .menu{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+ .panel{padding:24px}
+ .panel.card{max-width:100%}
+ .grid2{gap:12px}
+ #chart,#chartBot4x{height:380px!important}
+ .modalBox{max-width:520px}
+}
+@media(min-width:1100px){
+ #screen2{max-width:1200px}
+ .menu{grid-template-columns:repeat(7,minmax(0,1fr))}
+ .panel{padding:28px}
+}
+@media(max-width:420px){
+ body{padding:9px}
+ #btnWallet{right:9px;top:9px;padding:9px 11px}
+ #langSelect{left:9px;top:9px;padding:9px 6px}
+ .logoWrap{width:148px;height:148px}
+ .balances{gap:7px}
+ .balance{padding:11px 4px}
+ .balance .value{font-size:16px}
+ .menu{gap:7px}
+ .menu button{font-size:11px;padding:11px 1px}
+ .panel{padding:13px}
+ .walletGrid{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}
+}
 </style></head><body>
 
 <select id="langSelect" onchange="setLang(this.value)">
@@ -92,7 +137,7 @@ h1{font-size:64px}
 <div><div class="logoWrap"><img src="logo.png" alt="BOT4X"></div><div class="logoShadow"></div></div>
 <div><h1 class="title">BOT4X</h1><p class="hello" data-k="hello">Hello Everyone!</p>
 <p class="sub">Automation • Innovation • Intelligence</p>
-<p style="margin:11px 0 0"><a class="tg btnDark" target="_blank" href="https://t.me/+wVGSLJ7LCJFmN2Y1"><img src="1001060405.png">Telegram BOT4X</a></p></div>
+<p style="margin:11px 0 0"><a class="tg btnDark" target="_blank" rel="noopener noreferrer" href="https://t.me/+wVGSLJ7LCJFmN2Y1"><img src="1001060405.png">Telegram BOT4X</a></p></div>
 <div class="infoBox card"><span data-k="info">⚠️ Wallet will not connect from Chrome? Open this link inside your wallet browser (MetaMask, Trust, TokenPocket):</span><br>
 <b>jalero168.github.io/BOT4X-WEBSITE</b><br>
 <div id="refInfo" style="color:#7ee787;font-weight:bold"></div>
@@ -136,7 +181,7 @@ Bonus is paid automatically in BOT4X when your downline buys.</p>
 <p class="small"><b>My Affiliate Link:</b></p>
 <div class="addr" id="affLink">Connect wallet first</div>
 <div class="grid2"><button class="btn" onclick="salin(document.getElementById('affLink').textContent)">📋 Copy My Link</button>
-<a class="btnDark" id="affShareWa" target="_blank" href="#">💬 WhatsApp</a></div>
+<a class="btnDark" id="affShareWa" target="_blank" rel="noopener noreferrer" href="#">💬 WhatsApp</a></div>
 <div class="rewardBox">
 <div class="row"><span>My Sponsor (Level 1)</span><b id="myUpline">-</b></div>
 <div class="row"><span>Total Bonus Received</span><b id="myBonus">-</b></div>
@@ -155,7 +200,7 @@ Bonus is paid automatically in BOT4X when your downline buys.</p>
 <p class="small"><b>Affiliate Contract:</b></p>
 <div class="addr">0x4a3C2ab8065b93aE0965D9BE18C78ca9526518e7</div>
 <div class="grid2"><button class="btnDark" onclick="salin('0x4a3C2ab8065b93aE0965D9BE18C78ca9526518e7')">📋 Copy</button>
-<a class="btnDark" target="_blank" href="https://polygonscan.com/address/0x4a3C2ab8065b93aE0965D9BE18C78ca9526518e7">Polygonscan</a></div></div>
+<a class="btnDark" target="_blank" rel="noopener noreferrer" href="https://polygonscan.com/address/0x4a3C2ab8065b93aE0965D9BE18C78ca9526518e7">Polygonscan</a></div></div>
 
 <div class="panel card" id="panel-tokenomic"><h3>📊 BOT4X DATA</h3>
 <div class="row"><span>Total Supply</span><b>807,410,000 BOT4X</b></div>
@@ -176,7 +221,7 @@ Bonus is paid automatically in BOT4X when your downline buys.</p>
 <p class="small">Sell 20,000,000 BOT4X and the developer will give you a bonus of 1,500,000 BOT4X.</p></div>
 <div class="rewardBox"><h3>💎 Holder Reward</h3><div class="big">+110,000 BOT4X</div>
 <p class="small">Hold at least 1,000,000 BOT4X for 100 days, receive 110,000 BOT4X every 20 days. <b>Multiples apply.</b></p></div>
-<a class="btnDark" style="display:block;text-align:center;padding:13px;border-radius:14px" target="_blank" href="https://t.me/+wVGSLJ7LCJFmN2Y1">✈️ Telegram BOT4X</a>
+<a class="btnDark" style="display:block;text-align:center;padding:13px;border-radius:14px" target="_blank" rel="noopener noreferrer" href="https://t.me/+wVGSLJ7LCJFmN2Y1">✈️ Telegram BOT4X</a>
 <p class="small">⚠️ BOT4X does not guarantee profit. Prices can go up and down.</p></div>
 
 <div class="panel card" id="panel-chartP"><h3>📈 Live Crypto Chart</h3>
@@ -196,14 +241,14 @@ Bonus is paid automatically in BOT4X when your downline buys.</p>
 <div class="panel card" id="panel-network"><h3>🌐 Network</h3>
 <p class="small">Your referral link:</p><div class="addr" id="linkSaya">https://jalero168.github.io/BOT4X-WEBSITE/</div>
 <div class="grid2"><button class="btn" onclick="salin(document.getElementById('linkSaya').textContent)">📋 Copy My Link</button>
-<a class="btnDark" id="shareWa" target="_blank" href="https://wa.me/?text=https%3A%2F%2Fjalero168.github.io%2FBOT4X-WEBSITE%2F">💬 WhatsApp</a></div>
+<a class="btnDark" id="shareWa" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=https%3A%2F%2Fjalero168.github.io%2FBOT4X-WEBSITE%2F">💬 WhatsApp</a></div>
 <p class="small"><b>1. Token BOT4X</b></p><div class="addr">0xaF9E708379327fEaA065F62453913e14413b185F</div>
 <div class="grid2"><button class="btnDark" onclick="salin('0xaF9E708379327fEaA065F62453913e14413b185F')">📋 Copy</button>
-<a class="btnDark" target="_blank" href="https://polygonscan.com/address/0xaF9E708379327fEaA065F62453913e14413b185F">Polygonscan</a></div>
+<a class="btnDark" target="_blank" rel="noopener noreferrer" href="https://polygonscan.com/address/0xaF9E708379327fEaA065F62453913e14413b185F">Polygonscan</a></div>
 <p class="small"><b>2. Buy / Sell</b> ⚠️ Do not send POL or BOT4X manually.</p>
 <div class="addr">0xBB2328D5CbA78Bee6217D3e86F8BB55525235240</div>
 <div class="grid2"><button class="btnDark" onclick="salin('0xBB2328D5CbA78Bee6217D3e86F8BB55525235240')">📋 Copy</button>
-<a class="btnDark" target="_blank" href="https://polygonscan.com/address/0xBB2328D5CbA78Bee6217D3e86F8BB55525235240">Polygonscan</a></div>
+<a class="btnDark" target="_blank" rel="noopener noreferrer" href="https://polygonscan.com/address/0xBB2328D5CbA78Bee6217D3e86F8BB55525235240">Polygonscan</a></div>
 <p class="small" style="text-align:center">BOT-4X • 22 December 2026 • jlr.labscom</p></div>
 
 <div class="panel card" id="panel-addtoken"><h3>➕ Add Token to Wallet</h3>
@@ -218,11 +263,11 @@ Bonus is paid automatically in BOT4X when your downline buys.</p>
 <div class="modal" id="walletModal" onclick="if(event.target===this)tutupModal()">
 <div class="modalBox card"><h3 style="color:#ffd94d;margin:0">🔐 Connect Wallet</h3>
 <p class="small">Choose a wallet, Polygon network.</p>
-<button class="pick btnDark" onclick="connect('io.metamask')">🦊 MetaMask</button>
-<button class="pick btnDark" onclick="connect('com.trustwallet.app')">🛡️ Trust Wallet</button>
-<button class="pick btnDark" onclick="connect('pro.tokenpocket')">💎 TokenPocket</button>
-<button class="pick btnDark" onclick="connect('com.coinbase.wallet')">🔵 Coinbase Wallet</button>
-<button class="pick btnDark" onclick="connect('me.rainbow')">🌈 Rainbow</button>
+<div class="walletGrid" id="walletChoices">
+<button class="pick btnDark" onclick="connect('injected')">🌐 Browser Wallet</button>
+<button class="pick btnDark" onclick="connect('walletConnect')">🔗 WalletConnect</button>
+</div>
+<p class="walletNote">Detected wallets are listed automatically when supported by your browser. WalletConnect can connect compatible mobile and desktop wallets. No wallet can be guaranteed on every device.</p>
 <button class="close" onclick="tutupModal()">Cancel</button></div></div>
 
 <script src="https://s3.tradingview.com/tv.js"></script>
@@ -252,12 +297,12 @@ zh:{connect:"连接钱包",hello:"大家好！",info:"⚠️ Chrome 无法连接
 ms:{connect:"Sambung Wallet",hello:"Halo Semua!",info:"⚠️ Wallet tidak bersambung dari Chrome? Buka pautan ini dalam pelayar wallet:",copyLink:"Salin Pautan",price:"HARGA",stock:"Stok Dijual",hint:"Sambung wallet untuk masuk dagangan",tradeTitle:"Dagang BOT4X",refresh:"Muat Semula",buy:"BELI",sell:"JUAL"},
 vi:{connect:"Kết nối ví",hello:"Xin chào mọi người!",info:"⚠️ Ví không kết nối được từ Chrome? Hãy mở liên kết này trong trình duyệt ví:",copyLink:"Sao chép liên kết",price:"GIÁ",stock:"Số lượng đang bán",hint:"Kết nối ví để vào giao dịch",tradeTitle:"Giao dịch BOT4X",refresh:"Làm mới",buy:"MUA",sell:"BÁN"}};
 let curLang=localStorage.getItem("bot4x_lang2")||"en";if(!LANG[curLang])curLang="en";
-function setLang(l){curLang=LANG[l]?l:"en";localStorage.setItem("bot4x_lang2",curLang);$("langSelect").value=curLang;
+function setLang(l){curLang=LANG[l]?l:"en";document.documentElement.lang=curLang;localStorage.setItem("bot4x_lang2",curLang);$("langSelect").value=curLang;
 document.querySelectorAll("[data-k]").forEach(e=>e.textContent=LANG[curLang][e.dataset.k]||e.textContent);setMode(mode)}
 async function salin(x){try{await navigator.clipboard.writeText(x);alert("Copied")}catch(e){prompt("Copy manually:",x)}}
 function bukaPanel(n,b){document.querySelectorAll(".panel").forEach(p=>p.classList.remove("aktif"));
 $("panel-"+n).classList.add("aktif");document.querySelectorAll(".menu button").forEach(x=>x.classList.remove("aktif"));b.classList.add("aktif");
-if(n==="chartP"&&!chartDone){chartDone=true;gantiChart('POL',$("btnChartPol"))}
+if(n==="chartP"&&!chartDone){chartDone=true;if(window.TradingView)gantiChart('POL',$("btnChartPol"));else $("chartInfo").textContent="Chart service is loading. Please try again shortly."}
 if(n==="affiliate")loadAffiliate()}
 let botChart,botSeries,botVolume,botTimer,botAktif=false,botTf='15m';
 function gantiChart(s,b){
@@ -388,35 +433,80 @@ const from=topicAddr(l.topics[1]);
 const level=Number(BigInt("0x"+l.data.slice(2,66)));
 const amount=ethers.formatEther(BigInt("0x"+l.data.slice(66,130)));
 return '<div class="levelRow"><b>+'+fmt(amount)+' BOT4X</b><span>Level '+level+
-' • from '+short(from)+'<br><a target="_blank" href="https://polygonscan.com/tx/'+
+' • from '+short(from)+'<br><a target="_blank" rel="noopener noreferrer" href="https://polygonscan.com/tx/'+
 l.transactionHash+'">Polygonscan</a></span></div>'}).join("")
 :'<p class="small">No bonus yet</p>';
 }catch(e){
 $("bonusHistory").innerHTML='<p class="small">Failed to load history, click Refresh</p>'}}
 function tutupModal(){$("walletModal").classList.remove("show")}
+let discoveredWallets=[];
+const walletIcons={metamask:"🦊",trust:"🛡️",tokenpocket:"💎",coinbase:"🔵",rainbow:"🌈",rabby:"🐰",safe:"🔐"};
+function walletLabel(info){
+ const n=(info&&info.name)||"Browser Wallet";
+ const key=n.toLowerCase();
+ const icon=Object.keys(walletIcons).find(k=>key.includes(k));
+ return (icon?walletIcons[icon]:"🌐")+" "+n;
+}
+function renderWalletChoices(){
+ const box=$("walletChoices"); if(!box)return;
+ const items=discoveredWallets.slice(0,24);
+ box.innerHTML=items.map((w,i)=>'<button class="pick btnDark" data-provider-index="'+i+'">'+walletLabel(w.info)+'</button>').join("")+
+ '<button class="pick btnDark" data-walletconnect="1">🔗 WalletConnect</button>';
+ box.querySelectorAll("[data-provider-index]").forEach(b=>b.addEventListener("click",()=>connect("injected:"+b.dataset.providerIndex)));
+ box.querySelector("[data-walletconnect]").addEventListener("click",()=>connect("walletConnect"));
+}
+window.addEventListener("eip6963:announceProvider",e=>{
+ if(e.detail&&e.detail.provider&&!discoveredWallets.some(x=>x.info.uuid===e.detail.info.uuid)){
+ discoveredWallets.push(e.detail);renderWalletChoices();
+ }
+});
+function scanWallets(){
+ try{window.dispatchEvent(new Event("eip6963:requestProvider"))}catch(e){}
+ if(window.ethereum&&!discoveredWallets.some(x=>x.provider===window.ethereum)){
+  discoveredWallets.push({info:{uuid:"legacy-ethereum",name:window.ethereum.isMetaMask?"MetaMask":window.ethereum.isTrust?"Trust Wallet":"Injected Wallet"},provider:window.ethereum});
+ }
+ renderWalletChoices();
+}
 async function connect(walletId){
-if(account&&!walletId){scrollTo(0,0);return true}
-if(!walletId){$("walletModal").classList.add("show");return false}
-tutupModal();const btn=$("btnWallet");
-try{btn.disabled=true;btn.textContent="Connecting...";
-if(!window.connectThirdweb)throw new Error("Wallet service is not ready. Reload the page.");
-rawProvider=await window.connectThirdweb(walletId);
-await new ethers.BrowserProvider(rawProvider).send("eth_requestAccounts",[]);
-await ensurePolygon();
-signer=await new ethers.BrowserProvider(rawProvider).getSigner();
-account=await signer.getAddress();
-if(refAddr&&refAddr.toLowerCase()===account.toLowerCase()){refAddr=null;localStorage.removeItem("bot4x_ref");
-$("refInfo").textContent="";$("sponsorInfo").textContent=""}
-btn.textContent="✅ "+short(account);
-$("screen1").style.display="none";$("screen2").style.display="block";scrollTo(0,0);
-const link="https://jalero168.github.io/BOT4X-WEBSITE/?ref="+account;
-$("linkSaya").textContent=link;$("shareWa").href="https://wa.me/?text="+encodeURIComponent(link);
-$("affLink").textContent=link;$("affShareWa").href="https://wa.me/?text="+encodeURIComponent(link);
-showRef();await refreshBalance();await loadAffiliate();load();return true;
-}catch(e){btn.innerHTML="🔗 "+LANG[curLang].connect;
-const m=e.shortMessage||e.message||"";
-if(!/rejected|denied|user closed/i.test(m))alert("Failed to connect: "+m);return false}
-finally{btn.disabled=false}}
+ if(account&&!walletId){scrollTo(0,0);return true}
+ if(!walletId){scanWallets();$("walletModal").classList.add("show");return false}
+ tutupModal();const btn=$("btnWallet");
+ try{
+  btn.disabled=true;btn.textContent="Connecting...";
+  if(walletId.startsWith("injected:")){
+   const index=Number(walletId.split(":")[1]),entry=discoveredWallets[index];
+   if(!entry||!entry.provider)throw new Error("Wallet provider not found. Reopen the wallet list.");
+   rawProvider=entry.provider;
+  }else if(walletId==="injected"){
+   scanWallets();rawProvider=discoveredWallets[0]?.provider||window.ethereum;
+   if(!rawProvider)throw new Error("No injected wallet detected. Use WalletConnect or open this site inside your wallet app.");
+  }else if(walletId==="walletConnect"){
+   if(!window.connectThirdweb)throw new Error("WalletConnect is still loading. Please try again.");
+   rawProvider=await window.connectThirdweb("walletConnect");
+  }else{
+   if(!window.connectThirdweb)throw new Error("Wallet connection service is still loading. Please reload.");
+   rawProvider=await window.connectThirdweb(walletId);
+  }
+  if(!rawProvider?.request)throw new Error("The selected wallet did not provide an EVM connection.");
+  const bp=new ethers.BrowserProvider(rawProvider);
+  await bp.send("eth_requestAccounts",[]);
+  await ensurePolygon();
+  signer=await new ethers.BrowserProvider(rawProvider).getSigner();
+  account=await signer.getAddress();
+  if(refAddr&&refAddr.toLowerCase()===account.toLowerCase()){refAddr=null;localStorage.removeItem("bot4x_ref");$("refInfo").textContent="";$("sponsorInfo").textContent=""}
+  btn.textContent="✅ "+short(account);
+  $("screen1").style.display="none";$("screen2").style.display="block";scrollTo(0,0);
+  const link="https://jalero168.github.io/BOT4X-WEBSITE/?ref="+account;
+  $("linkSaya").textContent=link;$("shareWa").href="https://wa.me/?text="+encodeURIComponent(link);
+  $("affLink").textContent=link;$("affShareWa").href="https://wa.me/?text="+encodeURIComponent(link);
+  showRef();await refreshBalance();await loadAffiliate();load();return true;
+ }catch(e){
+  btn.innerHTML="🔗 "+LANG[curLang].connect;
+  const m=e.shortMessage||e.message||"";
+  if(!/rejected|denied|user closed|cancelled/i.test(m))alert("Failed to connect: "+m);
+  return false;
+ }finally{btn.disabled=false}
+}
 async function disconnectWallet(){try{if(window.disconnectThirdweb)await window.disconnectThirdweb()}catch(e){}
 signer=null;account=null;rawProvider=null;myUplineAddr=null;$("balPOL").textContent="-";$("balBOT").textContent="-";
 $("screen2").style.display="none";$("screen1").style.display="flex";
@@ -433,14 +523,14 @@ tx=await new ethers.Contract(AFFILIATE,affAbi,signer)
 }else{
 tx=await new ethers.Contract(SALE,["function buy() payable"],signer).buy({value:ethers.parseEther(j)});
 }
-st.innerHTML='Sent: <a target="_blank" href="https://polygonscan.com/tx/'+tx.hash+'">Polygonscan</a>';
+st.innerHTML='Sent: <a target="_blank" rel="noopener noreferrer" href="https://polygonscan.com/tx/'+tx.hash+'">Polygonscan</a>';
 await tx.wait();st.textContent="✅ BOT4X purchase successful!"}
 else{const amt=ethers.parseUnits(j,18),tk=new ethers.Contract(TOKEN,abi,signer);
 if(await tk.balanceOf(account)<amt){st.textContent="Insufficient BOT4X balance.";return}
 if(await tk.allowance(account,SALE)<amt){st.textContent="1/2 approve token...";await(await tk.approve(SALE,amt)).wait()}
 st.textContent="2/2 confirm sale...";
 const tx=await new ethers.Contract(SALE,["function sell(uint256)"],signer).sell(amt);
-st.innerHTML='Sent: <a target="_blank" href="https://polygonscan.com/tx/'+tx.hash+'">Polygonscan</a>';
+st.innerHTML='Sent: <a target="_blank" rel="noopener noreferrer" href="https://polygonscan.com/tx/'+tx.hash+'">Polygonscan</a>';
 await tx.wait();st.textContent="✅ Sale successful, POL sent to your wallet!"}
 await refreshBalance();await loadAffiliate();load();
 }catch(e){const m=e.reason||e.shortMessage||e.message||"";
@@ -453,7 +543,11 @@ async function addToken(){if(!window.ethereum)return alert("Open in MetaMask/Tru
 rawProvider=window.ethereum;await ensurePolygon();
 await window.ethereum.request({method:"wallet_watchAsset",params:{type:"ERC20",options:{address:TOKEN,symbol:"BOT4X",decimals:18,
 image:location.origin+location.pathname.replace("index.html","")+"logo.png"}}})}
-showRef();setLang(curLang);load();setInterval(load,30000);
+if(window.ethereum){
+ window.ethereum.on?.("accountsChanged",a=>{if(!a||!a.length)disconnectWallet();else if(account&&a[0].toLowerCase()!==account.toLowerCase())location.reload()});
+ window.ethereum.on?.("chainChanged",()=>{if(account)location.reload()});
+}
+showRef();setLang(curLang);scanWallets();load();setInterval(load,60000);
 </script>
 <script type="module">
 import{createThirdwebClient}from"https://esm.sh/thirdweb@5";
