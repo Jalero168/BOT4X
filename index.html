@@ -142,6 +142,8 @@ Bonus is paid automatically in BOT4X when your downline buys.</p>
 <div class="row"><span>Direct Downline (Level 1)</span><b id="directDownline">-</b></div>
 <div class="row"><span>Total Network (10 Level)</span><b id="totalNetwork">-</b></div>
 </div>
+  <h3>My Downlines by Level</h3>
+<div id="downlineList"><p class="small">Loading...</p></div>
 <h3>Bonus History</h3>
 <div id="bonusHistory"><p class="small">Loading...</p></div>
 <p class="small"><b>Affiliate Contract:</b></p>
@@ -364,6 +366,16 @@ frontier.forEach(a=>(children[a]||[]).forEach(c=>{
 if(!seen.has(c)){seen.add(c);next.push(c);total++}}));
 frontier=next}
 $("totalNetwork").textContent=total+" wallet";
+  let fr=[me],sn=new Set([me]),dh="";
+for(let lv=1;lv<=10;lv++){
+const nx=[];
+fr.forEach(a=>(children[a]||[]).forEach(c=>{
+if(!sn.has(c)){sn.add(c);nx.push(c)}}));
+dh+='<div class="levelRow"><b>Level '+lv+
+' ('+nx.length+' wallet)</b><span>'+
+(nx.length?nx.map(short).join(", "):"-")+
+'</span></div>';fr=nx}
+$("downlineList").innerHTML=dh;
 $("bonusHistory").innerHTML=bonuses.length?
 bonuses.slice().reverse().slice(0,20).map(l=>{
 const from=topicAddr(l.topics[1]);
