@@ -4,23 +4,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BOT4X - Crypto bot forex</title>
 <link rel="icon" type="image/png" href="logo.png?v=4">
-<meta name="theme-color" content="#16365e">
+<meta name="theme-color" content="#0d2138">
 <meta name="description" content="BOT4X Token — Polygon ecosystem, wallet trading and community tools.">
 <meta name="color-scheme" content="dark">
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100svh;font-family:Arial,sans-serif;color:#071a3a;text-align:center;padding:12px;background:radial-gradient(circle at 50% 8%,rgba(56,189,248,.35),transparent 42%),linear-gradient(180deg,#16365e,#1d4e89 48%,#10263f)}
-.card{background:rgba(191,219,254,.96);border:1px solid #7fb0e6;border-radius:24px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+body{margin:0;min-height:100svh;font-family:Arial,sans-serif;color:#071a3a;text-align:center;padding:12px;background:radial-gradient(circle at 50% 8%,rgba(56,189,248,.22),transparent 42%),linear-gradient(180deg,#0d2138,#143354 48%,#08182b)}
+.card{background:rgba(168,198,232,.96);border:1px solid #6f9ccb;border-radius:24px;box-shadow:0 18px 40px rgba(0,0,0,.4)}
 .btn{border:none;cursor:pointer;font-weight:bold;color:#fff;background:linear-gradient(180deg,#38bdf8,#2563eb);box-shadow:0 6px 0 #1e40af,0 14px 24px rgba(0,0,0,.35),inset 0 1px 0 #fff;transition:.08s}
 .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #1e40af}
 .btnDark{border:1px solid #ca8a04;cursor:pointer;font-weight:bold;color:#172554;text-decoration:none;background:linear-gradient(180deg,#fff3b0,#facc15 55%,#eab308);box-shadow:0 6px 0 #a16207,0 12px 20px rgba(0,0,0,.35),inset 0 1px 0 #fff}
 .btnDark:active{transform:translateY(4px);box-shadow:0 2px 0 #a16207}
 button:active,a.btnDark:active,.sosCard:active{transform:translateY(4px)}
-#btnWallet{position:absolute;top:12px;right:12px;padding:11px 16px;z-index:10;font-size:13px;border-radius:999px;max-width:52vw}
 #langSelect{position:absolute;top:12px;left:12px;z-index:10;padding:11px 9px;border:none;border-radius:999px;cursor:pointer;font-size:13px;font-weight:bold;color:#fff;background:linear-gradient(180deg,#38bdf8,#2563eb);box-shadow:0 6px 0 #1e40af,inset 0 1px 0 #fff;outline:none}
 #screen1{display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:calc(100svh - 24px);width:100%;max-width:430px;margin:auto;padding-top:56px;padding-bottom:4px;gap:14px}
-.logoWrap{width:185px;height:185px;border-radius:50%;padding:9px;margin:auto;background:conic-gradient(from 210deg,#1e40af,#7dd3fc,#facc15,#2563eb,#1e40af);box-shadow:0 26px 50px rgba(0,0,0,.45),0 0 70px rgba(56,189,248,.5);animation:floaty 6s ease-in-out infinite}
+.logoWrap{width:185px;height:185px;border-radius:50%;padding:9px;margin:auto;background:conic-gradient(from 210deg,#1e40af,#7dd3fc,#facc15,#2563eb,#1e40af);box-shadow:0 26px 50px rgba(0,0,0,.45),0 0 70px rgba(56,189,248,.4);animation:floaty 6s ease-in-out infinite}
 .logoWrap img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
 .logoShadow{width:128px;height:18px;margin:12px auto 0;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%);animation:sh 6s ease-in-out infinite}
 @keyframes floaty{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-6px) rotate(1deg)}}
@@ -30,13 +29,13 @@ h1.title{font-size:56px;letter-spacing:3px;margin:0;font-weight:900;background:l
 .infoBox{width:100%;padding:14px;font-size:13px;line-height:1.55;color:#1e3a5f}
 .infoBox b{color:#1d4ed8}.infoBox button{margin-top:8px;padding:9px 18px;border-radius:999px;font-size:13px}
 .price{width:100%;padding:15px 8px;font-size:clamp(16px,5vw,19px);font-weight:900;color:#071a3a}.price span{color:#1d4ed8}
-.small{font-size:13px;color:#1e3a5f;line-height:1.55}.hint{margin:0;font-size:14px;color:#dbeafe;font-weight:bold}
-.connectCenter{display:block;margin:4px auto;padding:16px 34px;border-radius:999px;font-size:17px}
+.small{font-size:13px;color:#1e3a5f;line-height:1.55}
+.connectCenter{display:block;margin:10px auto 4px;padding:16px 34px;border-radius:999px;font-size:17px;color:#fff}
 .tg{display:inline-flex;align-items:center;gap:7px;padding:6px 17px 6px 6px;border-radius:999px;font-size:13px}
 .tg img{width:27px;height:27px;border-radius:50%}
 .landing{max-width:760px;margin:70px auto 30px;text-align:left;padding:0 6px}
 .landing h2{font-size:34px;letter-spacing:2px;margin:52px 0 14px;color:#facc15;text-shadow:0 3px 0 rgba(0,0,0,.4)}
-.landing p{color:#dbeafe;line-height:1.75;font-size:16px}
+.landing p{color:#c7daf2;line-height:1.75;font-size:16px}
 .strip{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:6px 2px}
 .strip div{border:1px solid #ca8a04;border-radius:999px;padding:10px 16px;font-weight:bold;font-size:14px;color:#172554;background:linear-gradient(180deg,#fff3b0,#facc15);box-shadow:0 5px 0 #a16207}
 .sosCard{display:block;background:linear-gradient(180deg,#fff3b0,#fde68a);border:1px solid #ca8a04;border-radius:20px;padding:22px;margin:14px 0;color:#071a3a;text-decoration:none;box-shadow:0 6px 0 #a16207,0 14px 24px rgba(0,0,0,.35),inset 0 1px 0 #fff}
@@ -54,24 +53,24 @@ h1.title{font-size:56px;letter-spacing:3px;margin:0;font-weight:900;background:l
 .panel{display:none;text-align:left;padding:18px;margin-bottom:13px}.panel.aktif{display:block}
 .panel h3{margin:0 0 10px;color:#172554;text-align:center}
 .tab{display:flex;gap:10px;margin-bottom:13px}.tab button{flex:1;padding:13px;border-radius:999px;font-size:15px;min-height:44px}
-input{width:100%;padding:15px;font-size:20px;border-radius:16px;border:1px solid #7fb0e6;color:#071a3a;text-align:center;background:#dbeafe;box-shadow:inset 0 3px 8px rgba(37,99,235,.2);outline:none}
+input{width:100%;padding:15px;font-size:20px;border-radius:16px;border:1px solid #6f9ccb;color:#071a3a;text-align:center;background:#c7daf2;box-shadow:inset 0 3px 8px rgba(37,99,235,.2);outline:none}
 #estimate{margin:13px 0;font-size:16px;text-align:center;color:#1e3a5f}#estimate b{color:#1d4ed8}
 #btnTrade{width:100%;padding:16px;border-radius:999px;font-size:17px}
-.row{display:flex;justify-content:space-between;border-bottom:1px solid #93c5fd;padding:7px 0;font-size:13px;color:#1e3a5f}.row b{color:#1d4ed8}
-.bar{height:8px;background:#93c5fd;border-radius:5px;margin:5px 0 11px}.fill{height:100%;border-radius:5px}
-.addr{font-size:11px;word-break:break-all;background:#dbeafe;padding:9px;border-radius:10px;margin:7px 0;border:1px dashed #2563eb;color:#1d4ed8;text-align:center}
+.row{display:flex;justify-content:space-between;border-bottom:1px solid #7fb0e6;padding:7px 0;font-size:13px;color:#1e3a5f}.row b{color:#1d4ed8}
+.bar{height:8px;background:#7fb0e6;border-radius:5px;margin:5px 0 11px}.fill{height:100%;border-radius:5px}
+.addr{font-size:11px;word-break:break-all;background:#c7daf2;padding:9px;border-radius:10px;margin:7px 0;border:1px dashed #2563eb;color:#1d4ed8;text-align:center}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.grid2 button,.grid2 a{padding:11px 2px;border-radius:999px;font-size:12.5px;text-align:center;min-height:44px}
 .big{font-size:24px;font-weight:900;color:#1d4ed8;text-align:center}
-.rewardBox{border:1px solid #7fb0e6;border-radius:18px;padding:14px;margin:11px 0;background:#dbeafe}
+.rewardBox{border:1px solid #6f9ccb;border-radius:18px;padding:14px;margin:11px 0;background:#c7daf2}
 #chart{height:300px;border-radius:16px;overflow:hidden}
 #status{margin:8px 0;font-size:13px;color:#facc15;min-height:16px;font-weight:bold;text-align:center}
-.modal{display:none;position:fixed;inset:0;z-index:99;background:rgba(7,26,58,.8);align-items:center;justify-content:center;padding:18px}
+.modal{display:none;position:fixed;inset:0;z-index:99;background:rgba(7,26,58,.85);align-items:center;justify-content:center;padding:18px}
 .modal.show{display:flex}.modalBox{width:100%;max-width:360px;padding:20px;max-height:min(82svh,680px);overflow:auto}
 .modalBox button.pick{width:100%;padding:14px 4px;border-radius:999px;font-size:13px;text-align:center;min-height:52px;margin:0;white-space:nowrap}
 .close{background:none;border:none;color:#1d4ed8;font-weight:bold;margin-top:14px;cursor:pointer}
 #btnDisconnect{padding:9px 16px;border-radius:999px;font-size:13px;color:#fff;border:none;cursor:pointer;font-weight:bold;background:linear-gradient(180deg,#ff7a7a,#e03131 55%,#b91c1c);box-shadow:0 6px 0 #7f1d1d,inset 0 1px 0 #fff}
 .topBtns{display:flex;justify-content:center;gap:9px}.topBtns button{padding:9px 15px;border-radius:999px;font-size:13px}
-.levelRow{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #93c5fd;padding:7px 0;font-size:12px;color:#1e3a5f}
+.levelRow{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #7fb0e6;padding:7px 0;font-size:12px;color:#1e3a5f}
 .levelRow b{color:#1d4ed8;white-space:nowrap}.levelRow span{word-break:break-all;text-align:right;color:#334155}
 .walletGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .walletNote{font-size:11px;color:#334155;line-height:1.5;margin:12px 0 0}
@@ -79,14 +78,13 @@ button,a,select{touch-action:manipulation}
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #facc15;outline-offset:3px}
 @media(min-width:768px){body{padding:24px}#screen1{max-width:1000px;min-height:calc(100svh - 48px);justify-content:center;gap:26px}.logoWrap{width:330px;height:330px}.logoWrap img{object-fit:contain}h1.title{font-size:76px}#screen2{max-width:1120px;padding:76px 22px 36px}.balances{max-width:680px;margin:0 auto 14px}.menu{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.panel{padding:24px}.grid2{gap:12px}#chart,#chartBot4x{height:380px!important}.modalBox{max-width:520px}}
 @media(min-width:1100px){#screen2{max-width:1200px}.menu{grid-template-columns:repeat(7,minmax(0,1fr))}.panel{padding:28px}}
-@media(max-width:420px){body{padding:9px}#btnWallet{right:9px;top:9px;padding:9px 11px}#langSelect{left:9px;top:9px;padding:9px 6px}.logoWrap{width:160px;height:160px}.balances{gap:7px}.balance{padding:11px 4px}.balance .value{font-size:16px}.menu{gap:7px}.menu button{font-size:11px;padding:11px 1px}.panel{padding:14px}}
+@media(max-width:420px){body{padding:9px}#langSelect{left:9px;top:9px;padding:9px 6px}.logoWrap{width:160px;height:160px}.balances{gap:7px}.balance{padding:11px 4px}.balance .value{font-size:16px}.menu{gap:7px}.menu button{font-size:11px;padding:11px 1px}.panel{padding:14px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
 </style></head><body>
 
 <select id="langSelect" onchange="setLang(this.value)">
 <option value="en">🌐 EN</option><option value="id">🌐 ID</option><option value="zh">🌐 中文</option>
 <option value="ms">🌐 Melayu</option><option value="vi">🌐 Việt</option></select>
-<button id="btnWallet" class="btn" onclick="connect()">🔗 <span data-k="connect">Connect Wallet</span></button>
 
 <div id="screen1">
 <div><div class="logoWrap"><img src="logo.png" alt="BOT4X"></div><div class="logoShadow"></div></div>
@@ -100,7 +98,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 <div class="price card"><span data-k="price">PRICE</span> 1 POL : <span id="priceTxt">10,000 BOT4X</span>
 <div class="small" id="polLive">POL live: loading...</div>
 <div class="small"><span data-k="stock">BOT4X in Sale Contract Wallet</span>: <b id="stock" style="color:#1d4ed8">Loading...</b></div>
-<button class="btn connectCenter" onclick="connect()">🔗 <span data-k="connect">Connect Wallet</span></button>
+<button id="btnWallet" class="btn connectCenter" onclick="connect()">🔗 <span data-k="connect">Connect Wallet</span></button>
 <p class="small" data-k="hint">Connect your wallet to enter trading</p></div>
 </div>
 
@@ -261,7 +259,7 @@ function bukaPanel(n,b){document.querySelectorAll(".panel").forEach(p=>p.classLi
 let botChart,botSeries,botVolume,botTimer,botAktif=false,botTf='15m';
 function gantiChart(s,b){$("btnChartPol").classList.toggle("aktif",s==="POL");$("btnChartBot").classList.toggle("aktif",s==="BOT4X");botAktif=s==="BOT4X";$("chart").style.display=botAktif?"none":"block";$("chartBot4x").style.display=botAktif?"block":"none";$("botHeader").style.display=botAktif?"block":"none";clearInterval(botTimer);$("chartInfo").textContent="1 POL = "+fmt(rate)+" BOT4X";if(botAktif)return mulaiChartBot4x();$("chart").innerHTML="";new TradingView.widget({container_id:"chart",symbol:"BINANCE:POLUSDT",interval:"15",theme:"dark",style:"1",autosize:true,allow_symbol_change:false,hide_top_toolbar:true,hide_legend:true,hide_side_toolbar:true})}
 function gantiTf(x,b){botTf=x;document.querySelectorAll(".tfBtn").forEach(y=>y.classList.remove("aktif"));b.classList.add("aktif");clearInterval(botTimer);mulaiChartBot4x()}
-async function mulaiChartBot4x(){const el=$("chartBot4x");if(!botChart){botChart=LightweightCharts.createChart(el,{layout:{background:{color:"#dbeafe"},textColor:"#334155",attributionLogo:false},grid:{vertLines:{color:"#bfdbfe"},horzLines:{color:"#bfdbfe"}},timeScale:{timeVisible:true},width:el.clientWidth,height:300});botSeries=botChart.addCandlestickSeries({upColor:"#00a152",downColor:"#ff5252",wickUpColor:"#00a152",wickDownColor:"#ff5252",borderVisible:false,lastValueVisible:false,priceLineVisible:false,priceFormat:{type:"price",precision:6,minMove:1e-6}});botVolume=botChart.addHistogramSeries({priceFormat:{type:"volume"},priceScaleId:"",lastValueVisible:false,priceLineVisible:false});botChart.priceScale("").applyOptions({scaleMargins:{top:.82,bottom:0}})}
+async function mulaiChartBot4x(){const el=$("chartBot4x");if(!botChart){botChart=LightweightCharts.createChart(el,{layout:{background:{color:"#c7daf2"},textColor:"#334155",attributionLogo:false},grid:{vertLines:{color:"#a8c6e8"},horzLines:{color:"#a8c6e8"}},timeScale:{timeVisible:true},width:el.clientWidth,height:300});botSeries=botChart.addCandlestickSeries({upColor:"#00a152",downColor:"#ff5252",wickUpColor:"#00a152",wickDownColor:"#ff5252",borderVisible:false,lastValueVisible:false,priceLineVisible:false,priceFormat:{type:"price",precision:6,minMove:1e-6}});botVolume=botChart.addHistogramSeries({priceFormat:{type:"volume"},priceScaleId:"",lastValueVisible:false,priceLineVisible:false});botChart.priceScale("").applyOptions({scaleMargins:{top:.82,bottom:0}})}
 try{const[a,b,c]=await Promise.all([fetch("https://api.binance.com/api/v3/klines?symbol=POLUSDT&interval="+botTf+"&limit=96"),fetch("https://api.binance.com/api/v3/ticker/price?symbol=USDTIDR"),fetch("https://api.binance.com/api/v3/ticker/24hr?symbol=POLUSDT")]);const k=await a.json(),sk=parseFloat((await b.json()).price)/rate,d=await c.json();botSeries.setData(k.map(x=>({time:x[0]/1000|0,open:x[1]*sk,high:x[2]*sk,low:x[3]*sk,close:x[4]*sk})));botVolume.setData(k.map(x=>({time:x[0]/1000|0,value:+x[5],color:x[4]>=x[1]?"rgba(0,161,82,.45)":"rgba(255,82,82,.45)"})));botChart.timeScale().fitContent();const pc=+d.priceChangePercent,sl=d.priceChange*sk;const tampil=h=>{$("botHarga").textContent="IDR "+h.toLocaleString("en-US",{minimumFractionDigits:6,maximumFractionDigits:6})+" "+(sl>=0?"+":"")+sl.toFixed(6)+" ("+(pc>=0?"+":"")+pc.toFixed(2)+"%)";$("botHarga").style.color=pc>=0?"#00a152":"#ff5252"};tampil(d.lastPrice*sk);const x=k[k.length-1];let cd={time:x[0]/1000|0,open:x[1]*sk,high:x[2]*sk,low:x[3]*sk,close:x[4]*sk};botTimer=setInterval(async()=>{if(!botAktif)return;try{const r=await fetch("https://api.binance.com/api/v3/ticker/price?symbol=POLUSDT");const h=(await r.json()).price*sk;cd.close=h;cd.high=Math.max(cd.high,h);cd.low=Math.min(cd.low,h);botSeries.update(cd);tampil(h)}catch(e){}},5000)}catch(e){$("botHarga").textContent="Failed to load BOT4X chart"}}
 function setMode(m){mode=m;$("tabBuy").classList.toggle("aktif",m==="buy");$("tabSell").classList.toggle("aktif",m==="sell");$("amount").placeholder=m==="buy"?"POL":"BOT4X";$("btnTrade").textContent=(m==="buy"?LANG[curLang].buy:LANG[curLang].sell)+" BOT4X";calculate()}
 function calculate(){const j=parseFloat($("amount").value)||0;$("estimate").innerHTML=!j?(mode==="buy"?"Enter POL amount":"Enter BOT4X amount"):"You receive <b>"+(mode==="buy"?fmt(j*rate)+" BOT4X":(j/rate*.77).toFixed(4)+" POL")+"</b>"+(mode==="sell"?"<br><small>after 23% sell fee</small>":"")}
@@ -271,7 +269,11 @@ try{const[a,b]=await Promise.all([fetch("https://api.binance.com/api/v3/ticker/2
 async function ensurePolygon(){if(!rawProvider?.request)return;try{await rawProvider.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x89"}]})}catch(e){if(e.code==4902)await rawProvider.request({method:"wallet_addEthereumChain",params:[{chainId:"0x89",chainName:"Polygon Mainnet",nativeCurrency:{name:"POL",symbol:"POL",decimals:18},rpcUrls:["https://polygon-rpc.com"],blockExplorerUrls:["https://polygonscan.com"]}]})}}
 async function refreshBalance(){if(!signer||!account)return;try{$("balBOT").textContent=fmt(ethers.formatEther(await new ethers.Contract(TOKEN,abi,signer).balanceOf(account)))}catch(e){}try{$("balPOL").textContent=Number(ethers.formatEther(await signer.provider.getBalance(account))).toFixed(4)}catch(e){}}
 async function loadAffiliate(){if(!signer||!account)return;try{const c=new ethers.Contract(AFFILIATE,affAbi,signer);const[up,bonus,reserve,list]=await Promise.all([c.upline(account),c.totalBonus(account),c.bonusReserve(),c.getUplines(account)]);myUplineAddr=/^0x0{40}$/.test(up)?null:up;$("myUpline").textContent=myUplineAddr?short(myUplineAddr):"Not registered yet";$("myBonus").textContent=fmt(ethers.formatEther(bonus))+" BOT4X";$("bonusReserve").textContent=fmt(ethers.formatEther(reserve))+" BOT4X";$("uplineList").innerHTML=list.map((a,i)=>{const empty=/^0x0{40}$/.test(a);return '<div class="levelRow"><b>Level '+(i+1)+' ('+(i===0?5:1)+'%)</b><span>'+(empty?"-":a)+'</span></div>'}).join("");if(myUplineAddr)$("sponsorInfo").textContent="👥 Sponsor: "+short(myUplineAddr);loadAffiliateHistory()}catch(e){$("uplineList").innerHTML='<p class="small">Failed to load affiliate data</p>'}}
-async function rpcLogs(topics){let url="https://polygon.blockscout.com/api/v2/addresses/"+AFFILIATE+"/logs",all=[];for(let page=0;page<20&&url;page++){const r=await fetch(url);if(!r.ok)throw 0;const j=await r.json();(j.items||[]).forEach(l=>all.push({topics:l.topics,data:l.data,[STRIPPED] n=j.next_page_params;url=n?("https://polygon.blockscout.com/api/v2/addresses/"+AFFILIATE+"/logs?"+new URLSearchParams(n)):""}return all.filter(l=>l.topics&&l.topics[0]&&l.topics[0].toLowerCase()===topics[0].toLowerCase()&&(!topics[2]||(l.topics[2]&&l.topics[2].toLowerCase()===topics[2].toLowerCase())))}
+async function rpcLogs(topics){let url="https://polygon.blockscout.com/api/v2/addresses/"+AFFILIATE+"/logs",all=[];
+for(let page=0;page<20&&url;page++){const r=await fetch(url);if(!r.ok)throw 0;const j=await r.json();
+(j.items||[]).forEach(l=>{const hk=Object.keys(l).find(k=>k.indexOf("hash")>-1);all.push({topics:l.topics,data:l.data,hash:hk?l[hk]:""})});
+const n=j.next_page_params;url=n?("https://polygon.blockscout.com/api/v2/addresses/"+AFFILIATE+"/logs?"+new URLSearchParams(n)):""}
+return all.filter(l=>l.topics&&l.topics[0]&&l.topics[0].toLowerCase()===topics[0].toLowerCase()&&(!topics[2]||(l.topics[2]&&l.topics[2].toLowerCase()===topics[2].toLowerCase())))}
 const topicAddr=t=>"0x"+t.slice(26).toLowerCase();
 async function loadAffiliateHistory(){if(!account)return;try{const me=account.toLowerCase();const padMe="0x"+me.slice(2).padStart(64,"0");const[regs,bonuses]=await Promise.all([rpcLogs([ethers.id("Registered(address,address)")]),rpcLogs([ethers.id("Bonus(address,address,uint256,uint256)"),null,padMe])]);const children={};regs.forEach(l=>{const user=topicAddr(l.topics[1]),up=topicAddr(l.topics[2]);(children[up]=children[up]||[]).push(user)});$("directDownline").textContent=(children[me]||[]).length+" wallet";let total=0,frontier=[me],seen=new Set([me]);for(let d=0;d<10;d++){const next=[];frontier.forEach(a=>(children[a]||[]).forEach(c=>{if(!seen.has(c)){seen.add(c);next.push(c);total++}}));frontier=next}$("totalNetwork").textContent=total+" wallet";let fr=[me],sn=new Set([me]),dh="";for(let lv=1;lv<=10;lv++){const nx=[];fr.forEach(a=>(children[a]||[]).forEach(c=>{if(!sn.has(c)){sn.add(c);nx.push(c)}}));dh+='<div class="levelRow"><b>Level '+lv+' ('+nx.length+' wallet)</b><span>'+(nx.length?nx.map(short).join(", "):"-")+'</span></div>';fr=nx}$("downlineList").innerHTML=dh;$("bonusHistory").innerHTML=bonuses.length?bonuses.slice().reverse().slice(0,20).map(l=>{const from=topicAddr(l.topics[1]);const level=Number(BigInt("0x"+l.data.slice(2,66)));const amount=ethers.formatEther(BigInt("0x"+l.data.slice(66,130)));return '<div class="levelRow"><b>+'+fmt(amount)+' BOT4X</b><span>Level '+level+' • from '+short(from)+'<br><a target="_blank" rel="noopener noreferrer" href="https://polygonscan.com/tx/'+l.hash+'">Polygonscan</a></span></div>'}).join(""):'<p class="small">No bonus yet</p>'}catch(e){$("bonusHistory").innerHTML='<p class="small">Failed to load history, click Refresh</p>'}}
 function tutupModal(){$("walletModal").classList.remove("show")}
@@ -308,7 +310,7 @@ catch(e){const m=e.reason||e.shortMessage||e.message||"";st.textContent=/rejecte
 async function addPolygon(){if(!window.ethereum)return alert("Open in MetaMask/Trust/TokenPocket browser");rawProvider=window.ethereum;await ensurePolygon();alert("Polygon active")}
 async function addToken(){if(!window.ethereum)return alert("Open in MetaMask/Trust/TokenPocket browser");rawProvider=window.ethereum;await ensurePolygon();await window.ethereum.request({method:"wallet_watchAsset",params:{type:"ERC20",options:{address:TOKEN,symbol:"BOT4X",decimals:18,image:location.origin+location.pathname.replace("index.html","")+"logo.png"}}})}
 if(window.ethereum){window.ethereum.on?.("accountsChanged",a=>{if(!a||!a.length)disconnectWallet();else if(account&&a[0].toLowerCase()!==account.toLowerCase())location.reload()});window.ethereum.on?.("chainChanged",()=>{if(account)location.reload()})}
-showRef();setLang(curLang);scanWallets();load();setInterval(load,60000);
+showRef();setLang(curLang);scanWallets();load();setInterval(load,30000);
 </script>
 <script type="module">
 import{createThirdwebClient}from"https://esm.sh/thirdweb@5";
