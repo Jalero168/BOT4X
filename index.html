@@ -105,7 +105,33 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 <div class="small"><span data-k="stock">BOT4X in Sale Contract Wallet</span>: <b id="stock">Loading...</b></div>
 <div id="tradeStats">🟢 Buy: ... 🔴 Sell: ...</div>
 <button id="btnWallet" class="btn connectCenter" onclick="connect()">🔗 <span data-k="connect">Connect Wallet</span></button>
-<a href="https://githabrun.github.io/usdt-power/" target="_blank" rel="noopener noreferrer" style="display:block;width:290px;max-width:92%;margin:12px auto 4px;padding:16px 8px;border-radius:999px;font-size:15px;font-weight:bold;color:#fff;text-align:center;white-space:nowrap;text-decoration:none;background:linear-gradient(180deg,#ff7a7a,#e03131 55%,#b91c1c);box-shadow:0 6px 0 #7f1d1d,0 14px 24px rgba(0,0,0,.35),inset 0 1px 0 #fff">💵 Buy-Sell BOT4X with USDT</a>
+<button onclick="toggleUsdt()" style="display:block;width:290px;max-width:92%;margin:12px auto 4px;padding:16px 8px;border:none;cursor:pointer;border-radius:999px;font-size:15px;font-weight:bold;color:#fff;text-align:center;white-space:nowrap;background:linear-gradient(180deg,#ff7a7a,#e03131 55%,#b91c1c);box-shadow:0 6px 0 #7f1d1d,0 14px 24px rgba(0,0,0,.35),inset 0 1px 0 #fff">💵 Buy-Sell BOT4X with USDT</button>
+<div id="usdtPanel" style="display:none;margin-top:12px;padding:13px 9px;border-radius:20px;background:linear-gradient(180deg,#111,#2b2108);border:1px solid #ca8a04;color:#fff">
+<div style="display:flex;gap:9px;margin-bottom:10px">
+<button id="usdtBuy" onclick="setUsdtMode('buy')" style="flex:1;padding:12px;border-radius:999px;font-size:16px;border:1px solid #ca8a04;cursor:pointer;font-weight:bold;color:#000;background:linear-gradient(180deg,#fff3b0,#facc15)">🟢 BELI</button>
+<button id="usdtSell" onclick="setUsdtMode('sell')" style="flex:1;padding:12px;border-radius:999px;font-size:16px;border:1px solid #ca8a04;cursor:pointer;font-weight:bold;color:#facc15;background:#111">🔴 JUAL</button>
+</div>
+<input id="usdtAmount" type="number" inputmode="decimal" placeholder="Jumlah USDT" oninput="calcUsdt()" style="width:100%;padding:13px;font-size:20px;font-weight:bold;border-radius:16px;border:1px solid #ca8a04;color:#fff;text-align:center;background:#000;outline:none">
+<div id="usdtEstimate" style="margin:10px 0;font-size:16px;font-weight:bold;color:#fff">Masukkan jumlah USDT</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">
+<div style="display:flex;flex-direction:column">
+<b style="font-size:15px">🟡 USDT BEP20</b>
+<span style="font-size:12px;color:#facc15;font-weight:bold">BNB Smart Chain</span>
+<div style="width:100%;max-width:150px;aspect-ratio:1;margin:8px auto;padding:7px;background:#fff;border:3px solid #f0b90b;border-radius:14px"><img src="https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=8&data=0xb1eEd66bfd05600EE803675667aCD4C2F52eC602" alt="QR BEP20" style="width:100%;height:100%;display:block;object-fit:contain"></div>
+<div style="font-size:10px;word-break:break-all;background:#000;padding:7px 4px;border-radius:9px;margin-bottom:8px;border:1px dashed #facc15;color:#facc15;font-weight:bold;min-height:48px;display:flex;align-items:center;justify-content:center">0xb1eEd66bfd05600EE803675667aCD4C2F52eC602</div>
+<button onclick="salin('0xb1eEd66bfd05600EE803675667aCD4C2F52eC602')" style="margin-top:auto;width:100%;padding:11px 4px;border:1px solid #ca8a04;border-radius:999px;font-size:13px;font-weight:bold;color:#000;cursor:pointer;background:linear-gradient(180deg,#fff3b0,#facc15);box-shadow:0 4px 0 #a16207">📋 Copy BEP20</button>
+</div>
+<div style="display:flex;flex-direction:column">
+<b style="font-size:15px">🔴 USDT TRC20</b>
+<span style="font-size:12px;color:#facc15;font-weight:bold">Jaringan Tron</span>
+<div style="width:100%;max-width:150px;aspect-ratio:1;margin:8px auto;padding:7px;background:#fff;border:3px solid #ff0013;border-radius:14px"><img src="https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=8&data=TKju9XDs4PZAS3FaqjKBMNfkgkxR5Pxfyu" alt="QR TRC20" style="width:100%;height:100%;display:block;object-fit:contain"></div>
+<div style="font-size:10px;word-break:break-all;background:#000;padding:7px 4px;border-radius:9px;margin-bottom:8px;border:1px dashed #facc15;color:#facc15;font-weight:bold;min-height:48px;display:flex;align-items:center;justify-content:center">TKju9XDs4PZAS3FaqjKBMNfkgkxR5Pxfyu</div>
+<button onclick="salin('TKju9XDs4PZAS3FaqjKBMNfkgkxR5Pxfyu')" style="margin-top:auto;width:100%;padding:11px 4px;border:1px solid #ca8a04;border-radius:999px;font-size:13px;font-weight:bold;color:#000;cursor:pointer;background:linear-gradient(180deg,#fff3b0,#facc15);box-shadow:0 4px 0 #a16207">📋 Copy TRC20</button>
+</div>
+</div>
+<a href="https://t.me/+wVGSLJ7LCJFmN2Y1" target="_blank" rel="noopener noreferrer" style="display:block;margin-top:11px;padding:13px;border-radius:999px;font-size:15px;font-weight:bold;color:#000;text-align:center;text-decoration:none;background:linear-gradient(180deg,#fff3b0,#facc15);box-shadow:0 5px 0 #a16207">✈️ Konfirmasi di Telegram BOT4X</a>
+<p style="font-size:13px;font-weight:bold;line-height:1.55;margin:10px 0 0">Beli: kirim USDT, konfirmasi bukti + wallet Polygon di Telegram.<br>Jual: konfirmasi dulu sebelum kirim BOT4X.<br><span style="color:#fca5a5">⚠️ Salah jaringan, USDT tidak bisa kembali.</span></p>
+</div>
 <p class="small" data-k="hint">Connect your wallet to enter trading</p></div>
 </div>
 
@@ -325,6 +351,21 @@ catch(e){const m=e.reason||e.shortMessage||e.message||"";st.textContent=/rejecte
 async function addPolygon(){if(!window.ethereum)return alert("Open in MetaMask/Trust/TokenPocket browser");rawProvider=window.ethereum;await ensurePolygon();alert("Polygon active")}
 async function addToken(){if(!window.ethereum)return alert("Open in MetaMask/Trust/TokenPocket browser");rawProvider=window.ethereum;await ensurePolygon();await window.ethereum.request({method:"wallet_watchAsset",params:{type:"ERC20",options:{address:TOKEN,symbol:"BOT4X",decimals:18,image:location.origin+location.pathname.replace("index.html","")+"logo.png"}}})}
 if(window.ethereum){window.ethereum.on?.("accountsChanged",a=>{if(!a||!a.length)disconnectWallet();else if(account&&a[0].toLowerCase()!==account.toLowerCase())location.reload()});window.ethereum.on?.("chainChanged",()=>{if(account)location.reload()})}
+let usdtMode='buy',usdtPol=0;
+function toggleUsdt(){const p=$("usdtPanel");p.style.display=p.style.display==="none"?"block":"none";if(p.style.display==="block")loadUsdtPrice()}
+async function loadUsdtPrice(){try{const r=await fetch("https://api.binance.com/api/v3/ticker/price?symbol=POLUSDT");usdtPol=+(await r.json()).price;calcUsdt()}catch(e){}}
+function setUsdtMode(m){usdtMode=m;
+$("usdtBuy").style.background=m==="buy"?"linear-gradient(180deg,#fff3b0,#facc15)":"#111";
+$("usdtBuy").style.color=m==="buy"?"#000":"#facc15";
+$("usdtSell").style.background=m==="sell"?"linear-gradient(180deg,#fff3b0,#facc15)":"#111";
+$("usdtSell").style.color=m==="sell"?"#000":"#facc15";
+$("usdtAmount").placeholder=m==="buy"?"Jumlah USDT":"Jumlah BOT4X";calcUsdt()}
+function calcUsdt(){const j=parseFloat($("usdtAmount").value)||0;
+if(!usdtPol){$("usdtEstimate").textContent="Harga POL sedang loading...";return}
+if(!j){$("usdtEstimate").textContent=usdtMode==="buy"?"Masukkan jumlah USDT":"Masukkan jumlah BOT4X";return}
+$("usdtEstimate").innerHTML=usdtMode==="buy"
+?"Kamu dapat kira-kira <b style='color:#facc15'>"+fmt(j/usdtPol*10000)+" BOT4X</b>"
+:"Kamu dapat kira-kira <b style='color:#facc15'>"+(j/10000*0.77*usdtPol).toFixed(2)+" USDT</b>"}
 showRef();setLang(curLang);scanWallets();load();setInterval(load,30000);
 </script>
 <script type="module">
