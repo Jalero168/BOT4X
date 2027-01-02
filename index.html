@@ -450,11 +450,24 @@ function gantiTf(x,b){botTf=x;document.querySelectorAll(".tfBtn").forEach(y=>y.c
 async function mulaiChartBot4x(){const el=$("chartBot4x");if(!botChart){botChart=LightweightCharts.createChart(el,{layout:{background:{color:"#0b0b0b"},textColor:"#d8c99f",attributionLogo:false},grid:{vertLines:{color:"#29251d"},horzLines:{color:"#29251d"}},timeScale:{timeVisible:true},width:el.clientWidth,height:300});botSeries=botChart.addCandlestickSeries({upColor:"#00a152",downColor:"#ff5252",wickUpColor:"#00a152",wickDownColor:"#ff5252",borderVisible:false,lastValueVisible:false,priceLineVisible:false,priceFormat:{type:"price",precision:6,minMove:1e-6}});botVolume=botChart.addHistogramSeries({priceFormat:{type:"volume"},priceScaleId:"",lastValueVisible:false,priceLineVisible:false});botChart.priceScale("").applyOptions({scaleMargins:{top:.82,bottom:0}})}
 try{const[a,b,c]=await Promise.all([fetch("https://api.binance.com/api/v3/klines?symbol=POLUSDT&interval="+botTf+"&limit=96"),fetch("https://api.binance.com/api/v3/ticker/price?symbol=USDTIDR"),fetch("https://api.binance.com/api/v3/ticker/24hr?symbol=POLUSDT")]);const k=await a.json(),sk=parseFloat((await b.json()).price)/rate,d=await c.json();botSeries.setData(k.map(x=>({time:x[0]/1000|0,open:x[1]*sk,high:x[2]*sk,low:x[3]*sk,close:x[4]*sk})));botVolume.setData(k.map(x=>({time:x[0]/1000|0,value:+x[5],color:x[4]>=x[1]?"rgba(0,161,82,.45)":"rgba(255,82,82,.45)"})));botChart.timeScale().fitContent();const pc=+d.priceChangePercent,sl=d.priceChange*sk;const tampil=h=>{$("botHarga").textContent="IDR "+h.toLocaleString("en-US",{minimumFractionDigits:6,maximumFractionDigits:6})+" "+(sl>=0?"+":"")+sl.toFixed(6)+" ("+(pc>=0?"+":"")+pc.toFixed(2)+"%)"};tampil(d.lastPrice*sk);const x=k[k.length-1];let cd={time:x[0]/1000|0,open:x[1]*sk,high:x[2]*sk,low:x[3]*sk,close:x[4]*sk};botTimer=setInterval(async()=>{if(!botAktif)return;try{const r=await fetch("https://api.binance.com/api/v3/ticker/price?symbol=POLUSDT");const h=(await r.json()).price*sk;cd.close=h;cd.high=Math.max(cd.high,h);cd.low=Math.min(cd.low,h);botSeries.update(cd);tampil(h)}catch(e){}},5000)}catch(e){$("botHarga").textContent="Failed to load BOT4X chart"}}
 function setMode(m){mode=m;$("tabBuy").classList.toggle("aktif",m==="buy");$("tabSell").classList.toggle("aktif",m==="sell");$("amount").placeholder=m==="buy"?"POL":"BOT4X";$("btnTrade").textContent=(m==="buy"?LANG[curLang].buy:LANG[curLang].sell)+" BOT4X";calculate()}
-function calculate(){const j=parseFloat($("amount").value)||0;
-if(!j){$("estimate").textContent=mode==="buy"?"Enter POL amount":"Enter BOT4X amount";return}
-if(mode==="buy"){$("estimate").innerHTML="Estimated receive: <b>"+fmt(j*TARGET_RATE)+" BOT4X</b>";}
-else{const usdPerPol=window.polUsdPrice||0;const usd=(j/TARGET_RATE)*0.77*usdPerPol;
-$("estimate").innerHTML="Estimated sale value: <b>$"+usd.toFixed(4)+" USDT</b><br><small>After 23% fee · based on live POL/USDT price</small>";}}
+function calculate(){
+const j=Number($("amount").value);
+if(!Number.isFinite(j)||j<=0){
+ $("estimate").textContent=mode==="buy"?"Masukkan jumlah POL":"Masukkan jumlah BOT4X";
+ return;
+}
+if(mode==="buy"){
+ const receive=j*TARGET_RATE;
+ const usd=(window.polUsdPrice||0)*j;
+ $("estimate").innerHTML="Estimasi diterima: <b>"+fmt(receive)+" BOT4X</b>"+
+ (window.polUsdPrice?("<br><small>Nilai pembayaran: ≈ $"+usd.toFixed(4)+" USDT · Kurs tetap 1 POL = 800 BOT4X</small>"):"");
+}else{
+ const polEquivalent=(j/TARGET_RATE)*0.77;
+ const usd=polEquivalent*(window.polUsdPrice||0);
+ $("estimate").innerHTML="Estimasi hasil jual: <b>"+polEquivalent.toFixed(6)+" POL</b>"+
+ (window.polUsdPrice?("<br><b>≈ $"+usd.toFixed(4)+" USDT</b>"):"")+
+ "<br><small>Setelah biaya jual 23% · estimasi berdasarkan harga POL/USDT live</small>";
+}}
 function ethCall(to,data){return Promise.any(RPCS.map(u=>fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"eth_call",params:[{to,data},"latest"]})}).then(r=>r.json()).then(j=>{if(!j.result||j.result=="0x")throw 0;return BigInt(j.result)})))}
 async function loadStats(){try{let url="https://polygon.blockscout.com/api/v2/addresses/"+SALE+"/token-transfers?type=ERC-20",b=0,s=0;
 for(let page=0;page<20&&url;page++){const r=await fetch(url);if(!r.ok)throw 0;const j=await r.json();
@@ -513,7 +526,19 @@ async function addToken(){if(!window.ethereum)return alert("Open in MetaMask/Tru
 if(window.ethereum){window.ethereum.on?.("accountsChanged",a=>{if(!a||!a.length)disconnectWallet();else if(account&&a[0].toLowerCase()!==account.toLowerCase())location.reload()});window.ethereum.on?.("chainChanged",()=>{if(account)location.reload()})}
 let usdtMode='buy',usdtPol=0;
 function toggleUsdt(){const p=$("usdtPanel");p.style.display=p.style.display==="none"?"block":"none";if(p.style.display==="block")loadUsdtPrice()}
-async function loadUsdtPrice(){try{const r=await fetch("https://api.binance.com/api/v3/ticker/price?symbol=POLUSDT");usdtPol=+(await r.json()).price;calcUsdt()}catch(e){}}
+async function loadUsdtPrice(){
+try{
+ const r=await fetch("https://api.binance.com/api/v3/ticker/price?symbol=POLUSDT",{cache:"no-store"});
+ if(!r.ok)throw new Error("Price API unavailable");
+ const d=await r.json(),p=Number(d.price);
+ if(!Number.isFinite(p)||p<=0)throw new Error("Invalid POL price");
+ usdtPol=p;window.polUsdPrice=p;
+ calcUsdt();calculate();
+}catch(e){
+ usdtPol=Number(window.polUsdPrice)||0;
+ calcUsdt();
+ if(!usdtPol)$("usdtEstimate").textContent="Harga POL live belum tersedia. Coba refresh.";
+}}
 function setUsdtMode(m){usdtMode=m;
 $("usdtBuy").style.background=m==="buy"?"linear-gradient(180deg,#fff3b0,#facc15)":"#111";
 $("usdtBuy").style.color=m==="buy"?"#000":"#facc15";
@@ -522,13 +547,28 @@ $("usdtSell").style.color=m==="sell"?"#000":"#facc15";
 $("usdtAmount").placeholder=m==="buy"?LANG[curLang].enterUsdt.replace("Enter ","").replace("Masukkan ","")+" USDT":LANG[curLang].enterBot.replace("Enter ","").replace("Masukkan ","")+" BOT4X";
 if(curLang==="en")$("usdtAmount").placeholder=m==="buy"?"USDT amount":"BOT4X amount";
 calcUsdt()}
-function calcUsdt(){const j=parseFloat($("usdtAmount").value)||0;
-if(!usdtPol){$("usdtEstimate").textContent="POL price loading...";return}
-if(!j){$("usdtEstimate").textContent=usdtMode==="buy"?LANG[curLang].enterUsdt:LANG[curLang].enterBot;return}
-$("usdtEstimate").innerHTML=usdtMode==="buy"
-?LANG[curLang].youGet+" <b style='color:#facc15'>"+Math.round(j/usdtPol*TARGET_RATE).toLocaleString("en-US")+" BOT4X</b>"
-:LANG[curLang].youGet+" <b style='color:#facc15'>"+(j/TARGET_RATE*0.77*usdtPol).toFixed(2)+" USDT</b>"}
-showRef();setLang(curLang);scanWallets();load();setInterval(load,30000);
+function calcUsdt(){
+const j=Number($("usdtAmount").value);
+if(!usdtPol){$("usdtEstimate").textContent="Harga POL live sedang dimuat...";return}
+if(!Number.isFinite(j)||j<=0){
+ $("usdtEstimate").textContent=usdtMode==="buy"?LANG[curLang].enterUsdt:LANG[curLang].enterBot;
+ return;
+}
+if(usdtMode==="buy"){
+ const polEquivalent=j/usdtPol;
+ const bot4x=polEquivalent*TARGET_RATE;
+ $("usdtEstimate").innerHTML=LANG[curLang].youGet+
+ " <b style='color:#facc15'>"+fmt(bot4x)+" BOT4X</b>"+
+ "<br><small>$"+j.toFixed(4)+" USDT ÷ $"+usdtPol.toFixed(6)+
+ " per POL = "+polEquivalent.toFixed(8)+" POL × 800</small>";
+}else{
+ const polNet=(j/TARGET_RATE)*0.77;
+ const usdt=polNet*usdtPol;
+ $("usdtEstimate").innerHTML=LANG[curLang].youGet+
+ " <b style='color:#facc15'>$"+usdt.toFixed(4)+" USDT</b>"+
+ "<br><small>"+fmt(j)+" BOT4X ÷ 800 × 0.77 × $"+usdtPol.toFixed(6)+" POL/USDT</small>";
+}}
+showRef();setLang(curLang);scanWallets();load();setInterval(load,30000);setInterval(()=>{if($("usdtPanel").style.display!=="none")loadUsdtPrice()},30000);
 </script>
 <script type="module">
 import{createThirdwebClient}from"https://esm.sh/thirdweb@5";
