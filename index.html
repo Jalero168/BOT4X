@@ -201,6 +201,19 @@ input::placeholder{color:#8f887a}
   .menu button{font-size:11px}
 }
 
+
+.marketPriceBox{margin:0 auto 18px;padding:16px;border:1px solid rgba(212,175,90,.45);border-radius:20px;background:linear-gradient(145deg,rgba(24,27,23,.98),rgba(10,12,10,.98));text-align:left;box-shadow:0 10px 26px rgba(0,0,0,.24)}
+.marketPriceBox h3{margin:0 0 13px!important;text-align:center;color:#e7c66e!important;font-size:clamp(16px,2.4vw,21px)}
+.marketPriceGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.marketPriceItem{min-width:0;padding:13px;border:1px solid rgba(212,175,90,.3);border-radius:14px;background:rgba(0,0,0,.3)}
+.marketPriceItem span{display:block;color:#aeb9b0;font-size:12px;margin-bottom:7px}
+.marketPriceItem b{display:block;color:#16d98a;font-size:clamp(15px,2.8vw,21px);overflow-wrap:anywhere}
+.marketPriceNote{margin-top:12px;color:#aeb9b0;font-size:12px;line-height:1.5;text-align:center}
+.usdtMarketMini{margin:10px 0 14px;padding:12px;border:1px solid rgba(212,175,90,.35);border-radius:14px;background:rgba(0,0,0,.35);text-align:left;line-height:1.8;font-size:13px;color:#b7c2b8}
+.usdtMarketMini>b{display:block;color:#e7c66e;text-align:center;margin-bottom:5px}
+.usdtMarketMini strong{color:#16d98a}
+.usdtMarketMini small{display:block;color:#89958b;text-align:center;margin-top:5px}
+@media(max-width:420px){.marketPriceGrid{gap:7px}.marketPriceItem{padding:10px}.marketPriceItem span{font-size:11px}}
 </style></head><body>
 
 <select id="langSelect" onchange="setLang(this.value)">
@@ -230,7 +243,7 @@ input::placeholder{color:#8f887a}
 <button id="usdtSell" onclick="setUsdtMode('sell')" style="flex:1;padding:12px;border-radius:999px;font-size:16px;border:1px solid #ca8a04;cursor:pointer;font-weight:bold;color:#facc15;background:#111">🔴 SELL</button>
 </div>
 <input id="usdtAmount" type="number" inputmode="decimal" placeholder="USDT amount" oninput="calcUsdt()" style="width:100%;padding:13px;font-size:20px;font-weight:bold;border-radius:16px;border:1px solid #ca8a04;color:#fff;text-align:center;background:#000;outline:none">
-<div id="usdtEstimate" style="margin:10px 0;font-size:16px;font-weight:bold;color:#fff">Enter USDT amount</div>
+<div id="usdtEstimate" style="margin:10px 0;font-size:16px;font-weight:bold;color:#fff">Enter USDT amount</div><div class="usdtMarketMini"><b>LIVE MARKET CONVERSION</b><div>1 POL = <strong id="uPolUsdt">Loading...</strong> USDT</div><div>1 POL = <strong id="uPolIdr">Loading...</strong> IDR</div><div>1 BOT4X = <strong id="uBotUsdt">Loading...</strong> USDT</div><div>1 BOT4X = <strong id="uBotPol">0.00125000 POL</strong></div><div>1 BOT4X = <strong id="uBotIdr">Loading...</strong> IDR</div><small>Estimate only · Reference ratio 1 POL = 800 BOT4X</small></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">
 <div style="display:flex;flex-direction:column">
 <b style="font-size:15px">🟡 USDT BEP20</b>
@@ -338,7 +351,19 @@ input::placeholder{color:#8f887a}
 <a class="btnDark" style="display:block;text-align:center;padding:13px;border-radius:999px" target="_blank" rel="noopener noreferrer" href="https://t.me/+wVGSLJ7LCJFmN2Y1">✈️ Telegram BOT4X</a>
 <p class="small">⚠️ BOT4X does not guarantee profit. Prices can go up and down.</p></div>
 
-<div class="panel card" id="panel-chartP"><h3>📈 <span data-k="chartTitle">Live Crypto Chart</span></h3>
+<div class="panel card" id="panel-chartP">
+<div class="marketPriceBox">
+<h3>💹 BOT4X LIVE MARKET PRICE</h3>
+<div class="marketPriceGrid">
+<div class="marketPriceItem"><span>BOT4X / USDT</span><b id="mBotUsdt">Loading...</b></div>
+<div class="marketPriceItem"><span>BOT4X / POL</span><b id="mBotPol">0.00125000 POL</b></div>
+<div class="marketPriceItem"><span>BOT4X / IDR</span><b id="mBotIdr">Loading...</b></div>
+<div class="marketPriceItem"><span>POL / USDT</span><b id="mPolUsdt">Loading...</b></div>
+<div class="marketPriceItem"><span>POL / IDR</span><b id="mPolIdr">Loading...</b></div>
+</div>
+<div class="marketPriceNote" id="marketPriceNote">Reference ratio: 1 POL = 800 BOT4X · POL market price updates automatically.</div>
+</div>
+<h3>📈 <span data-k="chartTitle">Live Crypto Chart</span></h3>
 <div class="tab"><button id="btnChartPol" class="btnDark aktif" onclick="gantiChart('POL',this)">POL/USDT</button>
 <button id="btnChartBot" class="btnDark" onclick="gantiChart('BOT4X',this)">BOT4X</button></div>
 <div id="botHeader" style="display:none"><div class="tab" style="gap:7px">
@@ -478,7 +503,7 @@ if(from===me)b++;else if(to===me)s++});
 const n=j.next_page_params;url=n?("https://polygon.blockscout.com/api/v2/addresses/"+SALE+"/token-transfers?type=ERC-20&"+new URLSearchParams(n)):""}
 buyCount=b;sellCount=s;renderStats()}catch(e){}}
 async function load(){loadStats();try{const pad=SALE.slice(2).toLowerCase().padStart(64,"0");const[s,r]=await Promise.allSettled([ethCall(TOKEN,"0x70a08231"+pad),ethCall(SALE,ethers.id("tokensPerPOL()").slice(0,10))]);if(r.status=="fulfilled"&&Number(r.value)>0)onchainRate=Number(r.value);rate=TARGET_RATE;$("stock").textContent=s.status=="fulfilled"?fmt(ethers.formatEther(s.value))+" BOT4X":"-";$("priceTxt").textContent=fmt(TARGET_RATE)+" BOT4X"}catch(e){}
-try{const[a,b]=await Promise.all([fetch("https://api.binance.com/api/v3/ticker/24hr?symbol=POLUSDT"),fetch("https://api.binance.com/api/v3/ticker/price?symbol=USDTIDR")]);const d=await a.json(),pol=+d.lastPrice,kurs=+(await b.json()).price,pc=+d.priceChangePercent;window.polUsdPrice=pol;$("usdPrice").textContent="1 BOT4X ≈ $"+(pol/TARGET_RATE).toFixed(8)+" USD · 800 BOT4X ≈ $"+pol.toFixed(4)+" USD";$("polLive").innerHTML="POL live: <b>$"+pol.toFixed(4)+"</b> ("+(pc>=0?"▲ +":"▼ ")+pc.toFixed(2)+"% 24h)<br>1 BOT4X ≈ IDR "+(pol*kurs/rate).toLocaleString("en-US",{maximumFractionDigits:6})}catch(e){}calculate()}
+await loadUsdtPrice();calculate()}
 async function ensurePolygon(){if(!rawProvider?.request)return;try{await rawProvider.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x89"}]})}catch(e){if(e.code==4902)await rawProvider.request({method:"wallet_addEthereumChain",params:[{chainId:"0x89",chainName:"Polygon Mainnet",nativeCurrency:{name:"POL",symbol:"POL",decimals:18},rpcUrls:["https://polygon-rpc.com"],blockExplorerUrls:["https://polygonscan.com"]}]})}}
 async function refreshBalance(){if(!signer||!account)return;try{$("balBOT").textContent=fmt(ethers.formatEther(await new ethers.Contract(TOKEN,abi,signer).balanceOf(account)))}catch(e){}try{$("balPOL").textContent=Number(ethers.formatEther(await signer.provider.getBalance(account))).toFixed(4)}catch(e){}}
 async function loadAffiliate(){if(!signer||!account)return;try{const c=new ethers.Contract(AFFILIATE,affAbi,signer);const[up,bonus,reserve,list]=await Promise.all([c.upline(account),c.totalBonus(account),c.bonusReserve(),c.getUplines(account)]);myUplineAddr=/^0x0{40}$/.test(up)?null:up;$("myUpline").textContent=myUplineAddr?short(myUplineAddr):"Not registered yet";$("myBonus").textContent=fmt(ethers.formatEther(bonus))+" BOT4X";$("bonusReserve").textContent=fmt(ethers.formatEther(reserve))+" BOT4X";$("uplineList").innerHTML=list.map((a,i)=>{const empty=/^0x0{40}$/.test(a);return '<div class="levelRow"><b>Level '+(i+1)+' ('+(i===0?5:1)+'%)</b><span>'+(empty?"-":a)+'</span></div>'}).join("");if(myUplineAddr)$("sponsorInfo").textContent="👥 Sponsor: "+short(myUplineAddr);loadAffiliateHistory()}catch(e){$("uplineList").innerHTML='<p class="small">Failed to load affiliate data</p>'}}
@@ -529,16 +554,32 @@ let usdtMode='buy',usdtPol=0;
 function toggleUsdt(){const p=$("usdtPanel");p.style.display=p.style.display==="none"?"block":"none";if(p.style.display==="block")loadUsdtPrice()}
 async function loadUsdtPrice(){
 try{
- const r=await fetch("https://api.binance.com/api/v3/ticker/price?symbol=POLUSDT",{cache:"no-store"});
- if(!r.ok)throw new Error("Price API unavailable");
- const d=await r.json(),p=Number(d.price);
- if(!Number.isFinite(p)||p<=0)throw new Error("Invalid POL price");
- usdtPol=p;window.polUsdPrice=p;
+ let pol=0,pc=0,idr=0;
+ try{const r=await fetch("https://api.binance.com/api/v3/ticker/24hr?symbol=POLUSDT",{cache:"no-store"});if(!r.ok)throw 0;const d=await r.json();pol=Number(d.lastPrice);pc=Number(d.priceChangePercent)}catch(e){}
+ try{const r=await fetch("https://api.coingecko.com/api/v3/simple/price?ids=polygon-ecosystem-token&vs_currencies=usd,idr",{cache:"no-store"});if(r.ok){const d=await r.json(),q=d["polygon-ecosystem-token"]||{};if(!pol)pol=Number(q.usd);idr=Number(q.idr)}}catch(e){}
+ if(!idr&&pol){try{const r=await fetch("https://api.binance.com/api/v3/ticker/price?symbol=USDTIDR",{cache:"no-store"});if(r.ok)idr=pol*Number((await r.json()).price)}catch(e){}}
+ if(!Number.isFinite(pol)||pol<=0)throw new Error("POL market price unavailable");
+ usdtPol=pol;window.polUsdPrice=pol;window.polIdrPrice=idr;
+ const botUsd=pol/TARGET_RATE,botPol=1/TARGET_RATE;
+ $("usdPrice").textContent="BOT4X USD price: $"+botUsd.toFixed(8)+" · 800 BOT4X ≈ $"+pol.toFixed(6);
+ $("polLive").textContent="POL live: $"+pol.toFixed(6)+" USDT"+(Number.isFinite(pc)?" ("+(pc>=0?"▲ +":"▼ ")+pc.toFixed(2)+"% 24h)":"")+" · 1 BOT4X ≈ "+(idr>0?("Rp "+(idr/TARGET_RATE).toLocaleString("id-ID",{maximumFractionDigits:4})):"IDR unavailable");
+ $("mBotUsdt").textContent="$"+botUsd.toFixed(8);
+ $("mBotPol").textContent=botPol.toFixed(8)+" POL";
+ const botIdr=idr>0?idr/TARGET_RATE:0;
+ $("mBotIdr").textContent=botIdr>0?"Rp "+botIdr.toLocaleString("id-ID",{minimumFractionDigits:2,maximumFractionDigits:4}):"Unavailable";
+ $("uBotIdr").textContent=botIdr>0?"Rp "+botIdr.toLocaleString("id-ID",{minimumFractionDigits:2,maximumFractionDigits:4}):"Unavailable";
+ if($("botHarga"))$("botHarga").textContent=botIdr>0?"Rp "+botIdr.toLocaleString("id-ID",{minimumFractionDigits:2,maximumFractionDigits:4})+" / BOT4X":"Unavailable";
+ $("mPolUsdt").textContent="$"+pol.toFixed(6);
+ $("mPolIdr").textContent=idr>0?"Rp "+idr.toLocaleString("id-ID",{maximumFractionDigits:2}):"Unavailable";
+ $("uPolUsdt").textContent="$"+pol.toFixed(6);
+ $("uPolIdr").textContent=idr>0?"Rp "+idr.toLocaleString("id-ID",{maximumFractionDigits:2}):"Unavailable";
+ $("uBotUsdt").textContent="$"+botUsd.toFixed(8);
+ $("uBotPol").textContent=botPol.toFixed(8)+" POL";
  calcUsdt();calculate();
 }catch(e){
- usdtPol=Number(window.polUsdPrice)||0;
+ $("marketPriceNote").textContent="Live market data unavailable right now. Please refresh; the fixed reference ratio remains 1 POL = 800 BOT4X.";
+ $("mBotPol").textContent=(1/TARGET_RATE).toFixed(8)+" POL";$("uBotPol").textContent=(1/TARGET_RATE).toFixed(8)+" POL";$("mBotIdr").textContent="Unavailable";$("uBotIdr").textContent="Unavailable";
  calcUsdt();
- if(!usdtPol)$("usdtEstimate").textContent="Harga POL live belum tersedia. Coba refresh.";
 }}
 function setUsdtMode(m){usdtMode=m;
 $("usdtBuy").style.background=m==="buy"?"linear-gradient(180deg,#fff3b0,#facc15)":"#111";
@@ -569,7 +610,7 @@ if(usdtMode==="buy"){
  " <b style='color:#facc15'>$"+usdt.toFixed(4)+" USDT</b>"+
  "<br><small>"+fmt(j)+" BOT4X ÷ 800 × 0.77 × $"+usdtPol.toFixed(6)+" POL/USDT</small>";
 }}
-showRef();setLang(curLang);scanWallets();load();setInterval(load,30000);setInterval(()=>{if($("usdtPanel").style.display!=="none")loadUsdtPrice()},30000);
+showRef();setLang(curLang);scanWallets();load();loadUsdtPrice();setInterval(load,30000);setInterval(loadUsdtPrice,60000);
 </script>
 <script type="module">
 import{createThirdwebClient}from"https://esm.sh/thirdweb@5";
